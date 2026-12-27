@@ -1,0 +1,11 @@
+{
+    "test_samples": 30,
+    "test_accuracy": 0.8,
+    "test_macro_f1": 0.7716666666666666,
+    "margin_threshold": 0.09,
+    "accepted_samples": 25,
+    "fallback_samples": 5,
+    "coverage": 0.8333333333333334,
+    "accepted_accuracy": 0.84,
+    "accepted_incorrect_predictions": 4
+}
