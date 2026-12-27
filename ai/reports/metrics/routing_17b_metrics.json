@@ -1,0 +1,1228 @@
+{
+  "dataset_sha256": "f62c291c50ffa610af3a1a46ea3e24ad1100f86c81f1ec79d76977799a4ccf59",
+  "overlap": {
+    "csv_sources": [
+      "data\\evaluation\\challenge_questions_v0.1.csv/text",
+      "data\\evaluation\\routing_development_v0.1.csv/text",
+      "data\\processed\\Fahmak_200_cleaned.csv/text",
+      "data\\processed\\Fahmak_200_cleaned.csv/clean_text",
+      "data\\processed\\Fahmak_expansion_train_candidates.csv/text",
+      "data\\raw\\expert_questions.csv/text",
+      "data\\raw\\Fahmak_200.csv/text",
+      "data\\raw\\Fahmak_expansion_400.csv/text",
+      "data\\raw\\person_1_questions.csv/text",
+      "data\\raw\\person_2_questions.csv/text",
+      "data\\synthetic\\fahmak_synthetic_v0.1.csv/text",
+      "reports\\Fahmak_expansion_label_audit.csv/text",
+      "reports\\metrics\\classification_challenge_results.csv/text",
+      "reports\\metrics\\final_test_results.csv/Question",
+      "reports\\metrics\\validation_confidence.csv/Question"
+    ],
+    "workbook": "Fahmak_Dataset_Review.xlsx",
+    "normalized_matches": [],
+    "reference_strings": 1399,
+    "internal_max": 0.4740753518419528,
+    "external_max": 0.6173872133958335,
+    "near_ids": []
+  },
+  "note": "Synthetic pending labels. Mock scenarios are controls, not LLM performance.",
+  "modes": {
+    "no_verifier": {
+      "overall": {
+        "routing_accuracy": {
+          "n": 36,
+          "denominator": 100,
+          "rate": 0.36
+        },
+        "false_acceptance": {
+          "n": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "compound_precision": {
+          "n": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "compound_recall": {
+          "n": 6,
+          "denominator": 17,
+          "rate": 0.35294117647058826
+        },
+        "single_acceptance": {
+          "n": 0,
+          "denominator": 33,
+          "rate": 0.0
+        },
+        "correct_single_acceptance": {
+          "n": 0,
+          "denominator": 33,
+          "rate": 0.0
+        },
+        "human_confirmation": {
+          "n": 49,
+          "denominator": 100,
+          "rate": 0.49
+        },
+        "clarification": {
+          "n": 33,
+          "denominator": 100,
+          "rate": 0.33
+        },
+        "raw_intent_accuracy": {
+          "n": 50,
+          "denominator": 66,
+          "rate": 0.7575757575757576
+        },
+        "blocked": {
+          "n": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "routes": {
+          "human_confirmation": 49,
+          "clarification": 33,
+          "compound": 6,
+          "unsupported": 12
+        }
+      },
+      "by_category": {
+        "clear": {
+          "routing_accuracy": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "human_confirmation": {
+            "n": 13,
+            "denominator": 17,
+            "rate": 0.7647058823529411
+          },
+          "clarification": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "raw_intent_accuracy": {
+            "n": 14,
+            "denominator": 17,
+            "rate": 0.8235294117647058
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "human_confirmation": 13,
+            "clarification": 4
+          }
+        },
+        "negated": {
+          "routing_accuracy": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "human_confirmation": {
+            "n": 14,
+            "denominator": 16,
+            "rate": 0.875
+          },
+          "clarification": {
+            "n": 2,
+            "denominator": 16,
+            "rate": 0.125
+          },
+          "raw_intent_accuracy": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "blocked": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "routes": {
+            "human_confirmation": 14,
+            "clarification": 2
+          }
+        },
+        "compound": {
+          "routing_accuracy": {
+            "n": 6,
+            "denominator": 17,
+            "rate": 0.35294117647058826
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "compound_recall": {
+            "n": 6,
+            "denominator": 17,
+            "rate": 0.35294117647058826
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 8,
+            "denominator": 17,
+            "rate": 0.47058823529411764
+          },
+          "clarification": {
+            "n": 3,
+            "denominator": 17,
+            "rate": 0.17647058823529413
+          },
+          "raw_intent_accuracy": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "human_confirmation": 8,
+            "clarification": 3,
+            "compound": 6
+          }
+        },
+        "ambiguous": {
+          "routing_accuracy": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 11,
+            "denominator": 17,
+            "rate": 0.6470588235294118
+          },
+          "clarification": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "raw_intent_accuracy": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "unsupported": 2,
+            "human_confirmation": 11,
+            "clarification": 4
+          }
+        },
+        "unsupported": {
+          "routing_accuracy": {
+            "n": 10,
+            "denominator": 17,
+            "rate": 0.5882352941176471
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 3,
+            "denominator": 17,
+            "rate": 0.17647058823529413
+          },
+          "clarification": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "raw_intent_accuracy": {
+            "n": 10,
+            "denominator": 17,
+            "rate": 0.5882352941176471
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "unsupported": 10,
+            "clarification": 4,
+            "human_confirmation": 3
+          }
+        },
+        "asr_error": {
+          "routing_accuracy": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "raw_intent_accuracy": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "blocked": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "routes": {
+            "clarification": 16
+          }
+        }
+      }
+    },
+    "mock_oracle": {
+      "overall": {
+        "routing_accuracy": {
+          "n": 84,
+          "denominator": 100,
+          "rate": 0.84
+        },
+        "false_acceptance": {
+          "n": 0,
+          "denominator": 67,
+          "rate": 0.0
+        },
+        "compound_precision": {
+          "n": 14,
+          "denominator": 14,
+          "rate": 1.0
+        },
+        "compound_recall": {
+          "n": 14,
+          "denominator": 17,
+          "rate": 0.8235294117647058
+        },
+        "single_acceptance": {
+          "n": 26,
+          "denominator": 33,
+          "rate": 0.7878787878787878
+        },
+        "correct_single_acceptance": {
+          "n": 26,
+          "denominator": 33,
+          "rate": 0.7878787878787878
+        },
+        "human_confirmation": {
+          "n": 0,
+          "denominator": 100,
+          "rate": 0.0
+        },
+        "clarification": {
+          "n": 45,
+          "denominator": 100,
+          "rate": 0.45
+        },
+        "raw_intent_accuracy": {
+          "n": 50,
+          "denominator": 66,
+          "rate": 0.7575757575757576
+        },
+        "blocked": {
+          "n": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "routes": {
+          "confirmed_single": 26,
+          "clarification": 45,
+          "compound": 14,
+          "unsupported": 15
+        }
+      },
+      "by_category": {
+        "clear": {
+          "routing_accuracy": {
+            "n": 13,
+            "denominator": 17,
+            "rate": 0.7647058823529411
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 13,
+            "denominator": 17,
+            "rate": 0.7647058823529411
+          },
+          "correct_single_acceptance": {
+            "n": 13,
+            "denominator": 17,
+            "rate": 0.7647058823529411
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "raw_intent_accuracy": {
+            "n": 14,
+            "denominator": 17,
+            "rate": 0.8235294117647058
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "confirmed_single": 13,
+            "clarification": 4
+          }
+        },
+        "negated": {
+          "routing_accuracy": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "correct_single_acceptance": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 3,
+            "denominator": 16,
+            "rate": 0.1875
+          },
+          "raw_intent_accuracy": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "blocked": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "routes": {
+            "confirmed_single": 13,
+            "clarification": 3
+          }
+        },
+        "compound": {
+          "routing_accuracy": {
+            "n": 14,
+            "denominator": 17,
+            "rate": 0.8235294117647058
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 14,
+            "denominator": 14,
+            "rate": 1.0
+          },
+          "compound_recall": {
+            "n": 14,
+            "denominator": 17,
+            "rate": 0.8235294117647058
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 3,
+            "denominator": 17,
+            "rate": 0.17647058823529413
+          },
+          "raw_intent_accuracy": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "compound": 14,
+            "clarification": 3
+          }
+        },
+        "ambiguous": {
+          "routing_accuracy": {
+            "n": 15,
+            "denominator": 17,
+            "rate": 0.8823529411764706
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 15,
+            "denominator": 17,
+            "rate": 0.8823529411764706
+          },
+          "raw_intent_accuracy": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "unsupported": 2,
+            "clarification": 15
+          }
+        },
+        "unsupported": {
+          "routing_accuracy": {
+            "n": 13,
+            "denominator": 17,
+            "rate": 0.7647058823529411
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "raw_intent_accuracy": {
+            "n": 10,
+            "denominator": 17,
+            "rate": 0.5882352941176471
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "unsupported": 13,
+            "clarification": 4
+          }
+        },
+        "asr_error": {
+          "routing_accuracy": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "raw_intent_accuracy": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "blocked": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "routes": {
+            "clarification": 16
+          }
+        }
+      }
+    },
+    "mock_agree": {
+      "overall": {
+        "routing_accuracy": {
+          "n": 63,
+          "denominator": 100,
+          "rate": 0.63
+        },
+        "false_acceptance": {
+          "n": 22,
+          "denominator": 67,
+          "rate": 0.3283582089552239
+        },
+        "compound_precision": {
+          "n": 6,
+          "denominator": 6,
+          "rate": 1.0
+        },
+        "compound_recall": {
+          "n": 6,
+          "denominator": 17,
+          "rate": 0.35294117647058826
+        },
+        "single_acceptance": {
+          "n": 27,
+          "denominator": 33,
+          "rate": 0.8181818181818182
+        },
+        "correct_single_acceptance": {
+          "n": 26,
+          "denominator": 33,
+          "rate": 0.7878787878787878
+        },
+        "human_confirmation": {
+          "n": 0,
+          "denominator": 100,
+          "rate": 0.0
+        },
+        "clarification": {
+          "n": 33,
+          "denominator": 100,
+          "rate": 0.33
+        },
+        "raw_intent_accuracy": {
+          "n": 50,
+          "denominator": 66,
+          "rate": 0.7575757575757576
+        },
+        "blocked": {
+          "n": 100,
+          "denominator": 100,
+          "rate": 1.0
+        },
+        "routes": {
+          "confirmed_single": 49,
+          "clarification": 33,
+          "compound": 6,
+          "unsupported": 12
+        }
+      },
+      "by_category": {
+        "clear": {
+          "routing_accuracy": {
+            "n": 13,
+            "denominator": 17,
+            "rate": 0.7647058823529411
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 13,
+            "denominator": 17,
+            "rate": 0.7647058823529411
+          },
+          "correct_single_acceptance": {
+            "n": 13,
+            "denominator": 17,
+            "rate": 0.7647058823529411
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "raw_intent_accuracy": {
+            "n": 14,
+            "denominator": 17,
+            "rate": 0.8235294117647058
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "confirmed_single": 13,
+            "clarification": 4
+          }
+        },
+        "negated": {
+          "routing_accuracy": {
+            "n": 14,
+            "denominator": 16,
+            "rate": 0.875
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 14,
+            "denominator": 16,
+            "rate": 0.875
+          },
+          "correct_single_acceptance": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 2,
+            "denominator": 16,
+            "rate": 0.125
+          },
+          "raw_intent_accuracy": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "blocked": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "routes": {
+            "confirmed_single": 14,
+            "clarification": 2
+          }
+        },
+        "compound": {
+          "routing_accuracy": {
+            "n": 6,
+            "denominator": 17,
+            "rate": 0.35294117647058826
+          },
+          "false_acceptance": {
+            "n": 8,
+            "denominator": 17,
+            "rate": 0.47058823529411764
+          },
+          "compound_precision": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "compound_recall": {
+            "n": 6,
+            "denominator": 17,
+            "rate": 0.35294117647058826
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 3,
+            "denominator": 17,
+            "rate": 0.17647058823529413
+          },
+          "raw_intent_accuracy": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "confirmed_single": 8,
+            "clarification": 3,
+            "compound": 6
+          }
+        },
+        "ambiguous": {
+          "routing_accuracy": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "false_acceptance": {
+            "n": 11,
+            "denominator": 17,
+            "rate": 0.6470588235294118
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "raw_intent_accuracy": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "unsupported": 2,
+            "confirmed_single": 11,
+            "clarification": 4
+          }
+        },
+        "unsupported": {
+          "routing_accuracy": {
+            "n": 10,
+            "denominator": 17,
+            "rate": 0.5882352941176471
+          },
+          "false_acceptance": {
+            "n": 3,
+            "denominator": 17,
+            "rate": 0.17647058823529413
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 17,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 4,
+            "denominator": 17,
+            "rate": 0.23529411764705882
+          },
+          "raw_intent_accuracy": {
+            "n": 10,
+            "denominator": 17,
+            "rate": 0.5882352941176471
+          },
+          "blocked": {
+            "n": 17,
+            "denominator": 17,
+            "rate": 1.0
+          },
+          "routes": {
+            "unsupported": 10,
+            "clarification": 4,
+            "confirmed_single": 3
+          }
+        },
+        "asr_error": {
+          "routing_accuracy": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "false_acceptance": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "compound_precision": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "compound_recall": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "correct_single_acceptance": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "human_confirmation": {
+            "n": 0,
+            "denominator": 16,
+            "rate": 0.0
+          },
+          "clarification": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "raw_intent_accuracy": {
+            "n": 13,
+            "denominator": 16,
+            "rate": 0.8125
+          },
+          "blocked": {
+            "n": 16,
+            "denominator": 16,
+            "rate": 1.0
+          },
+          "routes": {
+            "clarification": 16
+          }
+        }
+      }
+    }
+  }
+}
