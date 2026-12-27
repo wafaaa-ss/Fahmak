@@ -1,4 +1,5 @@
 .venv/
+.venv-*/
 venv/
 __pycache__/
 *.py[cod]
@@ -44,3 +45,15 @@ reports/metrics/*
 !reports/metrics/environment.json
 !reports/metrics/dataset_validation_v0.1.json
 !reports/metrics/phase1_tests.xml
+
+# Private speech artifacts, including recordings under approved data.
+/models/fahmak_v1/
+*.wav
+*.mp3
+*.ogg
+*.oga
+*.webm
+*.opus
+*.m4a
+*.flac
+*lora*.zip
