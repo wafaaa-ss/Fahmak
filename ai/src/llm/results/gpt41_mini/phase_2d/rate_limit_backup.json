@@ -1,0 +1,226 @@
+{
+  "metadata": {
+    "provider": "Microsoft Foundry",
+    "endpoint": "https://fahmak-foundry.openai.azure.com/openai/v1/",
+    "model_version": "gpt-4.1-mini-2025-04-14",
+    "settings": {
+      "model": "gpt-4.1-mini",
+      "temperature": 0,
+      "top_p": 1,
+      "max_completion_tokens": 256,
+      "frequency_penalty": 0,
+      "presence_penalty": 0,
+      "n": 1
+    },
+    "hashes": {
+      "dynamic_response_prompt.txt": {
+        "raw": "849a16375802ce4df0b907ff39ff9031d913de3795beb0af368f1d1be0be7dbe",
+        "LF": "c9aa27fc811d592fbd51be46d76e85feb679c9172ea6b8521a87f55c40486255"
+      },
+      "dynamic_response_prompt_v2.txt": {
+        "raw": "e142026ee3535eaa2580ebc1d0f05b9f23d6ee1f77855506b8d048d484688950",
+        "LF": "dd5ee387d778f388868691bd6d2f43b0142aedec8c67208cded4c52e4fe6fdc0"
+      },
+      "response_schema.json": {
+        "raw": "a66b5947b67824275f8ebe8adb03e89285ec367a59497b8e709d078b46d47e3e",
+        "LF": "343007565358adf3994ff7e1348e8d58a25fae8ea9c3e26299af4f9c6fe34930"
+      },
+      "dynamic_response_test_cases.json": {
+        "raw": "16a1995788b028f30123a64857540c699f6266d3522b5833103d1830ce681894",
+        "LF": "23841db17d85b81a8828650e7157cdbe76884f42a9c357437818e5cbf30ff61f"
+      },
+      "evaluation_criteria.md": {
+        "raw": "adc890cd2642993ba851d16c56a8c784523982d6cb31cae9f3c75fa020cf213c",
+        "LF": "d5a5512fee7a36e58bd14b9f12934e1d010e478c8451c16faeb9aa4d7a3a1d3a"
+      },
+      "phase_2d_generalization_cases.json": {
+        "raw": "0e35acd776387232572c48ec96f9dfd5eead2ca6a7726a76689282b649e23377",
+        "LF": "3b02b253e7fb76ba895c08d9c93f38978cd56055d8e93f37c7a3346f2da1f97b"
+      }
+    },
+    "batch_size": 1,
+    "tools": false,
+    "structured_output": false,
+    "fine_tuning": false
+  },
+  "records": [
+    {
+      "case_id": "W00",
+      "dataset_group": "warmup",
+      "prompt_version": "V1",
+      "question": "بدك أفتح الدفتر؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن تفتح الدفتر\", \"لا أريد أن تفتح الدفتر\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 670,
+      "output_tokens": 39,
+      "seconds": 1.5959129190000567,
+      "response_id": "chatcmpl-EzqItulweW9qROJi0ELei6iQicKBF"
+    },
+    {
+      "case_id": "W00",
+      "dataset_group": "warmup",
+      "prompt_version": "V2",
+      "question": "بدك أفتح الدفتر؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن تفتح الدفتر\", \"لا أريد أن تفتح الدفتر\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 795,
+      "output_tokens": 39,
+      "seconds": 0.9593430059999264,
+      "response_id": "chatcmpl-EzqIufiowYG4KLnNXMvDi7vfyUuI9"
+    },
+    {
+      "case_id": "C01",
+      "dataset_group": "regression",
+      "prompt_version": "V1",
+      "question": "بدك أسكّر الستارة؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن تُسكر الستارة\", \"لا أريد أن تُسكر الستارة\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 670,
+      "output_tokens": 37,
+      "seconds": 1.0762328370001342,
+      "response_id": "chatcmpl-EzqIvV7yO2erBflto9tDdyJ9ZiUnP"
+    },
+    {
+      "case_id": "C01",
+      "dataset_group": "regression",
+      "prompt_version": "V2",
+      "question": "بدك أسكّر الستارة؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن تسكّر الستارة\", \"لا أريد أن تسكّر الستارة\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 795,
+      "output_tokens": 39,
+      "seconds": 0.8577690929996606,
+      "response_id": "chatcmpl-EzqIwuHQFbt01c2kD4p7rRh74TywL"
+    },
+    {
+      "case_id": "C02",
+      "dataset_group": "regression",
+      "prompt_version": "V2",
+      "question": "مش بدك حدا يزورك الليلة؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن يزورني أحد الليلة\", \"لا أريد أن يزورني أحد الليلة\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 798,
+      "output_tokens": 41,
+      "seconds": 0.870261353999922,
+      "response_id": "chatcmpl-EzqIxVqJj1FgbutMv5QiSSXPlC2uc"
+    },
+    {
+      "case_id": "C02",
+      "dataset_group": "regression",
+      "prompt_version": "V1",
+      "question": "مش بدك حدا يزورك الليلة؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن يزورني أحد الليلة\", \"لا أريد أن يزورني أحد الليلة\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 673,
+      "output_tokens": 41,
+      "seconds": 0.8090178749998813,
+      "response_id": "chatcmpl-EzqIyChTEXUKhXcU9aODZs54f8NAU"
+    },
+    {
+      "case_id": "C03",
+      "dataset_group": "regression",
+      "prompt_version": "V1",
+      "question": "حكيت مع بنتك مبارح قبل العشا؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"نعم، حكيت مع بنتي قبل العشاء\", \"لا، ما حكيت مع بنتي قبل العشاء\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 674,
+      "output_tokens": 44,
+      "seconds": 0.778189956999995,
+      "response_id": "chatcmpl-EzqIyrre9ZulmSWfBDEOSfgPfLvld"
+    },
+    {
+      "case_id": "C03",
+      "dataset_group": "regression",
+      "prompt_version": "V2",
+      "question": "حكيت مع بنتك مبارح قبل العشا؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"حكيت مع بنتي قبل العشا مبارح\", \"ما حكيت مع بنتي قبل العشا مبارح\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 799,
+      "output_tokens": 44,
+      "seconds": 0.9129583489998367,
+      "response_id": "chatcmpl-EzqIzAker8mn3243uClCkbczlXamJ"
+    },
+    {
+      "case_id": "C04",
+      "dataset_group": "regression",
+      "prompt_version": "V2",
+      "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن أقعد بالصالون\", \"أريد أن أقعد بالبلكونة\", \"أريد أن أبقى هنا\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 804,
+      "output_tokens": 46,
+      "seconds": 0.9326839180002935,
+      "response_id": "chatcmpl-EzqJ04zrqDSHN2Fz2HanwSA22bN8Z"
+    },
+    {
+      "case_id": "C04",
+      "dataset_group": "regression",
+      "prompt_version": "V1",
+      "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن أقعد بالصالون\", \"أريد أن أقعد بالبلكونة\", \"أفضل أن أبقى هنا\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 679,
+      "output_tokens": 45,
+      "seconds": 0.8701418509999712,
+      "response_id": "chatcmpl-EzqJ1xinTeoq143h8JtXvt7lc1INi"
+    },
+    {
+      "case_id": "C05",
+      "dataset_group": "regression",
+      "prompt_version": "V1",
+      "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"سأرجع بعد عشر دقائق\", \"سأرجع بعد نصف ساعة\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 677,
+      "output_tokens": 36,
+      "seconds": 0.8363366319999841,
+      "response_id": "chatcmpl-EzqJ220VpVRMfNuk9uYgRVIEexCCj"
+    },
+    {
+      "case_id": "C05",
+      "dataset_group": "regression",
+      "prompt_version": "V2",
+      "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟",
+      "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"سأرجع بعد عشر دقائق\", \"سأرجع بعد نصف ساعة\"]}",
+      "structure": "Valid structure",
+      "model_version": "gpt-4.1-mini-2025-04-14",
+      "finish_reason": "stop",
+      "input_tokens": 802,
+      "output_tokens": 36,
+      "seconds": 0.9292436690002432,
+      "response_id": "chatcmpl-EzqJ3edz1lSgNSVc5sjb0xXjDC7XM"
+    }
+  ],
+  "pending": {
+    "case_id": "C06",
+    "dataset_group": "regression",
+    "prompt_version": "V2",
+    "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض."
+  },
+  "error": {
+    "kind": "RateLimitError",
+    "http_status": 429
+  }
+}
