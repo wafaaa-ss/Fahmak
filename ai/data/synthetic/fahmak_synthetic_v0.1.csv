@@ -1,0 +1,401 @@
+﻿id,text,intent,dialect,source,group_id,reviewed,reviewer,review_status,notes
+F-SYN-0001,في إشي بوجعك؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0002,حاسس بأي وجع هسا,PAIN_PRESENCE,PS,synthetic,SYN-01-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0003,في عندك ألم حتى وإنت ساكت؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0004,وإنت مرتاحة، بتحسي بوجع؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0005,بدي أتأكد منك، في وجع وإنت بتتحرك؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0006,لما تتحركي بتحسي بألم؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0007,في وجع بصحيك من النوم؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0008,بتصحى بالليل من إشي بوجعك؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0009,مش ضروري تحكي، بس أشّرلي إذا في ألم,PAIN_PRESENCE,PS,synthetic,SYN-01-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0010,ممكن تفرجيني إذا إنت موجوع؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0011,إنتِ متألمة هسا؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0012,شايفك مش مرتاح، في عندك وجع؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0013,لما تاخد نفس، في إشي بوجعك؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0014,بتحسي بألم مع النفس؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0015,قبل شوي كان في عندك وجع؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0016,حسّيت بأي ألم من وقت ما صحيت؟,PAIN_PRESENCE,PS,synthetic,SYN-01-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0017,هل تشعر بأي ألم الآن؟,PAIN_PRESENCE,MSA,synthetic,SYN-01-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0018,هل يؤلمك شيء وأنت مستلقٍ دون حركة؟,PAIN_PRESENCE,MSA,synthetic,SYN-01-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0019,هل تشعرين بألم عند الحركة؟,PAIN_PRESENCE,MSA,synthetic,SYN-01-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0020,هل يوقظك الألم من النوم؟,PAIN_PRESENCE,MSA,synthetic,SYN-01-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0021,وين بوجعك؟,PAIN_LOCATION,PS,synthetic,SYN-02-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0022,بأي محل حاسس بالوجع؟,PAIN_LOCATION,PS,synthetic,SYN-02-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0023,بتقدر تأشّر على مكان الألم؟,PAIN_LOCATION,PS,synthetic,SYN-02-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0024,ورجيني بإيدك وين الوجع بالزبط,PAIN_LOCATION,PS,synthetic,SYN-02-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0025,الوجع بأي جهة من جسمك؟,PAIN_LOCATION,PS,synthetic,SYN-02-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0026,يمين ولا شمال مكان الوجع؟,PAIN_LOCATION,PS,synthetic,SYN-02-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0027,وجعك بمحل واحد ولا بأكتر من محل؟,PAIN_LOCATION,PS,synthetic,SYN-02-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0028,في منطقة محددة بتوجعك ولا الوجع منتشر؟,PAIN_LOCATION,PS,synthetic,SYN-02-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0029,وين بتحسي بالألم لما تقعدي؟,PAIN_LOCATION,PS,synthetic,SYN-02-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0030,لما بتقعد، أي جزء بوجعك؟,PAIN_LOCATION,PS,synthetic,SYN-02-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0031,من وين ببلش الوجع بجسمك؟,PAIN_LOCATION,PS,synthetic,SYN-02-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0032,الوجع بيمتد لأي منطقة؟,PAIN_LOCATION,PS,synthetic,SYN-02-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0033,أي جهة من ضهرك بتوجعك؟,PAIN_LOCATION,PS,synthetic,SYN-02-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0034,بأي جزء من بطنك بتحس بالوجع؟,PAIN_LOCATION,PS,synthetic,SYN-02-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0035,على صورة الجسم، وين بتحب نحط علامة الوجع؟,PAIN_LOCATION,PS,synthetic,SYN-02-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0036,ممكن تختاري المنطقة اللي بتوجعك على الرسمة؟,PAIN_LOCATION,PS,synthetic,SYN-02-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0037,أين تشعر بالألم؟,PAIN_LOCATION,MSA,synthetic,SYN-02-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0038,هل يمكنك الإشارة إلى موضع الألم؟,PAIN_LOCATION,MSA,synthetic,SYN-02-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0039,في أي جهة من جسمك يوجد الألم؟,PAIN_LOCATION,MSA,synthetic,SYN-02-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0040,هل يتركز الألم في موضع واحد أم عدة مواضع؟,PAIN_LOCATION,MSA,synthetic,SYN-02-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0041,قديش الوجع قوي؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0042,شو قوة الألم اللي حاسس فيه؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0043,من صفر لعشرة، قديش بتعطي الوجع؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0044,اختاري رقم يوضح شدة الوجع من صفر لعشرة,PAIN_INTENSITY,PS,synthetic,SYN-03-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0045,الوجع خفيف ولا متوسط ولا قوي؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0046,إذا بدك توصفي قوته، بسيط ولا شديد؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0047,بتقدر تتحمل الوجع هسا؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0048,شدة الألم محتملة بالنسبة إلك؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0049,قديش قوي الوجع وإنت بتمشي؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0050,لما بتتحركي، شدة الوجع كيف بتكون؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0051,وإنت مرتاح، قديش بتقيّم الألم؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0052,الألم قوي حتى وإنت ممددة؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0053,أي وجه على مقياس الألم بيوصف قوة وجعك؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0054,أشّرلي على الصورة اللي بتناسب شدة الألم,PAIN_INTENSITY,PS,synthetic,SYN-03-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0055,بأقوى لحظة اليوم، قديش كان الوجع شديد؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0056,أعلى وجع حسّيتي فيه اليوم كان قديش؟,PAIN_INTENSITY,PS,synthetic,SYN-03-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0057,ما شدة الألم الذي تشعر به؟,PAIN_INTENSITY,MSA,synthetic,SYN-03-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0058,كيف تقيّم شدة الألم من صفر إلى عشرة؟,PAIN_INTENSITY,MSA,synthetic,SYN-03-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0059,هل الألم خفيف أم متوسط أم شديد؟,PAIN_INTENSITY,MSA,synthetic,SYN-03-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0060,هل تستطيع تحمل شدة الألم الحالية؟,PAIN_INTENSITY,MSA,synthetic,SYN-03-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0061,من متى بلش الوجع؟,PAIN_DURATION,PS,synthetic,SYN-04-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0062,بتتذكر إمتى حسّيت بالألم أول مرة؟,PAIN_DURATION,PS,synthetic,SYN-04-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0063,صارلك قديش موجوع؟,PAIN_DURATION,PS,synthetic,SYN-04-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0064,قديش إلك حاسّة بهالوجع؟,PAIN_DURATION,PS,synthetic,SYN-04-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0065,لما بيجي الوجع، قديش بضل؟,PAIN_DURATION,PS,synthetic,SYN-04-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0066,نوبة الألم بتطول معك قديش؟,PAIN_DURATION,PS,synthetic,SYN-04-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0067,الوجع بلش اليوم ولا من قبل؟,PAIN_DURATION,PS,synthetic,SYN-04-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0068,من مبارح عندك هالألم ولا جديد هسا؟,PAIN_DURATION,PS,synthetic,SYN-04-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0069,من وقت ما صحيت وإنت موجوع؟,PAIN_DURATION,PS,synthetic,SYN-04-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0070,كان الوجع موجود قبل ما تنامي؟,PAIN_DURATION,PS,synthetic,SYN-04-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0071,إمتى آخر مرة بلش معك هالوجع؟,PAIN_DURATION,PS,synthetic,SYN-04-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0072,بتقدري تحددي وقت بداية الألم هالمرة؟,PAIN_DURATION,PS,synthetic,SYN-04-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0073,الوجع بضل طول الوقت ولا بيجي وبروح؟,PAIN_DURATION,PS,synthetic,SYN-04-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0074,في فترات بروح فيها الألم وبعدين برجع؟,PAIN_DURATION,PS,synthetic,SYN-04-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0075,صار للوجع دقايق ولا ساعات؟,PAIN_DURATION,PS,synthetic,SYN-04-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0076,بتحسب مدة هالألم بالأيام ولا أقل من يوم؟,PAIN_DURATION,PS,synthetic,SYN-04-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0077,متى بدأ الألم؟,PAIN_DURATION,MSA,synthetic,SYN-04-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0078,منذ كم من الوقت وأنت تشعر بالألم؟,PAIN_DURATION,MSA,synthetic,SYN-04-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0079,كم تستمر نوبة الألم عادة؟,PAIN_DURATION,MSA,synthetic,SYN-04-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0080,هل بدأ الألم اليوم أم قبل ذلك؟,PAIN_DURATION,MSA,synthetic,SYN-04-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0081,الوجع خف ولا زاد؟,PAIN_CHANGE,PS,synthetic,SYN-05-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0082,الألم هسا أحسن ولا أسوأ من قبل؟,PAIN_CHANGE,PS,synthetic,SYN-05-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0083,مقارنة بالصبح، كيف صار وجعك؟,PAIN_CHANGE,PS,synthetic,SYN-05-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0084,من وقت ما صحيت لحد هسا، تغيّر الألم؟,PAIN_CHANGE,PS,synthetic,SYN-05-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0085,لسا الوجع بنفس القوة؟,PAIN_CHANGE,PS,synthetic,SYN-05-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0086,الألم ثابت مثل ما كان قبل شوي؟,PAIN_CHANGE,PS,synthetic,SYN-05-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0087,لما بتتحرك، الوجع بزيد ولا بخف؟,PAIN_CHANGE,PS,synthetic,SYN-05-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0088,بتلاحظي فرق بالوجع لما تغيّري قعدتك؟,PAIN_CHANGE,PS,synthetic,SYN-05-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0089,بعد ما ارتحت شوي، الوجع صار أخف؟,PAIN_CHANGE,PS,synthetic,SYN-05-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0090,الراحة فرقت معك بقوة الألم؟,PAIN_CHANGE,PS,synthetic,SYN-05-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0091,الوجع عم بزيد شوي شوي؟,PAIN_CHANGE,PS,synthetic,SYN-05-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0092,حاسّة إن الألم عم يشتد مع الوقت؟,PAIN_CHANGE,PS,synthetic,SYN-05-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0093,من مبارح لليوم، في تحسّن بالوجع؟,PAIN_CHANGE,PS,synthetic,SYN-05-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0094,أخف اليوم ألمك عن اللي كان مبارح؟,PAIN_CHANGE,PS,synthetic,SYN-05-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0095,إمتى بتحس إن الوجع بخف؟,PAIN_CHANGE,PS,synthetic,SYN-05-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0096,في إشي بتلاحظي إنه بغيّر شدة الألم؟,PAIN_CHANGE,PS,synthetic,SYN-05-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0097,هل خف الألم أم ازداد؟,PAIN_CHANGE,MSA,synthetic,SYN-05-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0098,كيف تغير الألم مقارنة بالصباح؟,PAIN_CHANGE,MSA,synthetic,SYN-05-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0099,هل بقي الألم على شدته السابقة؟,PAIN_CHANGE,MSA,synthetic,SYN-05-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0100,هل يزداد الألم أم يقل عند الحركة؟,PAIN_CHANGE,MSA,synthetic,SYN-05-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0101,حاسس إنك بدك تستفرغ؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0102,حاسّة بغثيان هسا؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0103,في عندك لعية نفس؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0104,نفسك بتلعي عليك؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0105,وإنت بتشم ريحة الأكل، بيجيك غثيان؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0106,ريحة الأكل بتخليك تحس بدك ترجع؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0107,لما قعدت، حسّيت بدك تستفرغ؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0108,بعد ما قعدتي، صار عندك لعية نفس؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0109,حاسس معدتك مقلوبة وكأنك بدك ترجع؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0110,في إحساس بالترجيع عندك؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0111,بتقدري تأشري إذا عندك غثيان؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0112,ممكن توضحلي إذا نفسك بدها تستفرغ؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0113,من وقت ما صحيت، حسّيت بلعية نفس؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0114,إجاك إحساس بالغثيان قبل شوي؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0115,وإنت ممدد، لسا حاسس بدك ترجع؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0116,حتى وإنتِ مرتاحة في غثيان؟,NAUSEA_PRESENCE,PS,synthetic,SYN-06-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0117,هل تشعر بالغثيان الآن؟,NAUSEA_PRESENCE,MSA,synthetic,SYN-06-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0118,هل لديك إحساس بالرغبة في التقيؤ؟,NAUSEA_PRESENCE,MSA,synthetic,SYN-06-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0119,هل تشعرين بالغثيان عند شم رائحة الطعام؟,NAUSEA_PRESENCE,MSA,synthetic,SYN-06-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0120,هل شعرت بالغثيان عندما جلست؟,NAUSEA_PRESENCE,MSA,synthetic,SYN-06-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0121,حاسس بدوخة؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0122,في عندك دوار هسا؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0123,حاسّة الدنيا بتلف حواليك؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0124,الغرفة كأنها بتدور فيك؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0125,لما وقفت، حسّيت بدوخة؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0126,دوّختي لما قمتي من التخت؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0127,وإنت قاعد بيجيك دوار؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0128,حتى وإنتِ جالسة حاسّة بدوخة؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0129,حاسس راسك خفيف وكأنك دايخ؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0130,في خفة براسك بتشبه الدوخة؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0131,لما لفيت راسك، دخت؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0132,بتحسي بدوار مع لفة الراس؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0133,بتقدر تأشّر إذا حاسس حالك دايخ؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0134,احكيلي بالإشارة إذا في دوخة عندك,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0135,أول ما صحيت، كانت الدنيا بتدور؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0136,حسّيتي بدوخة قبل شوي وإنت بتصحى؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-07-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0137,هل تشعر بالدوار؟,DIZZINESS_PRESENCE,MSA,synthetic,SYN-07-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0138,هل يبدو لك أن الغرفة تدور حولك؟,DIZZINESS_PRESENCE,MSA,synthetic,SYN-07-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0139,هل شعرت بالدوخة عند الوقوف؟,DIZZINESS_PRESENCE,MSA,synthetic,SYN-07-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0140,هل تشعرين بالدوار وأنت جالسة؟,DIZZINESS_PRESENCE,MSA,synthetic,SYN-07-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0141,حاسس بصعوبة بالتنفس؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0142,في ضيق بنفسك هسا؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0143,عم بتقدري تاخدي نفس بسهولة؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0144,النفس داخل وطالع معك بسهولة؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0145,حاسس الهوا مش مكفّيك؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0146,بتحسي إنك مش قادرة تاخدي كفايتك نفس؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0147,بيصعب عليك النفس لما تتمدد؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0148,وإنتِ نايمة على ضهرك، بتلاقي صعوبة بالنفس؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0149,لما تتحرك شوي، بتتضايق بالتنفس؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0150,بعد الحركة حسّيت نفسك ضاق؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0151,نفسك تقيل وإنت قاعد؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0152,في صعوبة تاخدي نفس حتى وإنت مرتاحة؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0153,بتحتاج مجهود عشان تتنفس؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0154,حاسّة إنك بتتعب عشان تطلعي النفس؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0155,ممكن تأشّر إذا التنفس صعب عليك؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0156,بدي أتأكد إنك قادر تتنفس من غير صعوبة,BREATHING_DIFFICULTY,PS,synthetic,SYN-08-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0157,هل تواجه صعوبة في التنفس؟,BREATHING_DIFFICULTY,MSA,synthetic,SYN-08-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0158,هل تستطيعين التنفس بسهولة؟,BREATHING_DIFFICULTY,MSA,synthetic,SYN-08-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0159,هل تشعر بأن الهواء لا يكفيك؟,BREATHING_DIFFICULTY,MSA,synthetic,SYN-08-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0160,هل يصعب عليك التنفس عند الاستلقاء؟,BREATHING_DIFFICULTY,MSA,synthetic,SYN-08-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0161,حاسس ببرد ولا حر؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0162,إنتِ بردانة ولا حرانة؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0163,حاسس جسمك بارد؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0164,في إحساس بالبرد عندك هسا؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0165,الجو حامي عليك؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0166,حاسّة إنك حرانة بهالغرفة؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0167,حرارة الغرفة مناسبة إلك ولا بدك أدفى؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0168,بالنسبة إلك، الجو بارد هون؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0169,إيديك حاسسهم باردين؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0170,بتحسي ببرد برجليك؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0171,وإنت تحت الغطا، حاسس بدفا؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0172,بعدك بردانة رغم الغطا؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0173,إحساسك بالحر مزعجك هسا؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0174,في سخونة حاسّ فيها بجسمك؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0175,بالليل بتحسي ببرد هون؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0176,هسا الجو أدفى من اللي بناسبك؟,TEMPERATURE_FEELING,PS,synthetic,SYN-09-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0177,هل تشعر بالبرد أم بالحر؟,TEMPERATURE_FEELING,MSA,synthetic,SYN-09-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0178,هل تشعرين ببرودة في جسمك؟,TEMPERATURE_FEELING,MSA,synthetic,SYN-09-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0179,هل تشعر بالحر في هذه الغرفة؟,TEMPERATURE_FEELING,MSA,synthetic,SYN-09-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0180,هل درجة حرارة الغرفة مناسبة لك؟,TEMPERATURE_FEELING,MSA,synthetic,SYN-09-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0181,مرتاح هيك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0182,إنتِ مرتاحة هسا؟,COMFORT_CHECK,PS,synthetic,SYN-10-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0183,القعدة هاي مريحة إلك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0184,كيف راحتك وإنت قاعد بهالشكل؟,COMFORT_CHECK,PS,synthetic,SYN-10-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0185,المخدة مريحة تحت راسك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0186,راسك مرتاح على هالمخدة؟,COMFORT_CHECK,PS,synthetic,SYN-10-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0187,التخت مريح بالنسبة إلك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0188,حاسّة حالك مرتاحة على الفرشة؟,COMFORT_CHECK,PS,synthetic,SYN-10-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0189,الغطا مريح عليك ولا مضايقك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0190,في ضغط من الغطا مضايق جسمك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0191,رجليك مرتاحين وهم ممدودين هيك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0192,إيدك مرتاحة بمكانها هسا؟,COMFORT_CHECK,PS,synthetic,SYN-10-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0193,في إشي بالقعدة مضايق راحتك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0194,حاسّة بأي إزعاج من طريقة جلستك؟,COMFORT_CHECK,PS,synthetic,SYN-10-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0195,ممكن تطمنّي إذا وضعك مريح؟,COMFORT_CHECK,PS,synthetic,SYN-10-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0196,بس بدي أتأكد إنك مرتاحة بمكانك,COMFORT_CHECK,PS,synthetic,SYN-10-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0197,هل أنت مرتاح الآن؟,COMFORT_CHECK,MSA,synthetic,SYN-10-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0198,هل هذه الجلسة مريحة لك؟,COMFORT_CHECK,MSA,synthetic,SYN-10-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0199,هل الوسادة مريحة تحت رأسك؟,COMFORT_CHECK,MSA,synthetic,SYN-10-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0200,هل تشعرين بالراحة على هذا السرير؟,COMFORT_CHECK,MSA,synthetic,SYN-10-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0201,بدك تشرب مي؟,WATER_REQUEST,PS,synthetic,SYN-11-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0202,حابّة تشربي شوية مي هسا؟,WATER_REQUEST,PS,synthetic,SYN-11-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0203,عطشان وبدك مي؟,WATER_REQUEST,PS,synthetic,SYN-11-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0204,حاسّة بالعطش وبتحبي تشربي؟,WATER_REQUEST,PS,synthetic,SYN-11-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0205,أجيبلك كاسة مي؟,WATER_REQUEST,PS,synthetic,SYN-11-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0206,بتحب أوفرلك مي تشربها؟,WATER_REQUEST,PS,synthetic,SYN-11-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0207,حابب تشرب إشي؟,WATER_REQUEST,PS,synthetic,SYN-11-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0208,في مشروب نفسك فيه؟,WATER_REQUEST,PS,synthetic,SYN-11-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0209,بدك مي كمان؟,WATER_REQUEST,PS,synthetic,SYN-11-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0210,بتحبي شوية زيادة من المي؟,WATER_REQUEST,PS,synthetic,SYN-11-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0211,بدك رشفة مي بس؟,WATER_REQUEST,PS,synthetic,SYN-11-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0212,حاب تشرب كمية قليلة هسا؟,WATER_REQUEST,PS,synthetic,SYN-11-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0213,إذا نفسك بمي، بتقدر تأشّرلي؟,WATER_REQUEST,PS,synthetic,SYN-11-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0214,ورجيني إذا حابّة تشربي مي,WATER_REQUEST,PS,synthetic,SYN-11-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0215,بتفضل تشرب هسا ولا بعدين؟,WATER_REQUEST,PS,synthetic,SYN-11-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0216,بالنسبة للمي، بدك إياها هلأ؟,WATER_REQUEST,PS,synthetic,SYN-11-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0217,هل ترغب في شرب الماء؟,WATER_REQUEST,MSA,synthetic,SYN-11-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0218,هل أنت عطشان وترغب في الماء؟,WATER_REQUEST,MSA,synthetic,SYN-11-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0219,هل تريد أن أحضر لك كوب ماء؟,WATER_REQUEST,MSA,synthetic,SYN-11-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0220,هل ترغبين في أي مشروب؟,WATER_REQUEST,MSA,synthetic,SYN-11-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0221,حابب تاكل إشي؟,FOOD_REQUEST,PS,synthetic,SYN-12-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0222,بدك إشي للأكل هسا؟,FOOD_REQUEST,PS,synthetic,SYN-12-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0223,جوعانة وبدك تاكلي؟,FOOD_REQUEST,PS,synthetic,SYN-12-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0224,حاسس بالجوع وحاب تاكل؟,FOOD_REQUEST,PS,synthetic,SYN-12-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0225,أطلبلك وجبة؟,FOOD_REQUEST,PS,synthetic,SYN-12-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0226,بدك نجيبلك أكل؟,FOOD_REQUEST,PS,synthetic,SYN-12-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0227,نفسك بلقمة خفيفة؟,FOOD_REQUEST,PS,synthetic,SYN-12-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0228,بتحبي تاكلي إشي بسيط؟,FOOD_REQUEST,PS,synthetic,SYN-12-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0229,بدك تكمّل أكلك؟,FOOD_REQUEST,PS,synthetic,SYN-12-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0230,حابّة كمان شوي من الوجبة؟,FOOD_REQUEST,PS,synthetic,SYN-12-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0231,بدك نفطر هسا؟,FOOD_REQUEST,PS,synthetic,SYN-12-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0232,إجا وقت الغدا، نفسك تاكل؟,FOOD_REQUEST,PS,synthetic,SYN-12-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0233,إذا بدك أكل، أشّر على صورته,FOOD_REQUEST,PS,synthetic,SYN-12-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0234,ممكن تفرجيني إذا حابّة تاكلي؟,FOOD_REQUEST,PS,synthetic,SYN-12-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0235,بتحب تاكل هسا ولا تستنى شوي؟,FOOD_REQUEST,PS,synthetic,SYN-12-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0236,جاهزة للأكل ولا لسا مش حابّة؟,FOOD_REQUEST,PS,synthetic,SYN-12-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0237,هل ترغب في تناول الطعام؟,FOOD_REQUEST,MSA,synthetic,SYN-12-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0238,هل تشعرين بالجوع وترغبين في الأكل؟,FOOD_REQUEST,MSA,synthetic,SYN-12-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0239,هل تريد أن نطلب لك وجبة؟,FOOD_REQUEST,MSA,synthetic,SYN-12-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0240,هل ترغب في وجبة خفيفة؟,FOOD_REQUEST,MSA,synthetic,SYN-12-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0241,بدك تروح عالحمام؟,TOILET_REQUEST,PS,synthetic,SYN-13-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0242,محتاجة تروحي على الحمام هسا؟,TOILET_REQUEST,PS,synthetic,SYN-13-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0243,حاسس إنك بحاجة تتبوّل؟,TOILET_REQUEST,PS,synthetic,SYN-13-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0244,بدك الحمام عشان البول؟,TOILET_REQUEST,PS,synthetic,SYN-13-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0245,محتاجة تتبرّزي؟,TOILET_REQUEST,PS,synthetic,SYN-13-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0246,حاسس بحاجة للحمام عشان البراز؟,TOILET_REQUEST,PS,synthetic,SYN-13-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0247,بتحتاج مساعدة عشان تروح عالحمام؟,TOILET_REQUEST,PS,synthetic,SYN-13-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0248,حابّة نساعدك توصلي للحمام؟,TOILET_REQUEST,PS,synthetic,SYN-13-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0249,بدك تستخدم كرسي الحمام؟,TOILET_REQUEST,PS,synthetic,SYN-13-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0250,أقرّبلك كرسي الحمام إذا محتاجه؟,TOILET_REQUEST,PS,synthetic,SYN-13-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0251,لسا بدك الحمام؟,TOILET_REQUEST,PS,synthetic,SYN-13-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0252,حاجتك للحمام موجودة هسا؟,TOILET_REQUEST,PS,synthetic,SYN-13-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0253,إذا بدك تروح عالحمام، بتأشّرلي؟,TOILET_REQUEST,PS,synthetic,SYN-13-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0254,ورجيني إذا محتاجة الحمام,TOILET_REQUEST,PS,synthetic,SYN-13-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0255,بدك نوقف شوي عشان تستخدم الحمام؟,TOILET_REQUEST,PS,synthetic,SYN-13-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0256,قبل ما نكمّل، في حاجة تروح عالحمام؟,TOILET_REQUEST,PS,synthetic,SYN-13-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0257,هل تحتاج إلى الذهاب إلى الحمام؟,TOILET_REQUEST,MSA,synthetic,SYN-13-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0258,هل تشعر بالحاجة إلى التبول؟,TOILET_REQUEST,MSA,synthetic,SYN-13-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0259,هل تحتاجين إلى التبرز؟,TOILET_REQUEST,MSA,synthetic,SYN-13-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0260,هل ترغب في مساعدة للوصول إلى الحمام؟,TOILET_REQUEST,MSA,synthetic,SYN-13-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0261,بدك تنام؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0262,حابّة تنامي هسا؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0263,نعسان وبدك ترتاح بالنوم؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0264,حاسّة بالنعاس وبدك تنامي شوي؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0265,بتحب تاخد غفوة؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0266,نفسك تغفي شوي؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0267,جاهز تنام لليلة؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0268,بدك نتركك تنامي هالليلة؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0269,بتحب نأجل الحكي عشان تنام؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0270,بدك وقت للنوم قبل ما نكمل الحديث؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0271,بدك ترجع تنام بعد ما صحيت؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0272,حابّة تكمّلي نومتك؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0273,إذا حاب تنام، ممكن تأشّرلي؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0274,ورجيني إذا بدك وقت تنامي فيه,SLEEP_REQUEST,PS,synthetic,SYN-14-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0275,بتفضل تنام هسا ولا كمان شوي؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0276,إلك رغبة بالنوم بهالوقت؟,SLEEP_REQUEST,PS,synthetic,SYN-14-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0277,هل ترغب في النوم الآن؟,SLEEP_REQUEST,MSA,synthetic,SYN-14-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0278,هل تشعرين بالنعاس وترغبين في النوم؟,SLEEP_REQUEST,MSA,synthetic,SYN-14-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0279,هل تود أخذ غفوة قصيرة؟,SLEEP_REQUEST,MSA,synthetic,SYN-14-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0280,هل أنت مستعد للنوم هذه الليلة؟,SLEEP_REQUEST,MSA,synthetic,SYN-14-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0281,بدك نغير وضعيتك؟,POSITION_CHANGE,PS,synthetic,SYN-15-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0282,حابّة نعدّل طريقة قعدتك؟,POSITION_CHANGE,PS,synthetic,SYN-15-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0283,بدك تتقلب على جنبك؟,POSITION_CHANGE,PS,synthetic,SYN-15-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0284,بتحبي نلفك على الجنب التاني؟,POSITION_CHANGE,PS,synthetic,SYN-15-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0285,بدك تقعد بدل ما تضل ممدد؟,POSITION_CHANGE,PS,synthetic,SYN-15-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0286,حابّة نساعدك تصيري جالسة؟,POSITION_CHANGE,PS,synthetic,SYN-15-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0287,بدك تتمدد بدل القعدة؟,POSITION_CHANGE,PS,synthetic,SYN-15-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0288,بتحب نرجعك لوضعية الاستلقاء؟,POSITION_CHANGE,PS,synthetic,SYN-15-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0289,بدك نرفع راس التخت شوي؟,POSITION_CHANGE,PS,synthetic,SYN-15-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0290,نفسك نخلي الجزء اللي عند راسك أعلى؟,POSITION_CHANGE,PS,synthetic,SYN-15-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0291,بدك نغيّر مكان إيدك؟,POSITION_CHANGE,PS,synthetic,SYN-15-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0292,حابّة نعدّل وضع رجليك؟,POSITION_CHANGE,PS,synthetic,SYN-15-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0293,بدك نساعدك ترجع لورا بالقعدة؟,POSITION_CHANGE,PS,synthetic,SYN-15-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0294,بتحب نحرّك جسمك شوي لفوق بالتخت؟,POSITION_CHANGE,PS,synthetic,SYN-15-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0295,أي وضعية حاب تنتقل إلها؟,POSITION_CHANGE,PS,synthetic,SYN-15-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0296,ورجيني كيف بدك نعدّل وضع جسمك,POSITION_CHANGE,PS,synthetic,SYN-15-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0297,هل تريد تغيير وضعية جسمك؟,POSITION_CHANGE,MSA,synthetic,SYN-15-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0298,هل ترغبين في الاستدارة إلى الجانب الآخر؟,POSITION_CHANGE,MSA,synthetic,SYN-15-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0299,هل ترغب في الجلوس بدل الاستلقاء؟,POSITION_CHANGE,MSA,synthetic,SYN-15-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0300,هل تود الاستلقاء بدل الجلوس؟,POSITION_CHANGE,MSA,synthetic,SYN-15-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0301,بدك نحكي مع أهلك؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0302,حابّة تتواصلي مع حدا من العيلة؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0303,بدك نتصل بحدا من أهلك؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0304,في حدا من العيلة حاب تسمع صوته بالتلفون؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0305,بدك نبعث رسالة لأهلك؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0306,حابّة توصّلي إشي للعيلة برسالة؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0307,بتحب أهلك يزوروك؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0308,بدك نطلب من حدا من العيلة يجي يشوفك؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0309,في حدا معيّن من قرايبك بدك نحكيله؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0310,مين من العيلة بتحب نتواصل معه إلك؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0311,بدك تحكي مع أهلك مكالمة فيديو؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0312,حابّة تشوفي العيلة عن طريق الفيديو؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0313,بتحب نخبر أهلك إنك بدك تحكي معهم؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0314,بدك نرتّب وقت تتواصل فيه مع العيلة؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0315,بتحب حدا من أهلك يكون معك هون؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0316,حابّة نطلب من قريب إلك يقعد جنبك؟,CONTACT_FAMILY,PS,synthetic,SYN-16-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0317,هل ترغب في التواصل مع أسرتك؟,CONTACT_FAMILY,MSA,synthetic,SYN-16-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0318,هل تريدين أن نتصل بأحد أفراد عائلتك؟,CONTACT_FAMILY,MSA,synthetic,SYN-16-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0319,هل تود إرسال رسالة إلى أهلك؟,CONTACT_FAMILY,MSA,synthetic,SYN-16-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0320,هل ترغب في زيارة من عائلتك؟,CONTACT_FAMILY,MSA,synthetic,SYN-16-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0321,كيف نفسيتك هسا؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0322,شو شعورك من جوا بهالوقت؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0323,حاسس بخوف؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0324,في إشي مخوّفك هون؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0325,في عندك قلق من اللي حواليك؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0326,حاسّة حالك متوترة؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0327,زعلان من إشي؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0328,في حزن حاسّة فيه اليوم؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0329,حاسس حالك لحالك؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0330,في إحساس بالوحدة عندك؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0331,متضايق أو معصّب هسا؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0332,حاسّة إنك محبطة؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0333,من ناحية المشاعر، حاسس بالطمأنينة؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0334,بتحسي بأمان هون؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0335,أي صورة بتعبّر عن مزاجك اليوم؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0336,ممكن تختار الشعور الأقرب لإلك؟,EMOTIONAL_STATE,PS,synthetic,SYN-17-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0337,كيف تصف حالتك النفسية الآن؟,EMOTIONAL_STATE,MSA,synthetic,SYN-17-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0338,هل تشعر بالخوف؟,EMOTIONAL_STATE,MSA,synthetic,SYN-17-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0339,هل تشعرين بالقلق أو التوتر؟,EMOTIONAL_STATE,MSA,synthetic,SYN-17-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0340,هل تشعر بالحزن اليوم؟,EMOTIONAL_STATE,MSA,synthetic,SYN-17-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0341,فهمت علي؟,UNDERSTANDING,PS,synthetic,SYN-18-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0342,وصلتك الفكرة اللي حكيتها؟,UNDERSTANDING,PS,synthetic,SYN-18-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0343,الحكي اللي شرحته واضح إلك؟,UNDERSTANDING,PS,synthetic,SYN-18-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0344,في إشي مش مفهوم بكلامي؟,UNDERSTANDING,PS,synthetic,SYN-18-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0345,بدك أعيد الشرح؟,UNDERSTANDING,PS,synthetic,SYN-18-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0346,بتحبي أوضحلك الحكي مرة تانية؟,UNDERSTANDING,PS,synthetic,SYN-18-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0347,فهمت كيف تستخدم زر النداء؟,UNDERSTANDING,PS,synthetic,SYN-18-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0348,طريقة استعمال زر المساعدة واضحة؟,UNDERSTANDING,PS,synthetic,SYN-18-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0349,بتعرف شو بقصد بهالكلمة؟,UNDERSTANDING,PS,synthetic,SYN-18-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0350,المصطلح اللي استعملته مفهوم إلك؟,UNDERSTANDING,PS,synthetic,SYN-18-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0351,بتقدر تأكدلي إنك فهمت السؤال؟,UNDERSTANDING,PS,synthetic,SYN-18-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0352,ورجيني إذا سؤالي واضح إلك,UNDERSTANDING,PS,synthetic,SYN-18-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0353,فهمتي الخطوة اللي حكينا عنها؟,UNDERSTANDING,PS,synthetic,SYN-18-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0354,واضح عندك شو شرحنا بالخطوة الأخيرة؟,UNDERSTANDING,PS,synthetic,SYN-18-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0355,في جزء من الشرح بدك نبسّطه؟,UNDERSTANDING,PS,synthetic,SYN-18-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0356,بتحتاج نحكي بطريقة أوضح عشان تفهم؟,UNDERSTANDING,PS,synthetic,SYN-18-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0357,هل فهمت ما قلته؟,UNDERSTANDING,MSA,synthetic,SYN-18-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0358,هل الشرح واضح لك؟,UNDERSTANDING,MSA,synthetic,SYN-18-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0359,هل تريدين أن أعيد الشرح؟,UNDERSTANDING,MSA,synthetic,SYN-18-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0360,هل فهمت طريقة استخدام زر النداء؟,UNDERSTANDING,MSA,synthetic,SYN-18-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0361,شو محتاج هسا؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0362,شو الإشي اللي بتحتاجه بهاللحظة؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0363,في إشي بقدر أساعدك فيه؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0364,كيف ممكن نساعدك اليوم؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0365,شو بتحب نعمل إلك؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0366,في طلب حابّة تطلبيه منا؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0367,في إشي ناقصك هون؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0368,شو اللي بتحتاجيه ومش موجود جنبك؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0369,قبل ما أطلع، بدك إشي؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0370,في أي طلب إلك قبل ما أترك الغرفة؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0371,شو أول إشي بدك مساعدة فيه؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0372,من احتياجاتك هسا، شو الأهم إلك؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0373,إذا في إشي محتاجه، ممكن تفرجيني؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0374,ورجيني شو بدك من غير ما تحكي,GENERAL_NEEDS,PS,synthetic,SYN-19-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0375,حابب تطلب إشي غير اللي حكينا عنه؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0376,في أي حاجة تانية بتفكري فيها؟,GENERAL_NEEDS,PS,synthetic,SYN-19-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0377,ما الذي تحتاج إليه الآن؟,GENERAL_NEEDS,MSA,synthetic,SYN-19-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0378,كيف يمكنني مساعدتك؟,GENERAL_NEEDS,MSA,synthetic,SYN-19-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0379,هل لديك طلب تود إخبارنا به؟,GENERAL_NEEDS,MSA,synthetic,SYN-19-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0380,هل ينقصك شيء هنا؟,GENERAL_NEEDS,MSA,synthetic,SYN-19-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0381,بتحب نفتحلك الشباك؟,OTHER,PS,synthetic,SYN-20-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0382,بدك نسكّر الشباك؟,OTHER,PS,synthetic,SYN-20-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0383,الضو قوي على عيونك؟,OTHER,PS,synthetic,SYN-20-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0384,بدك نخفف إضاءة الغرفة؟,OTHER,PS,synthetic,SYN-20-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0385,صوت التلفزيون عالي عليك؟,OTHER,PS,synthetic,SYN-20-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0386,بتحب نطفي التلفزيون؟,OTHER,PS,synthetic,SYN-20-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0387,بتقدر تسمع صوتي بوضوح؟,OTHER,PS,synthetic,SYN-20-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0388,السماعة اللي لابسها شغالة معك؟,OTHER,PS,synthetic,SYN-20-F04,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0389,بتقدر تشوف الرموز عالشاشة؟,OTHER,PS,synthetic,SYN-20-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0390,بدك نكبّر الصور عشان تشوفها؟,OTHER,PS,synthetic,SYN-20-F05,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0391,حابب نقرّب زر النداء من إيدك؟,OTHER,PS,synthetic,SYN-20-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0392,بتقدر توصل لزر المساعدة؟,OTHER,PS,synthetic,SYN-20-F06,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0393,بدك نحافظ على خصوصيتك ونسكّر الستارة؟,OTHER,PS,synthetic,SYN-20-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0394,بتحب نسكّر باب الغرفة؟,OTHER,PS,synthetic,SYN-20-F07,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0395,بدك نظارتك من الطاولة؟,OTHER,PS,synthetic,SYN-20-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0396,بتحب نجيبلك إشي تقرأه؟,OTHER,PS,synthetic,SYN-20-F08,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0397,هل ترغب في فتح النافذة؟,OTHER,MSA,synthetic,SYN-20-F01,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0398,هل إضاءة الغرفة قوية على عينيك؟,OTHER,MSA,synthetic,SYN-20-F02,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0399,هل يزعجك صوت التلفاز؟,OTHER,MSA,synthetic,SYN-20-F03,FALSE,,pending,AI-authored pilot; human review pending.
+F-SYN-0400,هل تسمع صوتي بوضوح؟,OTHER,MSA,synthetic,SYN-20-F04,FALSE,,pending,AI-authored pilot; human review pending.

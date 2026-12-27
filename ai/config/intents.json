@@ -1,0 +1,897 @@
+[
+  {
+    "intent_id": "01",
+    "intent_name": "PAIN_PRESENCE",
+    "arabic_name": "وجود الألم",
+    "english_description": "Whether pain is present",
+    "arabic_description": "السؤال عن وجود الألم أو غيابه، ولو ارتبط بحركة أو وقت.",
+    "inclusion_rules": [
+      "وجود ألم الآن أو في سياق محدد؛ لا يطلب موضعًا أو مقدارًا."
+    ],
+    "exclusion_rules": [
+      "ذكر الألم وحده لا يكفي إذا كان المطلوب مكانه أو قوته.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "في إشي بوجعك؟",
+      "حاسس بأي وجع هسا",
+      "في عندك ألم حتى وإنت ساكت؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "وين بوجعك؟",
+        "correct_intent": "PAIN_LOCATION",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "قديش الوجع قوي؟",
+        "correct_intent": "PAIN_INTENSITY",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "PAIN_LOCATION",
+      "PAIN_INTENSITY"
+    ],
+    "response_type": "yes_no",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "02",
+    "intent_name": "PAIN_LOCATION",
+    "arabic_name": "مكان الألم",
+    "english_description": "Location or spatial spread of pain",
+    "arabic_description": "تحديد موضع الألم أو جهته أو امتداده في الجسم.",
+    "inclusion_rules": [
+      "أين، أي جهة، الإشارة إلى مكان، موضع بداية الانتشار."
+    ],
+    "exclusion_rules": [
+      "من متى بداية الألم زمنيًا هو PAIN_DURATION؛ وجوده فقط PAIN_PRESENCE.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "وين بوجعك؟",
+      "بأي محل حاسس بالوجع؟",
+      "بتقدر تأشّر على مكان الألم؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "في إشي بوجعك؟",
+        "correct_intent": "PAIN_PRESENCE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "من متى بلش الوجع؟",
+        "correct_intent": "PAIN_DURATION",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "PAIN_PRESENCE",
+      "PAIN_DURATION"
+    ],
+    "response_type": "body_map",
+    "expected_answer_options": [
+      "تحديد موضع على صورة الجسم",
+      "عدة مواضع",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "03",
+    "intent_name": "PAIN_INTENSITY",
+    "arabic_name": "شدة الألم",
+    "english_description": "Current or specified pain intensity",
+    "arabic_description": "مقدار قوة الألم أو درجة تحمله، دون مقارنة تغيره.",
+    "inclusion_rules": [
+      "درجة رقمية، خفيف أو شديد، مستوى التحمل، أعلى شدة في فترة."
+    ],
+    "exclusion_rules": [
+      "خف أم زاد مقارنة بوقت أو نشاط هو PAIN_CHANGE.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "قديش الوجع قوي؟",
+      "شو قوة الألم اللي حاسس فيه؟",
+      "من صفر لعشرة، قديش بتعطي الوجع؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "الوجع خف ولا زاد؟",
+        "correct_intent": "PAIN_CHANGE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "في إشي بوجعك؟",
+        "correct_intent": "PAIN_PRESENCE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "PAIN_CHANGE",
+      "PAIN_PRESENCE"
+    ],
+    "response_type": "intensity",
+    "expected_answer_options": [
+      "خفيف",
+      "متوسط",
+      "شديد",
+      "اختيار درجة من صفر إلى عشرة",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "04",
+    "intent_name": "PAIN_DURATION",
+    "arabic_name": "مدة الألم",
+    "english_description": "Onset, duration or temporal pattern of pain",
+    "arabic_description": "متى بدأ الألم وكم يستمر وهل هو متقطع.",
+    "inclusion_rules": [
+      "وقت البداية، مدة النوبة، الاستمرار والتقطع، دون مقارنة الشدة."
+    ],
+    "exclusion_rules": [
+      "التحسن والتفاقم عبر الزمن PAIN_CHANGE؛ من وين بداية الألم مكانيًا PAIN_LOCATION.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "من متى بلش الوجع؟",
+      "بتتذكر إمتى حسّيت بالألم أول مرة؟",
+      "صارلك قديش موجوع؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "الوجع خف ولا زاد؟",
+        "correct_intent": "PAIN_CHANGE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "وين بوجعك؟",
+        "correct_intent": "PAIN_LOCATION",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "PAIN_CHANGE",
+      "PAIN_LOCATION"
+    ],
+    "response_type": "duration",
+    "expected_answer_options": [
+      "منذ قليل",
+      "منذ ساعات",
+      "منذ أيام",
+      "يأتي ويذهب",
+      "تحديد وقت آخر",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "05",
+    "intent_name": "PAIN_CHANGE",
+    "arabic_name": "تغير الألم",
+    "english_description": "Improvement, worsening or stability of pain",
+    "arabic_description": "مقارنة الألم بحالته السابقة أو تغيره مع وضع أو نشاط.",
+    "inclusion_rules": [
+      "خف، زاد، بقي كما كان، عوامل تغير الشدة؛ المقارنة قد تكون ضمنية."
+    ],
+    "exclusion_rules": [
+      "وقت البداية دون مقارنة PAIN_DURATION؛ الشدة المطلقة PAIN_INTENSITY.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "الوجع خف ولا زاد؟",
+      "الألم هسا أحسن ولا أسوأ من قبل؟",
+      "مقارنة بالصبح، كيف صار وجعك؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "من متى بلش الوجع؟",
+        "correct_intent": "PAIN_DURATION",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "قديش الوجع قوي؟",
+        "correct_intent": "PAIN_INTENSITY",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "PAIN_DURATION",
+      "PAIN_INTENSITY"
+    ],
+    "response_type": "change",
+    "expected_answer_options": [
+      "أخف",
+      "أشد",
+      "كما هو",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "06",
+    "intent_name": "NAUSEA_PRESENCE",
+    "arabic_name": "وجود الغثيان",
+    "english_description": "Presence of nausea or urge to vomit",
+    "arabic_description": "وجود الغثيان أو لعية النفس أو الرغبة في التقيؤ.",
+    "inclusion_rules": [
+      "الإحساس بالرغبة في الترجيع ولو ارتبط برائحة أو جلوس."
+    ],
+    "exclusion_rules": [
+      "الدوخة أو دوران الغرفة وحدهما DIZZINESS_PRESENCE؛ لا تشخّص سبب الغثيان.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "حاسس إنك بدك تستفرغ؟",
+      "حاسّة بغثيان هسا؟",
+      "في عندك لعية نفس؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "حاسس بدوخة؟",
+        "correct_intent": "DIZZINESS_PRESENCE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "حابب تاكل إشي؟",
+        "correct_intent": "FOOD_REQUEST",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "DIZZINESS_PRESENCE",
+      "FOOD_REQUEST"
+    ],
+    "response_type": "yes_no",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "07",
+    "intent_name": "DIZZINESS_PRESENCE",
+    "arabic_name": "وجود الدوخة",
+    "english_description": "Presence of dizziness or spinning sensation",
+    "arabic_description": "الدوخة والدوار ودوران المكان أو خفة الرأس الموصوفة كدوخة.",
+    "inclusion_rules": [
+      "السؤال عن الدوخة في الراحة أو بعد الوقوف أو حركة الرأس."
+    ],
+    "exclusion_rules": [
+      "الرغبة بالترجيع وحدها NAUSEA_PRESENCE؛ فقد السمع موضوع OTHER.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "حاسس بدوخة؟",
+      "في عندك دوار هسا؟",
+      "حاسّة الدنيا بتلف حواليك؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "حاسس إنك بدك تستفرغ؟",
+        "correct_intent": "NAUSEA_PRESENCE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "NAUSEA_PRESENCE",
+      "OTHER"
+    ],
+    "response_type": "yes_no",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "08",
+    "intent_name": "BREATHING_DIFFICULTY",
+    "arabic_name": "صعوبة التنفس",
+    "english_description": "Presence of breathing difficulty",
+    "arabic_description": "وجود ضيق نفس أو صعوبة أو جهد في التنفس.",
+    "inclusion_rules": [
+      "سهولة التنفس، كفاية الهواء، الجهد لإدخال النفس أو إخراجه."
+    ],
+    "exclusion_rules": [
+      "ألم مع النفس مع سؤال عن وجود الألم PAIN_PRESENCE؛ لا تستنتج مرضًا.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "حاسس بصعوبة بالتنفس؟",
+      "في ضيق بنفسك هسا؟",
+      "عم بتقدري تاخدي نفس بسهولة؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "في إشي بوجعك؟",
+        "correct_intent": "PAIN_PRESENCE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "PAIN_PRESENCE",
+      "OTHER"
+    ],
+    "response_type": "yes_no",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "09",
+    "intent_name": "TEMPERATURE_FEELING",
+    "arabic_name": "الإحساس بالحرارة",
+    "english_description": "Subjective feeling of cold, warmth or heat",
+    "arabic_description": "إحساس المريض بالبرد أو الحر أو ملاءمة حرارة الغرفة.",
+    "inclusion_rules": [
+      "بردان، حران، دفء، سخونة محسوسة؛ حرارة ذاتية وليست قياسًا."
+    ],
+    "exclusion_rules": [
+      "الراحة العامة COMFORT_CHECK؛ طلب فتح الشباك دون ذكر الشعور OTHER.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "حاسس ببرد ولا حر؟",
+      "إنتِ بردانة ولا حرانة؟",
+      "حاسس جسمك بارد؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "مرتاح هيك؟",
+        "correct_intent": "COMFORT_CHECK",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "COMFORT_CHECK",
+      "OTHER"
+    ],
+    "response_type": "temperature",
+    "expected_answer_options": [
+      "برد",
+      "حر",
+      "مناسب",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "10",
+    "intent_name": "COMFORT_CHECK",
+    "arabic_name": "الراحة الجسدية",
+    "english_description": "Physical comfort in the current setup",
+    "arabic_description": "مدى الراحة الجسدية في الوضع الحالي دون طلب تغييره.",
+    "inclusion_rules": [
+      "هل القعدة أو السرير أو المخدة أو الغطاء مريح؛ إزعاج جسدي عام."
+    ],
+    "exclusion_rules": [
+      "هل تريد تغيير وضعك POSITION_CHANGE؛ برد أو حر صريح TEMPERATURE_FEELING؛ الشعور النفسي EMOTIONAL_STATE.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "مرتاح هيك؟",
+      "إنتِ مرتاحة هسا؟",
+      "القعدة هاي مريحة إلك؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "بدك نغير وضعيتك؟",
+        "correct_intent": "POSITION_CHANGE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "حاسس ببرد ولا حر؟",
+        "correct_intent": "TEMPERATURE_FEELING",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "كيف نفسيتك هسا؟",
+        "correct_intent": "EMOTIONAL_STATE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "POSITION_CHANGE",
+      "TEMPERATURE_FEELING",
+      "EMOTIONAL_STATE"
+    ],
+    "response_type": "comfort",
+    "expected_answer_options": [
+      "مرتاح",
+      "غير مرتاح",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "11",
+    "intent_name": "WATER_REQUEST",
+    "arabic_name": "الرغبة بالشرب",
+    "english_description": "Desire for water or another drink",
+    "arabic_description": "سؤال مقدم الرعاية عن رغبة المريض بالشرب.",
+    "inclusion_rules": [
+      "عرض الماء أو الشراب، العطش المقترن بالرغبة، كمية أو توقيت الشرب."
+    ],
+    "exclusion_rules": [
+      "الجوع FOOD_REQUEST؛ لا يعني تأكيد الرغبة السماح الطبي بالشرب.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "بدك تشرب مي؟",
+      "حابّة تشربي شوية مي هسا؟",
+      "عطشان وبدك مي؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "حابب تاكل إشي؟",
+        "correct_intent": "FOOD_REQUEST",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "شو محتاج هسا؟",
+        "correct_intent": "GENERAL_NEEDS",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "FOOD_REQUEST",
+      "GENERAL_NEEDS"
+    ],
+    "response_type": "yes_no",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "لاحقًا",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "12",
+    "intent_name": "FOOD_REQUEST",
+    "arabic_name": "الرغبة بالأكل",
+    "english_description": "Desire for food",
+    "arabic_description": "سؤال عن الرغبة بالطعام أو وجبة أو الاستمرار في الأكل.",
+    "inclusion_rules": [
+      "عرض الطعام، الجوع المقترن بالرغبة، وجبة خفيفة أو توقيت الأكل."
+    ],
+    "exclusion_rules": [
+      "الشراب WATER_REQUEST؛ الغثيان NAUSEA_PRESENCE؛ الرغبة ليست إذنًا بالتغذية.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "حابب تاكل إشي؟",
+      "بدك إشي للأكل هسا؟",
+      "جوعانة وبدك تاكلي؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "بدك تشرب مي؟",
+        "correct_intent": "WATER_REQUEST",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "حاسس إنك بدك تستفرغ؟",
+        "correct_intent": "NAUSEA_PRESENCE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "WATER_REQUEST",
+      "NAUSEA_PRESENCE"
+    ],
+    "response_type": "yes_no",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "لاحقًا",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "13",
+    "intent_name": "TOILET_REQUEST",
+    "arabic_name": "الحاجة للحمام",
+    "english_description": "Need to use the toilet",
+    "arabic_description": "حاجة للحمام أو التبول أو التبرز أو مساعدة للوصول إليه.",
+    "inclusion_rules": [
+      "الهدف الأساسي استخدام الحمام بما فيه كرسي الحمام."
+    ],
+    "exclusion_rules": [
+      "مجرد تغيير وضع الجسم POSITION_CHANGE؛ تفاصيل الأعراض البولية خارج النطاق OTHER.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "بدك تروح عالحمام؟",
+      "محتاجة تروحي على الحمام هسا؟",
+      "حاسس إنك بحاجة تتبوّل؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "بدك نغير وضعيتك؟",
+        "correct_intent": "POSITION_CHANGE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "POSITION_CHANGE",
+      "OTHER"
+    ],
+    "response_type": "yes_no",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "أحتاج مساعدة",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "14",
+    "intent_name": "SLEEP_REQUEST",
+    "arabic_name": "الرغبة بالنوم",
+    "english_description": "Desire to sleep or nap",
+    "arabic_description": "الرغبة بالنوم أو غفوة أو استكمال النوم.",
+    "inclusion_rules": [
+      "نعاس مع رغبة بالنوم أو توقيت النوم أو تأجيل الحديث للنوم."
+    ],
+    "exclusion_rules": [
+      "مدى راحة السرير COMFORT_CHECK؛ تاريخ اضطرابات النوم OTHER.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "بدك تنام؟",
+      "حابّة تنامي هسا؟",
+      "نعسان وبدك ترتاح بالنوم؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "مرتاح هيك؟",
+        "correct_intent": "COMFORT_CHECK",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "COMFORT_CHECK",
+      "OTHER"
+    ],
+    "response_type": "yes_no",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "لاحقًا",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "15",
+    "intent_name": "POSITION_CHANGE",
+    "arabic_name": "تغيير الوضعية",
+    "english_description": "Desire for a different body position",
+    "arabic_description": "الرغبة بتعديل وضع الجسم أو أحد أطرافه أو رفع رأس السرير.",
+    "inclusion_rules": [
+      "التحول بين جلوس واستلقاء، التقلب، تعديل مكان الطرف."
+    ],
+    "exclusion_rules": [
+      "الراحة في الوضع الحالي COMFORT_CHECK؛ نقل غرض خارجي OTHER؛ الذهاب للحمام TOILET_REQUEST.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "بدك نغير وضعيتك؟",
+      "حابّة نعدّل طريقة قعدتك؟",
+      "بدك تتقلب على جنبك؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "مرتاح هيك؟",
+        "correct_intent": "COMFORT_CHECK",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بدك تروح عالحمام؟",
+        "correct_intent": "TOILET_REQUEST",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "COMFORT_CHECK",
+      "TOILET_REQUEST",
+      "OTHER"
+    ],
+    "response_type": "position",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "تحديد الوضعية المطلوبة",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "16",
+    "intent_name": "CONTACT_FAMILY",
+    "arabic_name": "التواصل مع الأهل",
+    "english_description": "Desire to contact or have family present",
+    "arabic_description": "الاتصال أو الرسائل أو الزيارة أو حضور أحد أفراد العائلة.",
+    "inclusion_rules": [
+      "الرغبة في التواصل، اختيار قريب، ترتيب مكالمة أو حضور."
+    ],
+    "exclusion_rules": [
+      "تاريخ مرضي للعائلة OTHER؛ إحساس الوحدة دون طلب تواصل EMOTIONAL_STATE.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "بدك نحكي مع أهلك؟",
+      "حابّة تتواصلي مع حدا من العيلة؟",
+      "بدك نتصل بحدا من أهلك؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "كيف نفسيتك هسا؟",
+        "correct_intent": "EMOTIONAL_STATE",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "EMOTIONAL_STATE",
+      "OTHER"
+    ],
+    "response_type": "family_contact",
+    "expected_answer_options": [
+      "نعم",
+      "لا",
+      "تحديد قريب أو طريقة تواصل",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "17",
+    "intent_name": "EMOTIONAL_STATE",
+    "arabic_name": "الحالة العاطفية",
+    "english_description": "Current emotional state",
+    "arabic_description": "الحالة النفسية والمشاعر مثل الخوف والقلق والحزن والطمأنينة.",
+    "inclusion_rules": [
+      "المزاج والشعور بالأمان أو الوحدة أو الإحباط، دون تشخيص نفسي."
+    ],
+    "exclusion_rules": [
+      "الراحة الجسدية COMFORT_CHECK؛ طلب الاتصال بالأهل CONTACT_FAMILY.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "كيف نفسيتك هسا؟",
+      "شو شعورك من جوا بهالوقت؟",
+      "حاسس بخوف؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "مرتاح هيك؟",
+        "correct_intent": "COMFORT_CHECK",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بدك نحكي مع أهلك؟",
+        "correct_intent": "CONTACT_FAMILY",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "COMFORT_CHECK",
+      "CONTACT_FAMILY"
+    ],
+    "response_type": "emotion",
+    "expected_answer_options": [
+      "خوف",
+      "قلق",
+      "حزن",
+      "طمأنينة",
+      "غضب",
+      "شعور آخر",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "18",
+    "intent_name": "UNDERSTANDING",
+    "arabic_name": "فهم الشرح",
+    "english_description": "Understanding of a question or explanation",
+    "arabic_description": "هل فهم المريض الكلام أو السؤال أو التعليمات.",
+    "inclusion_rules": [
+      "وضوح المعنى، إعادة الشرح للتوضيح، فهم طريقة استخدام."
+    ],
+    "exclusion_rules": [
+      "سماع الصوت أو رؤية الرموز دون فهم OTHER؛ لا تستنتج الفهم من الموافقة.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "فهمت علي؟",
+      "وصلتك الفكرة اللي حكيتها؟",
+      "الحكي اللي شرحته واضح إلك؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "شو محتاج هسا؟",
+        "correct_intent": "GENERAL_NEEDS",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "OTHER",
+      "GENERAL_NEEDS"
+    ],
+    "response_type": "understanding",
+    "expected_answer_options": [
+      "فهمت",
+      "لم أفهم",
+      "أعد الشرح",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "19",
+    "intent_name": "GENERAL_NEEDS",
+    "arabic_name": "احتياجات عامة",
+    "english_description": "Open-ended request for patient needs",
+    "arabic_description": "دعوة مفتوحة ليعبّر المريض عن احتياجاته دون تحديد موضوع.",
+    "inclusion_rules": [
+      "شو محتاج، كيف أساعدك، هل لديك أي طلب آخر."
+    ],
+    "exclusion_rules": [
+      "سؤال محدد غير مدعوم OTHER؛ احتياج محدد له فئة يصنّف فيها.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "شو محتاج هسا؟",
+      "شو الإشي اللي بتحتاجه بهاللحظة؟",
+      "في إشي بقدر أساعدك فيه؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "بتحب نفتحلك الشباك؟",
+        "correct_intent": "OTHER",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "بدك تشرب مي؟",
+        "correct_intent": "WATER_REQUEST",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "OTHER",
+      "WATER_REQUEST"
+    ],
+    "response_type": "open_needs",
+    "expected_answer_options": [
+      "تحديد احتياج",
+      "لا أحتاج شيئًا الآن",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  },
+  {
+    "intent_id": "20",
+    "intent_name": "OTHER",
+    "arabic_name": "موضوع آخر",
+    "english_description": "Meaningful healthcare communication outside supported topics",
+    "arabic_description": "أسئلة تواصل ذات معنى عن موضوع محدد خارج الفئات التسع عشرة.",
+    "inclusion_rules": [
+      "الإضاءة، الأصوات، الرؤية، السمع، الخصوصية، الوصول للأجهزة، أشياء شخصية عامة دون هوية."
+    ],
+    "exclusion_rules": [
+      "ليس فئة لكل الغموض أو الأخطاء أو سؤال متعدد النوايا؛ GENERAL_NEEDS دعوة مفتوحة غير محددة.",
+      "افصل الأسئلة متعددة النوايا ولا تجبرها على فئة واحدة."
+    ],
+    "positive_examples": [
+      "بتحب نفتحلك الشباك؟",
+      "بدك نسكّر الشباك؟",
+      "الضو قوي على عيونك؟"
+    ],
+    "confusing_examples": [
+      {
+        "text": "شو محتاج هسا؟",
+        "correct_intent": "GENERAL_NEEDS",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "فهمت علي؟",
+        "correct_intent": "UNDERSTANDING",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      },
+      {
+        "text": "مرتاح هيك؟",
+        "correct_intent": "COMFORT_CHECK",
+        "reason": "المطلوب مختلف؛ طبّق حدود الإدراج والاستبعاد للفئتين."
+      }
+    ],
+    "commonly_confused_intents": [
+      "GENERAL_NEEDS",
+      "UNDERSTANDING",
+      "COMFORT_CHECK"
+    ],
+    "response_type": "clarification",
+    "expected_answer_options": [
+      "توضيح السؤال أو عرض خيارات مؤكدة بعد مراجعتها",
+      "لا أعرف",
+      "لا أستطيع الإجابة",
+      "إجابة أخرى"
+    ]
+  }
+]
