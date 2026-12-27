@@ -4,6 +4,9 @@
 work, local setup and the next owner's ordered tasks. Collect independent human
 questions before viewing synthetic examples.
 
+**Speech AI:** See the [Fahmak V1 speech guide](docs/WHISPER_INTEGRATION.md)
+for Palestinian Arabic transcription, pilot results, setup and backend confirmation.
+
 ## Phase 1 pilot dataset and review workflow
 
 Phase 1 now adds 400 synthetic Arabic questions (20 intents; 80% PS / 20% MSA),
