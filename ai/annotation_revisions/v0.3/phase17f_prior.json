@@ -1,0 +1,368 @@
+{
+  "accuracy": 0.8484848484848485,
+  "false_rate": 0.1515151515151515,
+  "balanced": 0.9073529411764707,
+  "macro": 0.8886981566820277,
+  "per_class": {
+    "BREATHING_DIFFICULTY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "COMFORT_CHECK": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "CONTACT_FAMILY": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "DIZZINESS_PRESENCE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "EMOTIONAL_STATE": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 2,
+      "false_rate": 0.5
+    },
+    "FOOD_REQUEST": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3,
+      "false_rate": 0.33333333333333337
+    },
+    "GENERAL_NEEDS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "false_rate": 0.0
+    },
+    "NAUSEA_PRESENCE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "OTHER": {
+      "precision": 0.7857142857142857,
+      "recall": 0.6470588235294118,
+      "f1": 0.7096774193548387,
+      "support": 17,
+      "false_rate": 0.3529411764705882
+    },
+    "PAIN_CHANGE": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3,
+      "false_rate": 0.33333333333333337
+    },
+    "PAIN_DURATION": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "support": 2,
+      "false_rate": 0.0
+    },
+    "PAIN_INTENSITY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2,
+      "false_rate": 0.0
+    },
+    "PAIN_LOCATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 2,
+      "false_rate": 0.0
+    },
+    "PAIN_PRESENCE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1,
+      "false_rate": 0.0
+    },
+    "POSITION_CHANGE": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 3,
+      "false_rate": 0.33333333333333337
+    },
+    "SLEEP_REQUEST": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "TEMPERATURE_FEELING": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "TOILET_REQUEST": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "UNDERSTANDING": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1": 0.75,
+      "support": 3,
+      "false_rate": 0.0
+    },
+    "WATER_REQUEST": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 3,
+      "false_rate": 0.0
+    }
+  },
+  "predicted_class_calibration": {
+    "BREATHING_DIFFICULTY": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 1.0,
+      "mean_confidence": 0.8261913201411714
+    },
+    "COMFORT_CHECK": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 1.0,
+      "mean_confidence": 0.988407788943876
+    },
+    "CONTACT_FAMILY": {
+      "n": 4,
+      "coverage": 0.06060606060606061,
+      "accuracy": 0.75,
+      "mean_confidence": 0.8329930785186344
+    },
+    "DIZZINESS_PRESENCE": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 1.0,
+      "mean_confidence": 0.6767637296988304
+    },
+    "EMOTIONAL_STATE": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.5419009861235105
+    },
+    "FOOD_REQUEST": {
+      "n": 2,
+      "coverage": 0.030303030303030304,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9856441231654853
+    },
+    "GENERAL_NEEDS": {
+      "n": 1,
+      "coverage": 0.015151515151515152,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9791924513499283
+    },
+    "NAUSEA_PRESENCE": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9968094136705724
+    },
+    "OTHER": {
+      "n": 14,
+      "coverage": 0.21212121212121213,
+      "accuracy": 0.7857142857142857,
+      "mean_confidence": 0.6775369269381123
+    },
+    "PAIN_CHANGE": {
+      "n": 2,
+      "coverage": 0.030303030303030304,
+      "accuracy": 1.0,
+      "mean_confidence": 0.6695559192934981
+    },
+    "PAIN_DURATION": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 0.6666666666666666,
+      "mean_confidence": 0.7068050962179009
+    },
+    "PAIN_INTENSITY": {
+      "n": 2,
+      "coverage": 0.030303030303030304,
+      "accuracy": 1.0,
+      "mean_confidence": 0.8592784701784708
+    },
+    "PAIN_LOCATION": {
+      "n": 2,
+      "coverage": 0.030303030303030304,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9764377191323941
+    },
+    "PAIN_PRESENCE": {
+      "n": 1,
+      "coverage": 0.015151515151515152,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9840772774147216
+    },
+    "POSITION_CHANGE": {
+      "n": 2,
+      "coverage": 0.030303030303030304,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9963499803128087
+    },
+    "SLEEP_REQUEST": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 1.0,
+      "mean_confidence": 0.6118697183225863
+    },
+    "TEMPERATURE_FEELING": {
+      "n": 4,
+      "coverage": 0.06060606060606061,
+      "accuracy": 0.75,
+      "mean_confidence": 0.8694900009313504
+    },
+    "TOILET_REQUEST": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 1.0,
+      "mean_confidence": 0.801399466595725
+    },
+    "UNDERSTANDING": {
+      "n": 5,
+      "coverage": 0.07575757575757576,
+      "accuracy": 0.6,
+      "mean_confidence": 0.7032945555793141
+    },
+    "WATER_REQUEST": {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 1.0,
+      "mean_confidence": 0.984143574868518
+    }
+  },
+  "bins": [
+    {
+      "n": 0
+    },
+    {
+      "n": 0
+    },
+    {
+      "n": 0
+    },
+    {
+      "n": 6,
+      "coverage": 0.09090909090909091,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.356770788169261
+    },
+    {
+      "n": 9,
+      "coverage": 0.13636363636363635,
+      "accuracy": 0.5555555555555556,
+      "mean_confidence": 0.4612674466300582
+    },
+    {
+      "n": 1,
+      "coverage": 0.015151515151515152,
+      "accuracy": 1.0,
+      "mean_confidence": 0.5736407777204003
+    },
+    {
+      "n": 7,
+      "coverage": 0.10606060606060606,
+      "accuracy": 0.7142857142857143,
+      "mean_confidence": 0.6346191746066173
+    },
+    {
+      "n": 3,
+      "coverage": 0.045454545454545456,
+      "accuracy": 1.0,
+      "mean_confidence": 0.7395999348279819
+    },
+    {
+      "n": 4,
+      "coverage": 0.06060606060606061,
+      "accuracy": 1.0,
+      "mean_confidence": 0.8503855672520251
+    },
+    {
+      "n": 36,
+      "coverage": 0.5454545454545454,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9784513524267572
+    }
+  ],
+  "ece": 0.06255533255337904,
+  "selective": {
+    "0": {
+      "n": 66,
+      "coverage": 1.0,
+      "accuracy": 0.8484848484848485,
+      "mean_confidence": 0.7901908713561836
+    },
+    "0.55": {
+      "n": 51,
+      "coverage": 0.7727272727272727,
+      "accuracy": 0.9607843137254902,
+      "mean_confidence": 0.8992267796239615
+    },
+    "0.7": {
+      "n": 43,
+      "coverage": 0.6515151515151515,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9498742037408212
+    },
+    "0.85": {
+      "n": 39,
+      "coverage": 0.5909090909090909,
+      "accuracy": 1.0,
+      "mean_confidence": 0.969828306136375
+    },
+    "0.95": {
+      "n": 31,
+      "coverage": 0.4696969696969697,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9895357485346142
+    }
+  },
+  "low_correct": 7,
+  "high_wrong": 0,
+  "errors": {
+    "PAIN_CHANGE -> PAIN_DURATION": 1,
+    "OTHER -> EMOTIONAL_STATE": 2,
+    "OTHER -> TEMPERATURE_FEELING": 1,
+    "OTHER -> UNDERSTANDING": 2,
+    "OTHER -> CONTACT_FAMILY": 1,
+    "EMOTIONAL_STATE -> OTHER": 1,
+    "FOOD_REQUEST -> OTHER": 1,
+    "POSITION_CHANGE -> OTHER": 1
+  }
+}

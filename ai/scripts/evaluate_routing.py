@@ -19,18 +19,26 @@ TARGETS = dict(clear=SINGLE, negated=SINGLE, compound="compound",
                ambiguous="clarification", unsupported="unsupported", asr_error="clarification")
 
 
-def cases():
-    rows = read_csv(DATA)[0]
+REVISED = DATA.with_name("routing_evaluation_v0.2.csv")
+CURRENT = DATA.with_name("routing_evaluation_v0.3.csv")
+
+
+def cases(path=DATA):
+    revised = path == REVISED
+    rows = read_csv(path)[0]
     counts = Counter(r["category"] for r in rows)
     if (len(rows) != 100 or set(counts) != set(TARGETS)
-            or not set(counts.values()) <= {16, 17}
+            or (not revised and not set(counts.values()) <= {16, 17})
+            or (revised and counts != dict(clear=18, compound=17, ambiguous=17,
+                                           unsupported=16, negated=16, asr_error=16))
             or any(len({r[k] for r in rows}) != 100 for k in ("id", "group_id"))):
         raise ValueError("Unexpected evaluation cohort")
     for r in rows:
         labels = json.loads(r["expected_intents"])
         cat = r["category"]
         asr = cat == "asr_error"
-        if not (r["text"].strip() and r["source"] == "synthetic" and r["review_status"] == "pending"
+        status = "human_confirmed" if path in (REVISED, CURRENT) and r["id"] == "B-060" else "pending"
+        if not (r["text"].strip() and r["source"] == "synthetic" and r["review_status"] == status
                 and r["expected_route"] == TARGETS[cat] and set(labels) <= set(LABELS)
                 and len(labels) == len(set(labels)) == {"ambiguous": 0, "compound": 2}.get(cat, 1)
                 and ("OTHER" in labels) == (cat == "unsupported")
@@ -38,6 +46,13 @@ def cases():
                 and r["asr_certain"] == ("false" if asr else "")
                 and bool(r["asr_error"]) == asr):
             raise ValueError(r["id"])
+    if path == CURRENT:
+        original = cases(DATA)
+        for row in original:
+            if row["id"] == "B-060":
+                row["review_status"] = "human_confirmed"
+        if rows != original:
+            raise ValueError("Unexpected change in v0.3")
     return rows
 
 
@@ -46,7 +61,11 @@ def overlap(rows):
     files = []
     for folder in ("data", "reports"):
         for path in sorted((ROOT / folder).rglob("*.csv")):
-            if path == DATA or path.name == "routing_17b_results.csv":
+            # Same cohort and its exports are intentional copies, not external sources.
+            if path in (DATA, REVISED, CURRENT) or path.name in {
+                "routing_17b_results.csv", "routing_17c_v0.1_results.csv",
+                "routing_17c_v0.2_results.csv",
+            }:
                 continue
             records, fields = read_csv(path)
             for field in ("text", "Question", "clean_text"):
@@ -132,8 +151,8 @@ def evaluate(row, mode, raw):
                 intent_correct=raw["intent"] == labels[0] if len(labels) == 1 else None, **outcome)
 
 
-def main():
-    rows = cases()
+def run(path, prefix):
+    rows = cases(path)
     audit = overlap(rows)
     print(audit)
     if audit["normalized_matches"] or audit["near_ids"]:
@@ -141,19 +160,24 @@ def main():
     # Diagnostic raw scoring is separate from the router, even for early exits.
     raw = {r["id"]: classify_question(r["text"]) for r in rows}
     output = []
-    report = dict(dataset_sha256=hashlib.sha256(DATA.read_bytes()).hexdigest(), overlap=audit,
-                  note="Synthetic pending labels. Mock scenarios are controls, not LLM performance.", modes={})
+    report = dict(dataset_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), overlap=audit,
+                  note="Provisional synthetic labels. Mock scenarios are controls, not LLM performance.", modes={})
     for mode in ("no_verifier", "mock_oracle", "mock_agree"):
         results = [evaluate(r, mode, raw[r["id"]]) for r in rows]
         output.extend(results)
         report["modes"][mode] = dict(overall=metrics(results), by_category={
             k: metrics([r for r in results if r["category"] == k]) for k in TARGETS})
         print(mode, metrics(results))
-    with (OUT / "routing_17b_results.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+    with (OUT / f"{prefix}_results.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(output[0]))
         writer.writeheader()
         writer.writerows(output)
-    (OUT / "routing_17b_metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (OUT / f"{prefix}_metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def main():
+    run(DATA, "routing_17b")
 
 
 if __name__ == "__main__":
