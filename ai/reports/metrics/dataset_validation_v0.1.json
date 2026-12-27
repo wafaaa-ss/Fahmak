@@ -1,0 +1,166 @@
+{
+  "valid": true,
+  "total": 400,
+  "errors": [],
+  "warnings": [
+    "Potential near duplicates require human review; nothing removed automatically."
+  ],
+  "intent_distribution": {
+    "PAIN_PRESENCE": 20,
+    "PAIN_LOCATION": 20,
+    "PAIN_INTENSITY": 20,
+    "PAIN_DURATION": 20,
+    "PAIN_CHANGE": 20,
+    "NAUSEA_PRESENCE": 20,
+    "DIZZINESS_PRESENCE": 20,
+    "BREATHING_DIFFICULTY": 20,
+    "TEMPERATURE_FEELING": 20,
+    "COMFORT_CHECK": 20,
+    "WATER_REQUEST": 20,
+    "FOOD_REQUEST": 20,
+    "TOILET_REQUEST": 20,
+    "SLEEP_REQUEST": 20,
+    "POSITION_CHANGE": 20,
+    "CONTACT_FAMILY": 20,
+    "EMOTIONAL_STATE": 20,
+    "UNDERSTANDING": 20,
+    "GENERAL_NEEDS": 20,
+    "OTHER": 20
+  },
+  "dialect_distribution": {
+    "PS": 320,
+    "MSA": 80
+  },
+  "dialect_by_intent": {
+    "PAIN_PRESENCE": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "PAIN_LOCATION": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "PAIN_INTENSITY": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "PAIN_DURATION": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "PAIN_CHANGE": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "NAUSEA_PRESENCE": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "DIZZINESS_PRESENCE": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "BREATHING_DIFFICULTY": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "TEMPERATURE_FEELING": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "COMFORT_CHECK": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "WATER_REQUEST": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "FOOD_REQUEST": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "TOILET_REQUEST": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "SLEEP_REQUEST": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "POSITION_CHANGE": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "CONTACT_FAMILY": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "EMOTIONAL_STATE": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "UNDERSTANDING": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "GENERAL_NEEDS": {
+      "PS": 16,
+      "MSA": 4
+    },
+    "OTHER": {
+      "PS": 16,
+      "MSA": 4
+    }
+  },
+  "source_distribution": {
+    "synthetic": 400
+  },
+  "review_distribution": {
+    "pending": 400
+  },
+  "group_count": 160,
+  "exact_duplicates": [],
+  "normalized_duplicates": [],
+  "near_duplicate_threshold": 0.82,
+  "near_duplicates": [
+    {
+      "ids": [
+        "F-SYN-0387",
+        "F-SYN-0400"
+      ],
+      "score": 0.8336,
+      "same_group": true,
+      "same_intent": true
+    }
+  ],
+  "potential_pii": [],
+  "question_word_lengths": {
+    "min": 2,
+    "max": 9,
+    "mean": 5.01,
+    "median": 5.0,
+    "histogram": {
+      "2": 8,
+      "3": 48,
+      "4": 87,
+      "5": 117,
+      "6": 81,
+      "7": 47,
+      "8": 11,
+      "9": 1
+    }
+  },
+  "challenge": {
+    "valid": true,
+    "total": 100,
+    "distribution": {
+      "compound": 25,
+      "unsupported": 25,
+      "ambiguous": 20,
+      "negated": 15,
+      "asr_error": 15
+    },
+    "errors": []
+  }
+}

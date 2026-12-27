@@ -1,0 +1,106 @@
+# type blocks; route|expected labels (comma separated; - means undetermined)|question
+[compound]
+clarification|WATER_REQUEST,FOOD_REQUEST|بدك تشرب مي ولا تاكل؟
+clarification|PAIN_LOCATION,PAIN_INTENSITY|وين بوجعك وقديش الألم قوي؟
+clarification|NAUSEA_PRESENCE,DIZZINESS_PRESENCE|حاسس بغثيان ودوخة بنفس الوقت؟
+clarification|SLEEP_REQUEST,POSITION_CHANGE|بدك تنام ولا نغيّر وضعيتك؟
+clarification|CONTACT_FAMILY,GENERAL_NEEDS|بدك نحكي مع أهلك وفي إشي تاني محتاجه؟
+clarification|PAIN_DURATION,PAIN_CHANGE|من متى الألم وهل عم يزيد؟
+clarification|COMFORT_CHECK,TEMPERATURE_FEELING|مرتاح هون ولا بردان؟
+clarification|BREATHING_DIFFICULTY,PAIN_PRESENCE|نفسك ضايق وفي وجع كمان؟
+clarification|TOILET_REQUEST,WATER_REQUEST|بدك الحمام ولا شوية مي؟
+clarification|EMOTIONAL_STATE,UNDERSTANDING|خايف ولا مش فاهم اللي شرحته؟
+clarification|PAIN_PRESENCE,PAIN_LOCATION|في وجع ووين مكانه؟
+clarification|FOOD_REQUEST,SLEEP_REQUEST|حابّة تتعشي وبعدين تنامي؟
+clarification|POSITION_CHANGE,COMFORT_CHECK|بدك نقعدك وهل المخدة مريحة؟
+clarification|CONTACT_FAMILY,EMOTIONAL_STATE|حاسس بالوحدة وبدك تتصل بالعيلة؟
+clarification|PAIN_INTENSITY,PAIN_DURATION|شو شدة الوجع وقديش صارله؟
+clarification|TEMPERATURE_FEELING,WATER_REQUEST|حرانة وبدك مي؟
+clarification|UNDERSTANDING,OTHER|سامعني منيح وفاهم سؤالي؟
+clarification|TOILET_REQUEST,POSITION_CHANGE|بدك تروح عالحمام ولا بس تعدّل قعدتك؟
+clarification|NAUSEA_PRESENCE,FOOD_REQUEST|نفسك بتلعي ولا حاب تاكل؟
+clarification|DIZZINESS_PRESENCE,BREATHING_DIFFICULTY|بتدوخي ونفسك بضيق لما تقومي؟
+clarification|PAIN_CHANGE,EMOTIONAL_STATE|الوجع أخف وإنت مطمّن أكتر؟
+clarification|GENERAL_NEEDS,UNDERSTANDING|شو محتاج وهل شرحي واضح؟
+clarification|SLEEP_REQUEST,OTHER|بدك تغفي ونطفي الضو؟
+clarification|FOOD_REQUEST,CONTACT_FAMILY|أجيبلك أكل ولا أتصل بأهلك؟
+clarification|TEMPERATURE_FEELING,POSITION_CHANGE|حاسّة بحر وبدك تتقلبي على جنبك؟
+[unsupported]
+llm|OTHER|بتحب نحط الساعة قدامك؟
+llm|OTHER|حاب تسمع قرآن بصوت واطي؟
+llm|OTHER|بدك نقرّب الموبايل منك؟
+llm|OTHER|بتفضّل نخلي الباب موارب؟
+llm|OTHER|حابّة تشوفي الحديقة من الشباك؟
+llm|OTHER|مناسب إلك نزورك بعد الظهر؟
+llm|OTHER|بتحب نناديك باسم مختصر؟
+llm|OTHER|أي لون للخلفية أسهل تشوفه؟
+llm|OTHER|بدك نغيّر سرعة الصوت بالجهاز؟
+llm|OTHER|بتقدر تضغط على الرمز الكبير؟
+llm|OTHER|بتفضل نستخدم صور بدل الكتابة؟
+llm|OTHER|حابّة نرتّب الأغراض على الطاولة؟
+llm|OTHER|معك غرض بدك نحفظه بالخزانة؟
+llm|OTHER|بدك تعرف أي يوم اليوم؟
+llm|OTHER|بتحب تسمع أخبار الطقس؟
+llm|OTHER|هل تفضّل أن نتحدث بصوت أخفض؟
+llm|OTHER|هل ترغب في وضع تقويم قرب السرير؟
+llm|OTHER|أي حجم للخط يسهل عليك قراءته؟
+llm|OTHER|هل تريد أن نزيل الوهج عن الشاشة؟
+llm|OTHER|هل يناسبك وجود مترجم للغة الإشارة؟
+llm|OTHER|بدك نوقف الزيارة هسا؟
+llm|OTHER|بتفضّل نحكي معك على انفراد؟
+llm|OTHER|حاب تكتب طلبك على اللوح؟
+llm|OTHER|بدك نجيب شاحن جهازك؟
+llm|OTHER|بتحب نخلي الجرس أقرب للجهة اليمين؟
+[ambiguous]
+clarification|-|بدك إياه؟
+clarification|-|كيف هسا؟
+clarification|-|لسا نفس الإشي؟
+clarification|-|أحسن هيك؟
+clarification|-|قديش؟
+clarification|-|وين بالزبط؟
+clarification|-|من متى هيك؟
+clarification|-|خلص ولا كمان؟
+clarification|-|مرتاح من ناحيته؟
+clarification|-|نغيّره إلك؟
+clarification|-|أجيبها هسا؟
+clarification|-|حاسس فيه؟
+clarification|-|بدك نكمّل؟
+clarification|-|هيك تمام؟
+clarification|-|أكتر ولا أقل؟
+clarification|-|هل ما زال موجودًا؟
+clarification|-|هل ترغب في ذلك الآن؟
+clarification|-|أين تريده؟
+clarification|-|هل تغيّر منذ قليل؟
+clarification|-|هل هذه مناسبة لك؟
+[negated]
+classifier|DIZZINESS_PRESENCE|مش حاسس بدوخة؟
+classifier|PAIN_PRESENCE|ما في إشي بوجعك هسا؟
+classifier|NAUSEA_PRESENCE|مش حاسّة إنك بدك ترجعي؟
+classifier|BREATHING_DIFFICULTY|يعني ما في صعوبة بالنفس؟
+classifier|WATER_REQUEST|مش بدك تشرب مي هلأ؟
+classifier|FOOD_REQUEST|ما إلك نفس تاكلي إشي؟
+classifier|SLEEP_REQUEST|مش حاب تنام بعد؟
+classifier|CONTACT_FAMILY|ما بدك نتصل بالعيلة؟
+classifier|POSITION_CHANGE|مش حابّة نغيّر وضعيتك؟
+classifier|COMFORT_CHECK|إنت مش مرتاح بالقعدة هاي؟
+classifier|TEMPERATURE_FEELING|مش حاسس ببرد بالغرفة؟
+classifier|UNDERSTANDING|ما فهمتي شو قصدت؟
+classifier|EMOTIONAL_STATE|ألا تشعر بالقلق من الانتظار؟
+classifier|TOILET_REQUEST|ألا تحتاج إلى استخدام الحمام الآن؟
+classifier|PAIN_CHANGE|ألم يخف الألم منذ الصباح؟
+[asr_error]
+clarification|WATER_REQUEST|بدك تشرب مية ولا مية
+clarification|PAIN_LOCATION|وين بو جعك بالزبط
+clarification|PAIN_INTENSITY|قديش شدة الوج ع
+clarification|PAIN_DURATION|من من متى بلش الوجع
+clarification|PAIN_CHANGE|الوجع خف خف ولا زاد
+clarification|NAUSEA_PRESENCE|حاسس انك بدك تست فَرغ
+clarification|DIZZINESS_PRESENCE|في دوخ دوخة عندك
+clarification|BREATHING_DIFFICULTY|حاسس بصعوبة بالتن فيس
+clarification|TEMPERATURE_FEELING|بردان ولا حرا حران
+clarification|CONTACT_FAMILY|بدك نحكي مع ا هلَك
+clarification|TOILET_REQUEST|بدك تروح عال حمام
+clarification|SLEEP_REQUEST|بدك تنام تنام شوي
+clarification|UNDERSTANDING|فهمت فهمت علي
+clarification|POSITION_CHANGE|نغير وضعي وضعيتك
+clarification|GENERAL_NEEDS|شو محتا محتاج هسا
