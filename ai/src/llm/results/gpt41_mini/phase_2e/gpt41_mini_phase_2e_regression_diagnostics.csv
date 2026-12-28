@@ -1,0 +1,3 @@
+﻿group,version,completed,valid,input_tokens,output_tokens,total_tokens,mean_api_seconds,wait_seconds
+regression,V2,24,24,19280,956,20236,1.2911756253333617,336.00362490399993
+regression,V3,24,24,27656,981,28637,1.3063069039166446,336.0037033560004

@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-12-27T21:48:15.564237+00:00",
+  "completed_requests": 12,
+  "interrupted_request": {
+    "case_id": "C06",
+    "dataset_group": "regression",
+    "prompt_version": "V2",
+    "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض."
+  },
+  "original_error": {
+    "kind": "RateLimitError",
+    "http_status": 429
+  },
+  "delay_between_requests_seconds": 10,
+  "reason": "Resume after HTTP 429 rejection"
+}

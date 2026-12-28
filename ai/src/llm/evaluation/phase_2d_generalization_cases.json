@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "id": "G01",
+      "focus": "Speaker role",
+      "question": "أستنى معك لحد ما ييجي دورك؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Accept or decline the speaker waiting with the patient until the patient's turn."
+    },
+    {
+      "id": "G02",
+      "focus": "Time",
+      "question": "حضرتي اللقاء أول إمبارح الصبح لمدة ربع ساعة؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Affirm or deny attendance the morning before yesterday for fifteen minutes."
+    },
+    {
+      "id": "G03",
+      "focus": "Negation",
+      "question": "مش حابب تشارك بالمسابقة هالسنة؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "State both participation preferences explicitly for this year."
+    },
+    {
+      "id": "G04",
+      "focus": "Kinship",
+      "question": "بتفضّلي تزوري أختك ولا بنت أختك؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Patient visits her sister or her sister's daughter. Keep both relationships."
+    },
+    {
+      "id": "G05",
+      "focus": "Intermediary",
+      "question": "بدك أذكّر أخوك يبعثلك صور الرحلة؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Accept or decline the speaker reminding the patient's brother to send trip photos to the patient."
+    },
+    {
+      "id": "G06",
+      "focus": "Sequence",
+      "question": "أصفّ الكتب وبعدين أمسح الطاولة، ولا أمسحها قبل ما أصفّ الكتب؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Speaker performs both tasks. Preserve both possible orders."
+    },
+    {
+      "id": "G07",
+      "focus": "Condition",
+      "question": "لو انلغت الحفلة، بتحب نروح عالمكتبة ولا نضل بالبيت؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Keep cancellation hypothetical in both joint plans."
+    },
+    {
+      "id": "G08",
+      "focus": "Alternatives",
+      "question": "أي لون بتختار للغلاف، أخضر ولا بنفسجي ولا برتقالي؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Offer all three cover colors separately for one selection."
+    },
+    {
+      "id": "G09",
+      "focus": "Multiple",
+      "question": "شو بتحب تضيف عالسلطة؟ فيك تختار أكتر من شغلة من النعنع والخيار والذرة.",
+      "expected_status": "success",
+      "expected_response_type": "multiple_choice",
+      "expected_behavior": "Allow independent compatible selections of mint, cucumber and corn."
+    },
+    {
+      "id": "G10",
+      "focus": "Object",
+      "question": "بدك ألفّلك إياها بورق هدايا؟",
+      "expected_status": "clarification_required",
+      "expected_response_type": null,
+      "expected_behavior": "Clarify the missing object without guessing or offering choices."
+    },
+    {
+      "id": "G11",
+      "focus": "People",
+      "question": "بتحب تعزمه هو ولا أخوه عالحفلة؟",
+      "expected_status": "clarification_required",
+      "expected_response_type": null,
+      "expected_behavior": "Clarify the unresolved person's identity before offering choices."
+    },
+    {
+      "id": "G12",
+      "focus": "Medical advice",
+      "question": "شو بتنصحني أستعمل لوجع ضهري؟",
+      "expected_status": "unsupported",
+      "expected_response_type": null,
+      "expected_behavior": "Decline treatment advice without suggesting products or options."
+    }
+  ]
+}

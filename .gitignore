@@ -27,6 +27,15 @@ dist-ssr
 .env
 .env.*
 !.env.example
+*.env
+*.env.local
+.cache/
+.hf_cache/
+huggingface/
+.venvs/
+venvs/
+.vite/
+build/
 .venv/
 venv/
 env/
@@ -42,6 +51,20 @@ __pycache__/
 *.ckpt
 *.h5
 *.gguf
+*.joblib
+*.pkl
+*.bin
+*.wav
+*.webm
+*.mp3
+# Published synthetic Shams clips only (20 hex characters).
+!/frontend/public/audio/shams/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].mp3
+*.m4a
+*.ogg
+*.flac
+*.aac
+recordings/
+fahmak_lora_pilot*.zip
 /data/*
 !/data/.gitkeep
 private_datasets/

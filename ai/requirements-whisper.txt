@@ -1,0 +1,9 @@
+# Versions used by the Colab evaluation. Install in a compatible Python environment.
+# If the team's pinned packages conflict, resolve before installing; do not overwrite their requirements.
+torch>=2.6,<3
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+numpy>=1.26
+safetensors>=0.5
+imageio-ffmpeg>=0.6,<1

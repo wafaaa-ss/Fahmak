@@ -1,4 +1,5 @@
 .venv/
+.venv-nabra/
 venv/
 __pycache__/
 *.py[cod]
@@ -29,6 +30,7 @@ models/**
 !models/**/
 !models/**/.gitkeep
 !models/**/README.md
+/models/fahmak_v1/adapter/
 *.safetensors
 *.pt
 *.pth
