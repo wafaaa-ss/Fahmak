@@ -4,9 +4,9 @@ import tempfile
 import wave
 from pathlib import Path
 import subprocess
-from unittest.mock import patch, Mock
+from unittest.mock import patch
 from src.speech.speech_service import SpeechService, decode_audio
-from src.speech.medical_correction import suggest_medical_correction, decide_correction
+from src.speech.legacy_baseline import suggest_medical_correction, decide_correction
 from src.speech.semantic_validation import validate_semantics, confirm_question
 
 class SpeechLogicTests(unittest.TestCase):
@@ -29,11 +29,11 @@ class SpeechLogicTests(unittest.TestCase):
         self.assertEqual(r["decision"], "CLARIFY")
 
     def test_llm_failure(self):
-        r = validate_semantics("نص غير مفهوم", [], lambda *_: "not JSON")
+        r = validate_semantics("نص غير مفهوم", {"available": True, "tokens": [1]}, lambda *_: "not JSON")
         self.assertEqual(r["decision"], "CLARIFY")
 
     def test_keep_preserves(self):
-        r = validate_semantics("بدك مي؟", [], lambda *_: {"decision":"KEEP","corrected_text":"بدك عصير؟"})
+        r = validate_semantics("بدك مي؟", {"available": True, "tokens": [1]}, lambda *_: {"decision":"KEEP","corrected_text":"بدك عصير؟"})
         self.assertEqual(r["text"], "بدك مي؟")
 
     def test_confirmation(self):
@@ -42,10 +42,10 @@ class SpeechLogicTests(unittest.TestCase):
         self.assertTrue(confirm_question("بدك مي؟", True)["can_generate_options"])
 
 class SpeechServiceTests(unittest.TestCase):
-    def draft(self, raw, callback=None):
+    def draft(self, raw):
         service = SpeechService(local_files_only=True)
         with patch.object(service, "transcribe_raw", return_value=raw):
-            draft = service.process_audio("local.wav", callback)
+            draft = service.process_audio("local.wav")
         self.assertEqual(draft["raw_text"], raw)
         self.assertTrue(draft["requires_confirmation"])
         self.assertFalse(draft["confirmed"])
@@ -59,28 +59,15 @@ class SpeechServiceTests(unittest.TestCase):
             ("جعان ولا مش حابب تبكي؟", "جعان ولا مش حابب توكل؟"),
         ]:
             with self.subTest(raw=raw):
-                self.assertEqual(self.draft(raw)["suggestions"], [expected])
-        self.assertFalse(self.draft("أخدت ألويتكم؟")["suggestions"])
+                self.assertEqual(suggest_medical_correction(raw)["suggestions"], [expected])
+        self.assertFalse(suggest_medical_correction("أخدت ألويتكم؟")["suggestions"])
 
-    def test_ambiguous_or_empty_cannot_be_overridden(self):
-        callback = Mock()
+    def test_no_model_preserves_raw(self):
         for raw in ["", "وين بتحس بالرجعة؟", "حاسس بمدوخة؟ بتحس حالك كلكان؟"]:
-            draft = self.draft(raw, callback)
+            draft = self.draft(raw)
             self.assertEqual(draft["decision"], "CLARIFY")
             self.assertEqual(draft["text"], raw)
-        callback.assert_not_called()
-
-    def test_reject_invented_dose(self):
-        raw = "ما أخدت الدوا؟"
-        draft = self.draft(raw, lambda *_: {"decision": "CORRECT",
-                                           "corrected_text": "أخدت حبتين؟"})
-        self.assertEqual(draft["text"], raw)
-        self.assertEqual(draft["decision"], "CLARIFY")
-
-    def test_callback_candidate_stays_draft(self):
-        draft = self.draft("حاسس بمدوخة؟", lambda *_:
-                           '{"decision":"CORRECT","corrected_text":"حاسس بدوخة؟"}')
-        self.assertEqual(draft["decision"], "CORRECT")
+            self.assertFalse(draft["suggestions"])
 
     def test_strict_confirmation(self):
         for text, flag in [(" ", True), (None, True), ("سؤال", 1), ("سؤال", "true")]:
@@ -130,7 +117,7 @@ class LocalSpeechTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("FAHMAK_VERIFY_MODEL") == "1", "requires cached base")
     def test_installed_model(self):
-        service = SpeechService(local_files_only=True)
+        service = SpeechService(os.getenv("FAHMAK_ADAPTER", "models/fahmak_v1/adapter"), True)
         service.load()
         self.assertEqual(service.adapter_tensor_count, 160)
         if os.getenv("FAHMAK_TEST_AUDIO"):

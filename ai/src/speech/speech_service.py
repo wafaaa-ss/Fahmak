@@ -4,8 +4,8 @@ from pathlib import Path
 import subprocess
 import shutil
 import threading
-from .medical_correction import suggest_medical_correction, decide_correction
-from .semantic_validation import validate_semantics
+
+from .evidence import LIMIT, decode, differences, inspect_generation
 
 MODEL_ID = "oddadmix/whisper-large-v3-turbo-arabic-dialectal-v2"
 DEFAULT_ADAPTER = Path(__file__).resolve().parents[2] / "models" / "fahmak_v1" / "adapter"
@@ -103,6 +103,12 @@ class SpeechService:
         self._processor, self._model = processor, model
 
     def transcribe_raw(self, audio_path):
+        return self._decode(audio_path, False)
+
+    def transcribe_with_evidence(self, audio_path):
+        return self._decode(audio_path, True)
+
+    def _decode(self, audio_path, collect):
         path = Path(audio_path).resolve()
         pcm = decode_audio(path)
         with self._lock:
@@ -113,26 +119,44 @@ class SpeechService:
             inputs = self._processor(waveform, sampling_rate=16000,
                                      return_tensors="pt", return_attention_mask=True)
             with self._torch.inference_mode():
-                tokens = self._model.generate(
+                kwargs = dict(
                     input_features=inputs.input_features.to(self.device, dtype=self.dtype),
                     attention_mask=inputs.attention_mask.to(self.device),
-                    language="ar", task="transcribe", num_beams=1, max_new_tokens=96)
-            return self._processor.batch_decode(tokens, skip_special_tokens=True,
-                                               clean_up_tokenization_spaces=False)[0].strip()
+                    language="ar", task="transcribe", max_new_tokens=LIMIT)
+                if not collect:
+                    return decode(self._processor, self._model.generate(**kwargs, num_beams=1))
+                try:
+                    output = self._model.generate(**kwargs, num_beams=1,
+                                                  return_dict_in_generate=True, output_scores=True)
+                except (TypeError, ValueError, NotImplementedError):
+                    tokens = self._model.generate(**kwargs, num_beams=1)
+                    return decode(self._processor, tokens), dict(available=False,
+                                                                  reason="unsupported_scores")
+                raw, evidence = inspect_generation(self._processor, output)
+                if evidence.get("uncertain_spans") and not evidence["possible_truncation"]:
+                    try:
+                        beam = self._model.generate(**kwargs, num_beams=3)
+                        alt = decode(self._processor, beam)
+                        evidence["beam_checked"] = True
+                        if not alt or "�" in alt or beam.shape[-1] >= LIMIT:
+                            evidence["beam_error"] = "incomplete_beam"
+                        elif alt != raw:
+                            evidence["alternatives"].append(alt)
+                            evidence["beam_edits"] = differences(raw, alt)
+                    except (RuntimeError, ValueError, TypeError, NotImplementedError) as error:
+                        evidence["beam_error"] = type(error).__name__
+                return raw, evidence
 
-    def process_audio(self, audio_path, call_llm=None):
-        return review_transcript(self.transcribe_raw(audio_path), "fahmak-v1", call_llm)
+    def process_audio(self, audio_path, call_llm=None, *, shadow=True):
+        if call_llm is None:
+            raw, evidence = self.transcribe_raw(audio_path), None
+        else:
+            raw, evidence = self.transcribe_with_evidence(audio_path)
+        return review_transcript(raw, "fahmak-v1", call_llm, evidence, shadow=shadow)
 
 
-def review_transcript(raw, model, call_llm=None):
-    """Build a review draft from any Arabic ASR provider."""
-    rules = suggest_medical_correction(raw)
-    if call_llm is None or not raw.strip() or rules["ambiguous"] or len(rules["suggestions"]) > 1:
-        result = decide_correction(rules)
-        mode = "rules"
-    else:
-        result = validate_semantics(raw, rules["suggestions"], call_llm)
-        mode = "callback"
-    result.update(ambiguous=rules["ambiguous"], confirmed=False, language="ar",
-                  model=model, validation_mode=mode)
+def review_transcript(raw, model, call_llm=None, evidence=None, *, shadow=True):
+    from .semantic_validation import validate_semantics
+    result = validate_semantics(raw, evidence, call_llm, shadow=shadow)
+    result["model"] = model
     return result

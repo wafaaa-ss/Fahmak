@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-Fahmak supports augmentative and alternative communication in healthcare conversations. The Speech AI module turns a spoken Arabic question into a draft the questioner can review. Its pilot adaptation and correction rules focus on Palestinian Arabic medical speech. After the questioner confirms the wording, the backend can pass it to downstream AI modules.
+Fahmak supports augmentative and alternative communication in healthcare conversations. The Speech AI module turns a spoken Arabic question into a draft the questioner can review. Its pilot adaptation and experimental review focus on Palestinian Arabic medical speech. After the questioner confirms the wording, the backend can pass it to downstream AI modules.
 
 ## 2. Model Architecture
 
@@ -22,24 +22,57 @@ The team fine-tuned the pretrained base for three epochs in a Google Colab Tesla
 
 Epoch 3 had the lowest validation loss and supplied the pilot checkpoint. The split and loss values come from `manifest.csv`, `pilot_config.json` and `training_history.csv` in the private pilot archive. See the [training notes](../../docs/WHISPER_INTEGRATION.md#dataset-and-training) for optimization and decoding settings.
 
-## 4. Processing Pipeline
+## 4. Experimental review pipeline
 
-```mermaid
-flowchart TD
-    A["Local audio input"] --> W["FFmpeg decode and Fahmak V1 recognition"]
-    W --> M["Medical Context Correction"]
-    M -->|"Eligible draft with callback"| S["Semantic Validation callback"]
-    M -->|"Rules decision"| D["Review draft"]
-    S --> D
-    D --> R["Questioner reviews or edits in backend UI"]
-    R -->|"Explicit approval"| C["Question confirmation via confirm_question"]
-    R -->|"Record again"| A
-    C --> T["Confirmed question text"]
-    T -.-> G["Downstream intent classification and answer generation"]
-    P["Future team-selected LLM wrapper"] -.-> S
-```
+The six regexes from the pilot now live only in [legacy_baseline.py](legacy_baseline.py).
+They were designed around observed errors. Historical regression hits measure coverage of
+those examples. They cannot establish generalization. The runtime imports none of them.
 
-The Python module implements decoding, ASR, correction rules, the optional callback and the confirmation guard. The backend still needs to wire the review UI, a provider callback when selected, and downstream consumers.
+1. The original 16 kHz, mono, 30-second decoder and verified LoRA remain in
+   [SpeechService](speech_service.py). The fast path uses greedy Arabic transcription.
+   The experimental path requests generation scores with the same greedy settings.
+2. [Evidence](evidence.py) aligns the generated suffix with the selected tokens.
+   Log probabilities are conditional on audio, previous tokens and decoder constraints.
+   They are uncalibrated. A top-two margin at or below 1.5 nats triggers an additional
+   three-beam decode unless the sequence reached 96 steps or lacks EOS.
+   Runner-up probes replace one token while retaining the later greedy suffix. These
+   probes can break Arabic byte sequences or words. Only the complete second decode
+   can support an edit. Offsets are Unicode code points in the stripped raw string,
+   end exclusive. There are no audio timestamps or independent acoustic likelihoods.
+3. [Local inference](local_model.py) starts a private authenticated loopback llama.cpp
+   worker in offline mode and reuses it for a batch. It sends the full transcript,
+   uncertain positions and competing decode as untrusted JSON. The zero-shot prompt
+   contains no historical pairs. Greedy schema-constrained Qwen proposes wording.
+   A 30-second socket timeout bounds stalled inference. The worker closes on exit.
+4. [Validation](semantic_validation.py) computes edits independently. Missing scores,
+   truncated output, invalid model replies, unavailable inference, timeouts and unresolved
+   disagreement lead to CLARIFY. KEEP requires unchanged wording. CORRECT requires one
+   minimal edit supported by the competing decode and equivalent under Unicode NFC,
+   Arabic presentation-form expansion or tatweel removal. This deliberately narrow
+   check preserves letters, diacritics, digits, boundaries and order. Even a plausible
+   novel word proposed by Qwen and Whisper goes to CLARIFY for human review.
+   It might change a name, drug, dose, timing, symptom, severity, side, location,
+   negation scope, alternative or intent. This gate cannot detect a shared recognition
+   error in unchanged wording.
+5. Shadow mode always leaves `text` equal to `raw_text`. An experimental caller can set
+   `shadow=False` to display an accepted correction. No automatic production changes.
+   Both modes keep `confirmed=False`, `requires_confirmation=True` and
+   `can_generate_options=False`. Use `confirm_question(text, True, draft=draft)`
+   only after the questioner actually confirms. Unchanged CLARIFY requires recording
+   again or editing. Send only that confirmed result to existing routing, intent
+   classification and answer generation. No backend routes or release logic changed.
+
+### Draft fields
+
+`raw_text` always retains the original decoded string. `proposed_text` is untrusted
+model output or null. `edits` describes that proposal, including rejected changes.
+`corrected_text` is the independently validated candidate and falls back to raw.
+`text` is the authoritative draft. `available_asr_evidence`, `decision`, `reason_code`,
+`validation_mode`, `reason`, `suggestions`, `ambiguous`, `model` and `language` accompany
+the confirmation flags. The legacy names NO_KNOWN_CORRECTION and CORRECTION_SUGGESTED
+remain in B. Without a callback, `process_audio` uses fast decoding and returns raw
+with CLARIFY for missing evidence. Use `transcribe_raw` for ASR alone. The original
+[integration notes](../../docs/WHISPER_INTEGRATION.md) describe the pilot branch.
 
 ## 5. Installation and Setup
 
@@ -69,170 +102,87 @@ The installer refuses an existing destination. It defaults to `ai/models/fahmak_
 
 No environment variables are required for normal operation. If you set `HF_HOME` to use a custom Hugging Face cache, use the same setting during warm-up and inference. Choose `SpeechService(local_files_only=True)` or demo `--offline` after populating the cache. The [AI Git ignore rules](../../.gitignore) exclude the adapter directory, LoRA ZIP, weight files and recordings. Keep the Hugging Face cache and private artifacts outside version control.
 
-## 6. How to Use the Speech Module
+## 6. Run offline
 
-Run this example from the repository root after setup. Save the block as a UTF-8 file named `speech_example.py` in the repository root and run `& $p -X utf8 ./speech_example.py`. Use an authorized, de-identified audio file and a private terminal.
+From this worktree root, the existing speech interpreter and adapter can be reused
+read-only. The isolated binaries and weights below are ignored by Git. On another
+machine use the environment and adapter from section 5. Place a verified
+[llama.cpp b13753](https://github.com/ggml-org/llama.cpp/releases/tag/b13753)
+Windows x64 Vulkan archive's extracted files under `.local/vk`. Save the
+[Qwen3-4B-Instruct-2507 Q4_K_M GGUF](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9)
+as `.local/q4.gguf`. Its SHA-256 is
+`3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597`.
+Check device numbering on each host. This laptop reports Vulkan1 for the RTX 4050.
+The separate CPU build in `.local/bin` and [Qwen3-0.6B Q4_K_M](https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/tree/50968a4468ef4233ed78cd7c3de230dd1d61a56b)
+at `.local/q.gguf` are the explicit lightweight configuration if only --adapter
+is supplied. A failed launch never selects another model. Weights occupy about
+2.50 GB or 397 MB respectively, plus inference buffers. Whisper needs its own
+memory. CPU-only Torch uses FP32 here. Allow headroom for both processes.
 
-```python
-from pathlib import Path
-
-from ai.src.speech.semantic_validation import confirm_question
-from ai.src.speech.speech_service import SpeechService
-
-
-def review_question(speech: SpeechService, audio_path: Path) -> str | None:
-    draft = speech.process_audio(audio_path)
-    print("Original transcript:", draft["raw_text"])
-    print("Review preview:", draft["text"])
-    for suggestion in draft["suggestions"]:
-        print("Candidate:", suggestion)
-
-    if draft["decision"] == "CLARIFY":
-        print("Edit the unclear wording or stop and record again.")
-    edited = input("Enter the final wording, or leave blank to use the preview: ")
-    reviewed_text = edited if edited.strip() else draft["text"]
-    approved = input("Type yes to confirm this wording: ").strip().lower() == "yes"
-    if not approved:
-        return None
-
-    confirmed = confirm_question(reviewed_text, approved, draft=draft)
-    return confirmed["text"]
-
-
-if __name__ == "__main__":
-    speech = SpeechService(local_files_only=True)
-    speech.load()
-    audio = Path(input("Local audio file: ").strip())
-    try:
-        downstream_input = review_question(speech, audio)
-    except (FileNotFoundError, TimeoutError, ValueError) as error:
-        print(error)
-    else:
-        if downstream_input is not None:
-            # Supply this string to your downstream integration.
-            print("Confirmed question for downstream processing:", downstream_input)
+```powershell
+$p = '../Fahmak/ai/.venv-speech/Scripts/python.exe'
+$adapter = '../Fahmak/ai/models/fahmak_v1/adapter'
+$env:PYTHONIOENCODING = 'utf8'
+$env:HF_HUB_OFFLINE = '1'
+$env:OMP_NUM_THREADS = '4'
+.local/vk/llama-server.exe --list-devices
+$cfg = @('--adapter',$adapter,'--server','.local/vk/llama-server.exe','--gguf','.local/q4.gguf','--device','Vulkan1')
+& $p -B -m ai.src.speech.demo @cfg .local/test0.wav
 ```
 
-Create one service per long-lived worker, call `load()` once at startup and reuse it across requests. `load()` returns `None`. `process_audio(audio_path, call_llm=None)` takes a local string or `Path` and returns a draft dictionary. Use its `raw_text` to access the original without running inference twice. For ASR-only callers, `transcribe_raw(audio_path)` returns a stripped transcript string. `confirm_question(text, confirmed, *, draft=None)` returns a new dictionary on success.
+Replace the ignored synthetic smoke file with an authorized recording. Pass several
+paths for one warm worker or append `--experimental` for direct validated review.
+The JSON output includes startup and per-recording times in seconds. Treat transcripts,
+proposals and logs as sensitive. Keep all local output out of Git.
 
-## 7. JSON Response Contract
+## 7. Comparative protocol
 
-The API returns Python dictionaries that the backend can serialize to JSON. The service has no HTTP response envelope.
+Keep the training corpus, development set, historical pilot and synthetic regression
+fixtures separate from final recordings. A data steward should verify disjoint speakers,
+audio and questions, consent, independent native Palestinian Arabic transcription and
+adjudication before release. Include correct speech, unfamiliar syntax and errors,
+dialect variation, negation, quantities, medications and anatomy. Freeze before seeing
+final errors. Run once and record host, FFmpeg version and available memory. Use a
+fresh cohort after any tuning. The code cannot establish independence from a flag.
 
-| Draft field | JSON type | Meaning and values |
-| --- | --- | --- |
-| `raw_text` | string | Original transcript, possibly empty. |
-| `text` | string | Preview. Raw text for keep, no-match and clarify decisions, or a selected local candidate for a correction. |
-| `decision` | string | Rules use `NO_KNOWN_CORRECTION`, `CORRECTION_SUGGESTED` or `CLARIFY`. Callback uses `KEEP`, `CORRECT` or `CLARIFY`. |
-| `suggestions` | array of strings | Deduplicated full-text rule candidates, possibly empty. |
-| `ambiguous` | boolean | Whether an uncertain rule matched. A blank transcript, multiple candidates or callback failure can cause `CLARIFY` with this field set to `false`. |
-| `requires_confirmation` | boolean | Always `true` for a draft. |
-| `can_generate_options` | boolean | Always `false` for a draft. |
-| `confirmed` | boolean | Always `false` for a draft. |
-| `language` | string | Always `ar`. |
-| `model` | string | `fahmak-v1` from `process_audio`. The lower-level `review_transcript` uses its supplied model label. |
-| `validation_mode` | string | `rules` for local decisions or `callback` when the callback was attempted. |
-| `reason` | string, optional | Present only in callback mode. May be empty or contain a validator or fallback explanation. |
-
-Successful transcription with no known correction. Present the wording for review.
-
-```json
-{
-  "raw_text": "بدك مي؟",
-  "text": "بدك مي؟",
-  "decision": "NO_KNOWN_CORRECTION",
-  "suggestions": [],
-  "ambiguous": false,
-  "requires_confirmation": true,
-  "can_generate_options": false,
-  "confirmed": false,
-  "language": "ar",
-  "model": "fahmak-v1",
-  "validation_mode": "rules"
-}
+```powershell
+& $p -B -m ai.src.speech.evaluate freeze @cfg
+& $p -B -m ai.src.speech.evaluate run @cfg --manifest .local/final.jsonl
+& $p -B -m ai.src.speech.evaluate score
 ```
 
-Suggested correction. Show the original and candidate so the questioner can choose or edit the wording.
+Each UTF-8 JSONL row needs a unique `id`, local `audio` path, `reference`, `split`
+equal to `final` and `independently_reviewed` equal to true. The lock fingerprints
+speech source, package versions, cached base weights and configs, adapter, device,
+GGUF, server and adjacent DLLs. Defaults use exclusive creation for
+`.local/frozen.json` and `.local/results.jsonl`. The model never receives references.
+Keep original results private. For semantic scoring, blind and randomize each system's
+text against audio and reference for two qualified independent reviewers. Adjudicate
+differences. Add a `review` object with boolean `preserved` and `critical_change` to
+each A/B/C result in a copy and pass it via `score --results .local/reviewed.jsonl`.
+Preservation requires the same meaning and intent as spoken. A critical change alters
+a medically significant fact, polarity, dose, timing, side, symptom or response choice.
+Missing reviews leave rates null.
 
-```json
-{
-  "raw_text": "أخدت ألويتك الصبح ولا لسه؟",
-  "text": "أخدت أدويتك الصبح ولا لسه؟",
-  "decision": "CORRECTION_SUGGESTED",
-  "suggestions": ["أخدت أدويتك الصبح ولا لسه؟"],
-  "ambiguous": false,
-  "requires_confirmation": true,
-  "can_generate_options": false,
-  "confirmed": false,
-  "language": "ar",
-  "model": "fahmak-v1",
-  "validation_mode": "rules"
-}
-```
+A uses fast greedy ASR. B adds the six historical rules to A. C independently decodes
+the same file with diagnostics and checks agreement with A before scoring validated
+`corrected_text`. Unaccepted proposals stay separate. A failure scores empty for all
+three. C failure or clarification retains A. All attempts count, including failures.
+Latency excludes startup and includes failures. B uses A time plus rule time.
+C includes selective beam and local review. Report median and nearest-rank P95.
+Order and caching may influence timings.
 
-Ambiguous transcript. Ask the questioner to edit or re-record. The helper rejects confirmation of the unchanged original when passed the draft.
+Corpus WER/CER divide summed Levenshtein distance by summed reference length in
+whitespace words or Unicode characters including spaces. Raw uses literal text.
+Normalized uses NFC, removes tatweel and U+064B–065F and U+0670 marks, replaces
+punctuation by spaces and collapses whitespace. Exact contiguous word edits use
+SequenceMatcher with raw offsets and replacement tokens. Precision divides matched
+edits by applied edits and recall by required edits. Overcorrection divides changed
+exactly correct inputs by all exactly correct inputs. Clarification and adjudicated
+semantic rates use all samples. Undefined fractions are null. No held-out conclusions
+can be drawn from the unit fixtures or pilot split.
 
-```json
-{
-  "raw_text": "وين بتحس بالرجعة هلا؟",
-  "text": "وين بتحس بالرجعة هلا؟",
-  "decision": "CLARIFY",
-  "suggestions": ["وين بتحس بالوجع هلا؟"],
-  "ambiguous": true,
-  "requires_confirmation": true,
-  "can_generate_options": false,
-  "confirmed": false,
-  "language": "ar",
-  "model": "fahmak-v1",
-  "validation_mode": "rules"
-}
-```
-
-An invalid or unavailable validator produces an eligible draft with `decision` set to `CLARIFY`, `validation_mode` set to `callback`, and `reason` set to `Invalid or unavailable validator.` The preview stays equal to the original. A missing audio file instead raises `FileNotFoundError("Recording unavailable.")`, and a malformed file can raise `ValueError("Unable to decode recording.")`. The backend defines its own error JSON for those exceptions.
-
-Successful confirmation returns the following fields. `text` is the trimmed final string, `language` is `ar`, and the three flags have the fixed values shown. `raw_text` is included when the caller supplies a draft.
-
-```json
-{
-  "text": "أخدت أدويتك الصبح ولا لسه؟",
-  "language": "ar",
-  "confirmed": true,
-  "requires_confirmation": false,
-  "can_generate_options": true,
-  "raw_text": "أخدت ألويتك الصبح ولا لسه؟"
-}
-```
-
-## 8. Medical Context Correction
-
-The [correction layer](medical_correction.py) applies six context-sensitive regular expressions to the original transcript and deduplicates their full-question candidates. A single unambiguous candidate becomes the preview by default. Blank input, uncertain rules and multiple candidates require clarification.
-
-| Raw transcription | Suggested correction |
-| --- | --- |
-| أخدت ألويتك الصبح ولا لسه؟ | أخدت أدويتك الصبح ولا لسه؟ |
-| بتحس حالك كلكان؟ | بتحس حالك قلقان؟ |
-
-`raw_text` preserves what the model recognized and `text` is the wording presented for review. Candidates should preserve the intended question, including negation, medications, doses and symptoms. The rules propose local repairs and every suggestion requires explicit review before it can become the final wording.
-
-## 9. Backend Integration
-
-1. Stage one audible question of up to 30 seconds as an authorized, server-owned local file. FFmpeg decodes supported formats to mono 16 kHz PCM. Enforce upload limits in the backend and clean up temporary audio after processing.
-2. Warm up the worker at startup so model failures surface during readiness checks. Call `speech.process_audio(server_file)` outside the async event loop. An instance serializes model access and can be reused by multiple requests.
-3. Store the draft server-side and associate it with the authenticated questioner and its revision. Display the original and preview, and use `decision` to prompt for edits or a new recording when clarification is required.
-4. After explicit approval of the current wording, call `confirm_question(reviewed_text, confirmed, draft=saved_draft)`. The helper requires the literal boolean `True` and nonblank text. Reject stale approvals and invalidate approval on subsequent edits.
-5. Pass the returned `text` to intent classification or answer generation only after successful confirmation. Evaluate eligibility from the server-side result.
-
-| Failure | Backend action |
-| --- | --- |
-| Missing staged file | Request a fresh upload. |
-| Undecodable, empty, silent, nonfinite or overlong audio | Ask for an audible recording of at most 30 seconds. |
-| Decode timeout after 60 seconds | Allow retry. |
-| Missing or incompatible model, dependency or cache | Keep the worker unavailable and troubleshoot deployment. |
-| Invalid confirmation | Keep the draft pending and ask the questioner to review again. |
-
-The [Semantic Validation interface](semantic_validation.py) accepts a callable via `process_audio(audio_path, call_llm=wrapper)`. The wrapper receives two positional strings, a system prompt and JSON with `transcript` and `candidates`. It returns a dictionary or JSON string containing `decision`, `corrected_text` and `reason`. `KEEP` and `CLARIFY` preserve the original, while `CORRECT` must select an exact local candidate. Failures fall back to clarification. Blank input, uncertain rule matches and multiple candidates bypass the callback. The selected LLM can be wired through this interface once the team chooses a provider and configures transcript handling and timeouts. See the [callback example](../../docs/WHISPER_INTEGRATION.md#semantic-validation).
-
-## 10. Evaluation and Results
+## 8. Historical Whisper fine-tuning results
 
 Word error rate (WER) and character error rate (CER) count substitutions, deletions and insertions relative to the number of reference words or characters. Lower values indicate fewer errors. Inference latency is elapsed time for a recording in the benchmark. The accelerator timings below describe the recorded Colab run.
 
@@ -249,32 +199,58 @@ The baseline archive `whisper_baseline_reports.zip` contains one measured model 
 
 The pilot archive's `validation_comparison.csv` reports the before-and-after scores. The validation speaker was held out from training and the split was used to select the checkpoint. The pilot comparison reports WER and CER only. Further evaluation on independent speakers is needed to estimate recognition quality in deployment.
 
-## 11. Testing
-
-From the repository root, run the [speech test suite](../../tests/test_whisper_speech_logic.py) with its expected working directory.
+## 9. Testing and experimental observations
 
 ```powershell
-Push-Location ai
-try {
-    & ./.venv-speech/Scripts/python.exe -m unittest discover -s tests -p '*whisper*.py' -v
-} finally {
-    Pop-Location
-}
+$env:PYTHONPATH='ai'
+& $p -B -m unittest discover -s ai/tests -p 'test_*speech*.py'
+$env:FAHMAK_VERIFY_MODEL='1'
+$env:FAHMAK_ADAPTER=$adapter
+$env:FAHMAK_REAL_DEMO='.local/test0.wav'
+$env:LLAMA_SERVER='.local/vk/llama-server.exe'
+$env:QWEN_GGUF='.local/q4.gguf'
+$env:LLAMA_DEVICE='Vulkan1'
+& $p -B -m unittest discover -s ai/tests -p 'test_*speech*.py'
 ```
 
-The default run passed 16 tests and skipped the opt-in model test. Tests cover local rules, callback guardrails, explicit confirmation, FFmpeg decoding and resampling, duration limits and incomplete adapter handling. Set `FAHMAK_VERIFY_MODEL=1` before the command to verify offline loading and the tensor count. Also set `FAHMAK_TEST_AUDIO` to an authorized local recording to exercise end-to-end inference within that test. The [integration guide](../../docs/WHISPER_INTEGRATION.md#testing) records 17 passes with both variables set. The inference assertion checks for a nonempty draft with generation blocked. Recognition accuracy is measured separately.
+Default tests include mock replies, decoder tensors, legacy regression examples and
+FFmpeg. The two opt-in tests exercise adapter loading and actual offline model review.
+The test audio must contain speech short enough to avoid the truncation guard.
 
-Run the [demo](demo.py) with a custom, authorized file after cache warm-up.
+**Independent final evaluation pending, n = 0.** No reviewed independent recordings
+were provided. We have yet to demonstrate any improvement in WER or CER
+from contextual correction. Section 8 reports only the earlier Whisper fine-tuning
+experiment. Clinical safety and deployment readiness remain unverified.
 
-```powershell
-$p = 'ai/.venv-speech/Scripts/python.exe'
-$audio = Read-Host 'Full path to an audio file of at most 30 seconds'
-& $p -X utf8 -m ai.src.speech.demo --offline $audio
-```
+On this i7-13650HX host with 16 GiB RAM, CPU Torch 2.16.0, Transformers 5.24.1
+and a 6 GB RTX 4050, the CPU 0.6B demo with synthetic eSpeak NG Arabic audio
+took 26.45 s startup, 52.18 s ASR including beam and 1.03 s review. For spoken
+“مرحبا كيف حالك؟” the raw text was “مرحبا كيفا حاليك.” and Qwen returned KEEP.
+This missed the error. A separate synthetic clip reached the 96-step limit with
+repetition. These are engineering observations only. All 160 adapter tensors verified.
 
-The demo prints the draft as JSON. Omit `--offline` to allow Hugging Face downloads.
+With Qwen3-4B-Instruct-2507 Q4_K_M offloaded to Vulkan1, the same synthetic
+recording took 48.66 s startup and 66.58 s processing (54.90 s for Whisper
+and 11.68 s for review). Greedy produced the same text. Thirteen steps had
+aligned scores, four had narrow margins, and the extra beam search found no
+different full sentence. Qwen returned CLARIFY and omitted the final period
+in its response. The draft kept the full raw text. These first-request times
+include cold effects and variable memory pressure. They cannot rank the models.
 
-## 12. Troubleshooting
+In a separate engineering probe the real 4B model received four synthetic
+transcripts with simulated competing hypotheses. It proposed two plausible
+lexical repairs, gave one conflicting wording while asking for clarification
+and kept one unchanged. Final decisions were three CLARIFY and one KEEP.
+No real-audio CORRECT has been demonstrated. The validator's positive cases
+are unit tests. Lexical automation needs independent validation on real speech.
+
+The default run passed 29 tests with two opt-in skips. With the adapter,
+synthetic audio and 4B worker enabled, all 31 tests passed in 52.015 s.
+The installed Transformers build warned that output_scores may be ignored.
+The real integration check verified nonempty aligned score output on this clip.
+An engineering freeze succeeded. Reserve the final lock for the reviewed study.
+
+## 10. Troubleshooting
 
 | Symptom | Resolution |
 | --- | --- |
@@ -282,13 +258,7 @@ The demo prints the draft as JSON. Omit `--offline` to allow Hugging Face downlo
 | Missing LoRA adapter | Install the trusted archive and check the five required files. The installer refuses to overwrite a destination. |
 | Wrong base model or processor | Compare the adapter metadata with the exact base ID above and reinstall from the matching pilot archive in a fresh destination. |
 | CUDA unavailable | Check `torch.cuda.is_available()`, the NVIDIA driver and the installed PyTorch build. CPU fallback is automatic. |
-| Python import fails | Use the speech environment and install `requirements-whisper.txt`. Run repository-root examples from the root and tests from `ai/`. |
+| Python import fails | Use the speech environment and install `requirements-whisper.txt`. Run repository-root examples from the root and tests from the root. |
 | CPU inference is slow | Reuse a warm service, measure latency on the deployment machine and use a CUDA worker where available. |
 | Invalid audio or no speech | Confirm that the file is accessible and decodable. Record one audible question of at most 30 seconds. |
 | Hugging Face download or offline cache failure | Check network access, free space and cache permissions. Warm the base online under the worker account with the same `HF_HOME`, then retry offline. |
-
-## 13. Current Limitations and Future Improvements
-
-The pilot spans four speakers and a small set of medical questions. Palestinian dialect recognition errors remain, and a rule with no match gives no accuracy signal. CPU inference can be slow. The team still needs to measure deployment latency and test the integrated pipeline on authorized Palestinian recordings, including independent speakers and errors on medically significant terms.
-
-Expand the training corpus across speakers and recording conditions, retain an independent test set, and evaluate the future LLM-based Semantic Validation wrapper on ambiguous questions and meaning-changing edits. Fahmak V1 remains a research pilot and has not been clinically validated.
