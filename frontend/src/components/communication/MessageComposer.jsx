@@ -1,7 +1,13 @@
 import { Button, AudioButton } from "../common/Buttons.jsx";
 import { Icon } from "../ui/Icon.jsx";
 import { Pictogram } from "./ChoiceCard.jsx";
-function MessageComposer({ items, remove, action, label = "مُتابَعَة" }) {
+import { useArabicPresentation } from "../../context/useArabicPresentation.js";
+
+function MessageComposer({ items, remove, action, present, label = "مُتابَعَة" }) {
+  const original = items.length
+    ? items.map(({ request, label }) => request || label).join("، و")
+    : "لِسَّا مَا اخْتَرْت";
+  const presentMessage = useArabicPresentation([original]);
   return (
     <div className="composer">
       <div className="composer-content">
@@ -16,9 +22,9 @@ function MessageComposer({ items, remove, action, label = "مُتابَعَة" }
             {items.map((h) => (
               <div className="chosen-token" key={h.id}>
                 <Pictogram item={h} size="mini" />
-                <span>{h.label}</span>
+                <span>{present?.(h.label).displayText ?? h.label}</span>
                 <button
-                  aria-label={"إزالة " + h.label}
+                  aria-label={"إِزالَة " + (present?.(h.label).displayText ?? h.label)}
                   onClick={() => remove(h)}
                 >
                   <Icon name="X" size={17} />
@@ -30,13 +36,7 @@ function MessageComposer({ items, remove, action, label = "مُتابَعَة" }
           <p className="sub">{"اِخْتار اللِّي بِدَّك تِحْكِيه."}</p>
         )}
       </div>
-      <AudioButton
-        text={
-          items.length
-            ? items.map((h) => h.request || h.label).join("، و")
-            : "لسّا ما اخترت"
-        }
-      />
+      <AudioButton text={original} spoken={presentMessage(original)} />
       <Button disabled={!items.length} onClick={action} icon="Check">
         {label}
       </Button>

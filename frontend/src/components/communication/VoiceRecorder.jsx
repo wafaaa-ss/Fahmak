@@ -45,7 +45,7 @@ export function VoiceRecorder({ onTranscript, onClose }) {
     const recognition = createBrowserRecognition();
     if (!recognition) {
       setError(
-        "التسجيل الصوتي غير متاح في هذا المتصفح. اكتب السؤال بدلاً من ذلك.",
+        "التَّسْجِيل مِش مُتاح هَلَّق. اُكْتُب السُّؤَال بَدَلُه.",
       );
       return;
     }
@@ -58,8 +58,7 @@ export function VoiceRecorder({ onTranscript, onClose }) {
     recognition.onresult = (event) => {
       if (current.current !== recognition) return;
       latest = Array.from(event.results, (result) => result[0].transcript)
-        .join(" ")
-        .trim();
+        .join(" ");
       setTranscript(latest);
     };
     recognition.onerror = (event) => {
@@ -68,16 +67,16 @@ export function VoiceRecorder({ onTranscript, onClose }) {
       setPhase("idle");
       setError(
         event.error === "not-allowed" || event.error === "service-not-allowed"
-          ? "تم رفض إذن الميكروفون. اسمح باستخدامه أو اكتب السؤال."
-          : "تعذّر التعرّف على الصوت. جرّب مرة ثانية أو اكتب السؤال.",
+          ? "تَمّ رَفْض إِذْن الْمِيكْرُوفُون. اِسْمَح بِاسْتِخْدام المِيكْرُوفُون أَو اُكْتُب السُّؤَال."
+          : "تَعَذَّر التَّعَرُّف عَلَى الصَّوْت. جَرِّب مَرَّة تَانْيَة أَو اُكْتُب السُّؤَال.",
       );
     };
     recognition.onend = () => {
       if (current.current !== recognition) return;
       current.current = null;
       setPhase("idle");
-      if (latest) onTranscript(latest);
-      else setError("ما التقطنا كلام واضح. أَعِد التَّسْجِيل أَو اُكْتُب السُّؤال.");
+      if (latest.trim()) onTranscript(latest);
+      else setError("مَا الْتَقَطْنَا كَلَام وَاضِح. أَعِد التَّسْجِيل أَو اُكْتُب السُّؤال.");
     };
 
     setPhase("starting");
@@ -86,7 +85,7 @@ export function VoiceRecorder({ onTranscript, onClose }) {
     } catch {
       current.current = null;
       setPhase("idle");
-      setError("تعذّر بدء التسجيل. اكتب السؤال.");
+      setError("تَعَذَّر بَدْء التَّسْجِيل. اُكْتُب السُّؤَال.");
     }
   }
 
@@ -97,7 +96,7 @@ export function VoiceRecorder({ onTranscript, onClose }) {
     } catch {
       current.current = null;
       setPhase("idle");
-      setError("تَعَذَّرَ إِيقاف التَّسْجِيل. جَرِّب مَرَّة تانْيَة.");
+      setError("تَعَذَّر إِيقاف التَّسْجِيل. جَرِّب مَرَّة تانْيَة.");
     }
   }
 
@@ -116,8 +115,8 @@ export function VoiceRecorder({ onTranscript, onClose }) {
           {recording
             ? "أَنا سامِعَك…"
             : processing
-              ? "جارِي تَحْوِيل السُّؤال…"
-              : "سَجِّل السُّؤال اللِّي بِدَّك المَرِيض يُجِيب عَلَيْه."}
+              ? "جَارٍ فَهْمُ السُّؤالِ…"
+              : "سَجِّل السُّؤال اللِّي بِدَّك المَرِيض يْجاوِب عَلَيْه."}
         </h2>
         {recording && (
           <div className="waveform" aria-hidden="true">
@@ -152,7 +151,7 @@ export function VoiceRecorder({ onTranscript, onClose }) {
           )
         )}
         {processing && (
-          <div className="loader" role="status" aria-label="جارِي تَحْوِيل السُّؤال">
+          <div className="loader" role="status" aria-label="جَارٍ فَهْمُ السُّؤالِ">
             <i />
             <i />
             <i />

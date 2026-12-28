@@ -5,137 +5,81 @@ import { Header } from "../layouts/PatientLayout.jsx";
 import { Icon } from "../components/ui/Icon.jsx";
 import { Button } from "../components/common/Buttons.jsx";
 import { ShamsMascot } from "../components/common/ShamsMascot.jsx";
-let allowInitialNarration = ["", "#", "#/"].includes(window.location.hash);
-const introduction = [
-  {
-    text: "مَرْحَبًا! أَنا شَمْس.",
-    mood: "welcome",
-  },
-  {
-    text: "أَنا مَعَك، عَشان تْعَبِّر عَن اللِّي بِدَّك يَاه بِالصُّوَر أَو بِالصَّوْت.",
-    mood: "help",
-  },
-  {
-    text: "جاهِز نْبَلِّش سَوا؟",
-    mood: "listen",
-  },
-];
+import { introduction } from "../data/welcome.js";
+import { welcome } from "../data/shamsAudio.json";
+
+const slogan = introduction.find((item) => item.slogan);
+const bubbles = introduction.map(({ text, displayText }) => displayText ?? text);
+const bubbleClasses = ["line-0", "line-1", "", "line-2"];
+
 function Welcome() {
-  const { prefs, play, audio, stopAudio } = useCommunication();
+  const { prefs, play, audio, stopAudio, setAssessment } = useCommunication();
   const navigate = useNavigate();
-  const [lineIndex, setLineIndex] = React.useState(0);
-  const [partialText, setPartialText] = React.useState("");
-  const [mood, setMood] = React.useState("welcome");
-  const [replayId, setReplayId] = React.useState(0);
-  const [showAll, setShowAll] = React.useState(false);
+  const [progress, setProgress] = React.useState(0);
+  const [showAll, setShowAll] = React.useState(!prefs.introNarration);
+  const initialTimer = React.useRef(null);
+  const lineIndex =
+    progress >= 1
+      ? introduction.length
+      : welcome.wordStarts.findLastIndex(([start]) => progress >= start);
+  const line = introduction[lineIndex];
+  const mood = showAll ? "listen" : (line?.mood ?? "listen");
+  const count = welcome.wordStarts[lineIndex]?.filter(
+    (time) => time <= progress,
+  ).length;
+  const reduced =
+    prefs.reduced ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const partialText = reduced
+    ? bubbles[lineIndex]
+    : bubbles[lineIndex]?.split(" ").slice(0, count).join(" ");
+
+  const stopIntroduction = React.useCallback(() => {
+    clearTimeout(initialTimer.current);
+    stopAudio();
+  }, [stopAudio]);
+
+  const startIntroduction = React.useCallback(
+    (quiet) => {
+      stopIntroduction();
+      setProgress(0);
+      setShowAll(false);
+      play(introduction[0].text, quiet, {
+        welcome: true,
+        onProgress: setProgress,
+        onEnd: () => setProgress(1),
+        onError: () => setShowAll(true),
+      });
+    },
+    [play, stopIntroduction],
+  );
 
   React.useEffect(() => {
-    if (showAll) return;
-    const narrate =
-      replayId > 0 || (allowInitialNarration && prefs.introNarration);
-    const reducedMotion =
-      prefs.reduced ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let disposed = false;
-    let lineTimer, textTimer, voiceTimer;
-
-    function revealLine(index) {
-      if (disposed) return;
-      if (index === introduction.length) {
-        setLineIndex(index);
-        setMood("listen");
-        return;
-      }
-
-      const line = introduction[index];
-      const words = line.text.split(" ");
-      const estimate = Math.max(1800, (words.length * 530) / prefs.rate);
-      let revealed = 0;
-      let finished = false;
-      setMood(line.mood);
-      setLineIndex(index);
-
-      function showNextWord() {
-        if (disposed || finished) return;
-        revealed += 1;
-        setPartialText(
-          reducedMotion ? line.text : words.slice(0, revealed).join(" "),
-        );
-        if (!reducedMotion && revealed < words.length) {
-          textTimer = setTimeout(showNextWord, estimate / words.length);
-        }
-      }
-
-      function finishLine() {
-        if (disposed || finished) return;
-        finished = true;
-        clearTimeout(textTimer);
-        clearTimeout(voiceTimer);
-        setPartialText(line.text);
-        lineTimer = setTimeout(() => revealLine(index + 1), 500);
-      }
-
-      function finishByTimer(delay) {
-        clearTimeout(voiceTimer);
-        voiceTimer = setTimeout(finishLine, delay);
-      }
-
-      showNextWord();
-      finishByTimer(estimate + 500);
-      if (narrate) {
-        play(line.text, replayId === 0 || index > 0, {
-          onStart: () => finishByTimer(Math.max(12000, estimate * 3)),
-          onBoundary: ({ charIndex }) => {
-            if (!disposed && !finished && charIndex > 0 && !reducedMotion) {
-              const nextSpace = line.text.indexOf(" ", charIndex);
-              setPartialText(
-                nextSpace < 0 ? line.text : line.text.slice(0, nextSpace),
-              );
-            }
-          },
-          onEnd: finishLine,
-          onError: () => finishByTimer(estimate + 500),
-        });
-      }
+    if (prefs.introNarration) {
+      initialTimer.current = setTimeout(() => startIntroduction(true), 0);
     }
-
-    allowInitialNarration = false;
-    lineTimer = setTimeout(() => revealLine(0), 180);
-    return () => {
-      disposed = true;
-      clearTimeout(lineTimer);
-      clearTimeout(textTimer);
-      clearTimeout(voiceTimer);
-      stopAudio();
-    };
-  }, [
-    replayId,
-    showAll,
-    prefs.reduced,
-    prefs.introNarration,
-    prefs.rate,
-    play,
-    stopAudio,
-  ]);
+    return stopIntroduction;
+  }, [prefs.introNarration, startIntroduction, stopIntroduction]);
 
   function enter(customize) {
-    stopAudio();
-    navigate("/patient/onboarding", { state: { customize } });
+    stopIntroduction();
+    if (customize) setAssessment({});
+    navigate(customize ? "/patient/assessment" : "/patient/home");
   }
 
   function showIntroduction() {
     setShowAll(true);
-    setMood("listen");
-    stopAudio();
+    stopIntroduction();
   }
 
+  const audioActive = audio.state === "playing" || audio.state === "loading";
+
   function toggleNarration() {
-    if (audio.state === "playing") {
+    if (audioActive) {
       showIntroduction();
-      return;
+    } else {
+      startIntroduction(false);
     }
-    setShowAll(false);
-    setReplayId((count) => count + 1);
   }
 
   return (
@@ -148,48 +92,44 @@ function Welcome() {
             <div className="welcome-brand-line">
               <span className="soft-tag">
                 <Icon name="HeartHandshake" size={18} />
-                {" تَواصُل أَسْهَل، إِنْسان لِإِنْسان"}
+                {slogan.text}
               </span>
             </div>
-            <div className="intro-conversation" aria-label="ترحيب شَمْس">
-              {introduction.map((P, ee) => (
-                <div
-                  className={
-                    "chat-welcome line-" +
-                    ee +
-                    " " +
-                    (!showAll && ee > lineIndex ? "unrevealed" : "")
-                  }
-                  key={ee}
-                >
-                  {ee < lineIndex || showAll
-                    ? P.text
-                    : ee === lineIndex
-                      ? partialText
-                      : ""}
-                  {ee === lineIndex &&
-                    lineIndex < introduction.length &&
-                    !showAll && (
+            <div className="intro-conversation" aria-label="تَرْحِيب شَمْس">
+              {bubbles.map((text, cue) => {
+                const active = cue === lineIndex && !showAll;
+                return (
+                  <div
+                    className={`chat-welcome ${bubbleClasses[cue]}${!showAll && cue > lineIndex ? " unrevealed" : ""}`}
+                    key={text}
+                  >
+                    {showAll || cue < lineIndex
+                      ? text
+                      : active
+                        ? partialText
+                        : ""}
+                    {active && (
                       <span className="typing">
                         <i />
                         <i />
                         <i />
                       </span>
                     )}
-                </div>
-              ))}
+                  </div>
+                );
+              })}
             </div>
             <div className="welcome-audio">
               <Button
                 kind="quiet"
-                icon={audio.state === "playing" ? "Square" : "Volume2"}
+                icon={audioActive ? "Square" : "Volume2"}
                 onClick={toggleNarration}
               >
-                {audio.state === "playing" ? "إِيقاف الصَّوْت" : "اِسْمَع شَمْس"}
+                {audioActive ? "إِيقاف الصَّوْت" : "اِسْمَع شَمْس مِن الأَوَّل"}
               </Button>
               {lineIndex < introduction.length && !showAll && (
                 <button className="text-btn" onClick={showIntroduction}>
-                  {"عَرْض الكَلام كامِل"}
+                  {"عَرْض النَّصّ كامِلًا"}
                 </button>
               )}
             </div>
@@ -199,7 +139,7 @@ function Welcome() {
                 icon="Settings2"
                 onClick={() => enter(!0)}
               >
-                <span className="entry-main">{"خَلِّينا نُخَصِّص تَجْرِبْتَك"}</span>
+                <span className="entry-main">{"خَلِّينا نِخَصِّص تَجْرِبَتَك"}</span>
                 <small>{"٩ أَسْئِلَة بَسِيطَة عَشان نِخْتار الطَّرِيقَة اللِّي بِتْرِيحَك."}</small>
               </Button>
               <Button
@@ -213,21 +153,23 @@ function Welcome() {
               </Button>
             </div>
           </div>
-          <div className="welcome-art">
-            <div className="hero-orbit ring1" />
-            <div className="hero-orbit ring2" />
-            <span className="float-symbol one">
-              <Icon name="MessageCircle" size={35} />
-            </span>
-            <span className="float-symbol two">
-              <Icon name="HeartHandshake" size={31} />
-            </span>
-            <span className="float-symbol three">
-              <Icon name="Volume2" size={28} />
-            </span>
-            <ShamsMascot mood={mood} className="hero-bird" />
-            <div className="rafiq-name">{"شَمْس"}</div>
-          </div>
+          {prefs.mascot && (
+            <div className="welcome-art">
+              <div className="hero-orbit ring1" />
+              <div className="hero-orbit ring2" />
+              <span className="float-symbol one">
+                <Icon name="MessageCircle" size={35} />
+              </span>
+              <span className="float-symbol two">
+                <Icon name="HeartHandshake" size={31} />
+              </span>
+              <span className="float-symbol three">
+                <Icon name="Volume2" size={28} />
+              </span>
+              <ShamsMascot mood={mood} className="hero-bird" />
+              <div className="rafiq-name">{"شَمْس"}</div>
+            </div>
+          )}
         </section>
         <div className="welcome-trust">
           <span>

@@ -53,6 +53,7 @@ function Pictogram({ item, size = "normal" }) {
 
 function ChoiceCard({
   item,
+  present,
   selected = !1,
   onSelect,
   large = !1,
@@ -81,15 +82,20 @@ function ChoiceCard({
           {selected && <Icon name="Check" size={18} />}
         </span>
         {!hidePicture && <Pictogram item={item} />}
-        <span className="choice-label">{item.label}</span>
+        <span className="choice-label">
+          {present?.(item.label).displayText ?? item.label}
+        </span>
         {item.urgent && (
           <span className="mini-urgent">
             <Icon name="AlertTriangle" size={14} />
-            {" مهم"}
+            {" مُهِمّ"}
           </span>
         )}
       </button>
-      <AudioButton text={item.request || item.label} />
+      <AudioButton
+        text={item.request || item.label}
+        spoken={present?.(item.request || item.label)}
+      />
     </div>
   );
 }

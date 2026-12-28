@@ -1,3 +1,4 @@
+import { guidance } from "../data/guidance.js";
 import * as React from "react";
 import { useNavigate } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
@@ -8,7 +9,7 @@ import { ChoiceCard } from "../components/communication/ChoiceCard.jsx";
 import { needsById, defaultPreferences } from "../data/communication.js";
 import { AudioButton, Button } from "../components/common/Buttons.jsx";
 function Settings({ standalone = !1 }) {
-  const { prefs, setPrefs, patient, updatePatient, setNotice } =
+  const { prefs, setPrefs, setNotice } =
       useCommunication(),
     navigate = useNavigate(),
     [preview, setPreview] = React.useState(prefs),
@@ -19,35 +20,31 @@ function Settings({ standalone = !1 }) {
     <>
       <PageHeading
         title="إِعْدادات المُساعَدَة"
-        sub="فاهمك بيتكيّف معك، غيّر اللي بناسبك."
+        sub="فَاهْمَك بِتْكَيَّف مَعَك، غَيِّر اللِّي بِناسِبَك."
         back={standalone ? "/" : "/patient/home"}
       />
       <GuidanceBubble
         mood="help"
-        text="خَلِّينا نِسَهِّل عَلَيْك التَّواصُل."
-        sub="هُون بِتْقْدَر تْغَيِّر حَجْم الخَطّ، وَالصُّوَر، وَالصَّوْت، وَطَرِيقَة الاخْتِيار."
+        {...guidance.settings}
       />
       <div className="settings-layout">
         <Panel>
           <AccessibilitySettings prefs={preview} onChange={applyPreferences} />
         </Panel>
         <Panel className="settings-preview">
-          <h3>{"معاينة"}</h3>
+          <h3>{"مُعايَنَة"}</h3>
           <ChoiceCard
             item={needsById.water}
             selected={!0}
-            onSelect={() => setNotice("اختيار تجريبي")}
+            onSelect={() => setNotice("اخْتِيَار تَجْرِيبِيّ")}
           />
-          <AudioButton text="بدي مي" compact={!1} />
+          <AudioButton text="بِدِّي مَيّ" compact={!1} />
           <div className="stack">
             <Button
               onClick={async () => {
-                (updatePatient(patient.id, {
-                  prefs: preview,
-                }),
-                  setPrefs(preview),
+                (setPrefs(preview),
                   navigate(standalone ? "/" : "/patient/home"),
-                  setNotice("تم حفظ الإعدادات"));
+                  setNotice("تَمّ حِفْظ الْإِعْدَادَات"));
               }}
             >
               {"حِفْظ وَعَوْدَة"}
@@ -60,13 +57,13 @@ function Settings({ standalone = !1 }) {
                 })
               }
             >
-              {"إعادة الضبط"}
+              {"إِعَادَة الضَّبْط"}
             </Button>
             <Button
               kind="quiet"
               onClick={() => navigate("/patient/assessment")}
             >
-              {"إعادة تقييم القدرات"}
+              {"إِعَادَة تَقْيِيم الْقُدُرَات"}
             </Button>
           </div>
         </Panel>

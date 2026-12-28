@@ -1,0 +1,7 @@
+Fahmak Shams speech clips were synthesized using Nabra-82M-v0.1 by Oddadmix,
+female af_msa voice, based on hexgrad's Kokoro-82M. The model and the Kokoro
+inference fork are Apache License 2.0.
+
+Model: https://huggingface.co/oddadmix/Nabra-82M-v0.1
+Implementation: https://github.com/Oddadmix/kokoro
+License: https://www.apache.org/licenses/LICENSE-2.0

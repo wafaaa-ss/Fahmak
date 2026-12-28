@@ -741,7 +741,7 @@ button:hover:enabled {
 .welcome-main {
   max-width: 1160px;
   overflow: clip;
-  padding: 33px 26px 20px;
+  padding: 9px 26px 20px;
   margin: auto;
   min-height: calc(100dvh - 75px);
   display: flex;
@@ -754,7 +754,7 @@ button:hover:enabled {
   gap: 55px;
   align-items: center;
   min-height: 615px;
-  padding: 14px 0 30px;
+  padding: 0 0 30px;
 }
 .welcome-copy {
   min-width: 0;
@@ -3492,9 +3492,6 @@ button:hover:enabled {
     width: 100%;
     max-width: 440px;
   }
-  .welcome-brand-line {
-    display: none;
-  }
   .intro-conversation {
     gap: 9px;
     min-height: 210px;
@@ -4290,30 +4287,6 @@ button:hover:enabled {
   color: inherit;
   opacity: 0.9;
 }
-.name-onboarding {
-  max-width: 700px;
-  padding-top: 36px;
-}
-.name-panel {
-  padding: 28px;
-  border-radius: 24px;
-}
-.name-panel .field input {
-  font-size: 22px;
-  min-height: 65px;
-}
-.name-panel .sub {
-  margin-top: 16px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  line-height: 1.9;
-}
-.optional-label {
-  font-weight: 500;
-  color: var(--muted);
-  font-size: 14px;
-}
 .question-review .large-input {
   font-size: 24px;
   min-height: 120px;
@@ -4340,12 +4313,6 @@ h2 {
   .welcome-role-actions .entry-choice {
     min-height: 78px;
     padding: 11px 14px;
-  }
-  .name-panel {
-    padding: 19px;
-  }
-  .name-onboarding {
-    padding-top: 18px;
   }
   .question-review .large-input {
     font-size: 21px;
@@ -4556,3 +4523,10 @@ body:not(.high) .patient-nav a.active,
 body:not(.high) .patient-bottom a.active {
   color: color-mix(in srgb, var(--primary) 88%, var(--primary-shadow));
 }
+
+/* Preserve switch focus and navigation behavior. */
+main[tabindex="-1"]:focus { outline: none; }
+.pagination > span { color: var(--ink); }
+.confirm-actions [aria-current=true] { outline: 4px dashed var(--brand); outline-offset: 4px; }
+.scan-panel .head-row > span:last-child { direction: ltr; }
+.patient-main:has(.scan-panel) .composer { position: static; }

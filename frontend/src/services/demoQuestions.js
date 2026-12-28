@@ -97,7 +97,7 @@ const generateDemoOptions = (i) => {
     ((m = needs.filter((S) => S.category === "أساسي")), (v = !0));
   else if (/قديش|كم|شده/.test(f) && /وجع|الم/.test(f))
     m = [
-      makeDemoOption("pain-none", "ما فِي وَجَع", "ما فِي وَجَع", "Smile"),
+      makeDemoOption("pain-none", "مَا فِي وَجَع", "مَا فِي وَجَع", "Smile"),
       makeDemoOption("pain-low", "وَجَع خَفِيف", "عِنْدِي وَجَع خَفِيف", "Meh"),
       makeDemoOption("pain-middle", "وَجَع مُتَوَسِّط", "عِنْدِي وَجَع مُتَوَسِّط", "Frown"),
       makeDemoOption("pain-high", "وَجَع شَدِيد", "عِنْدِي وَجَع شَدِيد", "AlertCircle"),
@@ -110,7 +110,7 @@ const generateDemoOptions = (i) => {
       makeDemoOption(
         "not-" + S.id,
         "مِش " + (S.category === "أعراض" ? "حاسِس فِيها" : "بِحاجَة إِلَها"),
-        S.category === "أعراض" ? "ما عِنْدِي " + S.label : "مِش بِحاجَة لِـ" + S.label,
+        S.category === "أعراض" ? "مَا عِنْدِي " + S.label : "مِش بِحاجَة لِ" + S.label,
         "X",
       ),
     ];

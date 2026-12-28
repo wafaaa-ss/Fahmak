@@ -1,3 +1,4 @@
+import { guidance } from "../data/guidance.js";
 import * as React from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
@@ -32,8 +33,8 @@ function Ask() {
   );
   async function submitQuestion(G = question) {
     var oe;
-    const P = String(G || "").trim();
-    if (!P || submitting.current) return;
+    const P = String(G || "");
+    if (!P.trim() || submitting.current) return;
     ((submitting.current = !0), (oe = request.current) == null || oe.abort());
     const ee = new AbortController();
     ((request.current = ee),
@@ -55,14 +56,14 @@ function Ask() {
       (setPhase("error"),
         setError(
           k.message === "clinical-question"
-            ? "هَاد السُّؤال بِحْتاج تَواصُل مُباشِر مَعَ الطّاقِم. فاهمك لا يُقَدِّم قَرارات تَشْخِيصِيَّة أَو عِلاجِيَّة."
+            ? "هَاد السُّؤال بِحْتاج تَواصُل مُباشِر مَع الطّاقِم. فاهمك لا يُقَدِّم قَرارات تَشْخِيصِيَّة أَو عِلاجِيَّة."
             : k.message === "backend-contract-unavailable"
-              ? "خِدْمَة الذَّكاءِ الاصْطِناعِيّ غَيْر مُهَيَّأَة بَعْد."
+              ? "مَا قِدِرْنا نْحَضِّر خِيارات. جَرِّب سُؤال مِن الأَمْثِلَة."
               : k.message === "invalid-backend-response"
-                ? "الخِدْمَة رَجَّعَت خِيارات غَيْر صالِحَة. جَرِّب مَرَّة تانْيَة."
+                ? "مَا لَقِينا خِيارات مُناسِبَة. جَرِّب مَرَّة تانْيَة."
                 : k.message === "offline"
                   ? "الاتِّصال غَيْر مُتاح. جَرِّب لَمَّا يِرْجَع."
-                  : "ما قِدِرْنا نِحَضِّر خِيارات مُناسِبَة. جَرِّب إِعادَة السُّؤال أَو تَعْدِيلُه.",
+                  : "مَا قِدِرْنا نِحَضِّر خِيارات مُناسِبَة. جَرِّب تْعِيد السُّؤال أَو تْعَدِّلُه.",
         ));
     } finally {
       request.current === ee && (submitting.current = !1);
@@ -78,15 +79,14 @@ function Ask() {
     <>
       <PageHeading
         title="وَجِّه سُؤالًا لِلْمَرِيض"
-        sub="لِلطّاقِم أَو المُرافِق: سَجِّل سُؤالًا أَو اُكْتُبُه، وَالمَرِيض بِجاوِب مِنَ الخِيارات."
+        sub="لِلطّاقِم أَو المُرافِق: سَجِّل سُؤالًا أَو اُكْتُبُه، وَالمَرِيض بِجاوِب مِن الخِيارات."
         back="/patient/home"
       />
       {phase === "compose" && (
         <>
           <GuidanceBubble
             mood="listen"
-            text="شُو حابِب تِسْأَل المَرِيض؟"
-            sub="سَجِّل السُّؤال أَو اُكْتُبُه، وَأَنا بِحَضِّر خِيارات مُناسِبَة لِيُجِيب عَلَيْهَا."
+            {...guidance.ask}
           />
           <div className="ask-grid">
             <Panel>
@@ -105,7 +105,7 @@ function Ask() {
                   className="large-input"
                   value={question}
                   onChange={(G) => setQuestion(G.target.value)}
-                  placeholder="مثال: شُو اللِّي مُضايِقَك هَسَّا؟"
+                  placeholder="مِثال: شُو اللِّي مُضايِقَك هَسَّا؟"
                   aria-label="السُّؤال لِلْمَرِيض"
                 />
               </label>
@@ -143,7 +143,7 @@ function Ask() {
       {phase === "processing" && (
         <Panel className="center-state processing" aria-live="polite">
           <ShamsMascot mood="think" className="center-bird" />
-          <h1>{"ثَوانِي، عَمّ بْحَضِّر خِيارات الإِجابَة."}</h1>
+          <h1>{"بَحَضِّر خِيارات مُناسِبَة…"}</h1>
           <div className="loader">
             <i />
             <i />
@@ -157,7 +157,7 @@ function Ask() {
       {phase === "error" && (
         <Panel className="center-state">
           <ShamsMascot mood="clarify" className="center-bird" />
-          <h2>{"خَلِّينا نُجَرِّب مَرَّة تانْيَة."}</h2>
+          <h2>{"خَلِّينا نِجَرِّب مَرَّة تانْيَة."}</h2>
           <p role="alert">{error}</p>
           <div className="row wrap">
             <Button icon="RotateCcw" onClick={() => submitQuestion()}>

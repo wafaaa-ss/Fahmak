@@ -26,25 +26,44 @@ function Button({ children, icon, kind = "primary", className = "", ...h }) {
   );
 }
 
-function AudioButton({ text, quiet = !1, label = "اِسْتَمِع", compact = !0 }) {
-  const { play, audio, stopAudio } = useCommunication(),
-    p =
-      (audio == null ? void 0 : audio.text) === text &&
-      audio.state === "playing";
+function AudioButton({
+  text,
+  spoken,
+  quiet = !1,
+  label = "اِسْتَمِع",
+  compact = !0,
+}) {
+  const { play, audio, stopAudio } = useCommunication();
+  const loading = audio.text === text && audio.state === "loading";
+  const playing = audio.text === text && audio.state === "playing";
+  const active = loading || playing;
+  const actionLabel = loading
+    ? "إِلْغاء تَحْمِيل الصَّوْت"
+    : playing
+      ? "إِيقَاف الصَّوْت"
+      : label;
   return (
     <button
       type="button"
       className={
-        "audio " + (p ? "playing" : "") + (compact ? "" : " audio-text")
+        "audio " + (active ? "playing" : "") + (compact ? "" : " audio-text")
       }
-      aria-label={(p ? "إيقاف: " : label + ": ") + text}
-      title={p ? "إيقاف الصوت" : label}
-      onClick={(x) => {
-        (x.stopPropagation(), p ? stopAudio() : play(text, quiet));
+      aria-label={actionLabel + ": " + (spoken?.displayText ?? text)}
+      aria-busy={loading}
+      title={actionLabel}
+      onClick={(event) => {
+        event.stopPropagation();
+        if (active) stopAudio();
+        else play(text, quiet, { spoken });
       }}
     >
-      <Icon name={p ? "Square" : "Volume2"} size={21} />
-      {!compact && <span>{p ? "إيقاف" : label}</span>}
+      <Icon
+        name={loading ? "AudioLines" : playing ? "Square" : "Volume2"}
+        size={21}
+      />
+      {!compact && (
+        <span>{loading ? "جارٍ التَّحْميل" : playing ? "إِيقاف" : label}</span>
+      )}
     </button>
   );
 }

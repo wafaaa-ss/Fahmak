@@ -1,6 +1,8 @@
-﻿import * as React from "react";
+﻿import { guidance } from "../data/guidance.js";
+import * as React from "react";
 import { useNavigate, Link } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
+import { useArabicPresentation } from "../context/useArabicPresentation.js";
 import { useMessageReview } from "../context/useMessageReview.js";
 import {
   describePreferences,
@@ -32,6 +34,7 @@ function Home() {
         urgent: y.urgent,
       });
     };
+  const present = useArabicPresentation([p[0]?.question]);
   function openQuestion() {
     if (!p.length) {
       v("/patient/ask");
@@ -41,12 +44,13 @@ function Home() {
     setActiveId(sessionId);
     v("/patient/question", { state: { sessionId } });
   }
+  const prompt = x ? guidance.resume : guidance.home;
   return (
     <>
       <div className="patient-greeting">
         <div>
           <div className="sub">
-            {patient.name ? "أَهْلًا فِيك، " + patient.name : "أَهْلًا وَسَهْلًا فِيك"}
+            {"أَهْلًا وَسَهْلًا فِيك"}
           </div>
           <h1>{"شُو بِدَّك تِحْكِي اليَوْم؟"}</h1>
         </div>
@@ -65,10 +69,10 @@ function Home() {
           <div className="hero-blob" />
         </div>
         <div className="patient-hero-copy">
-          <h2>{x ? "تَمام، خَلِّينا نِتْأَكَّد." : "أَنا سامِعَك، خُذ وَقْتَك."}</h2>
-          <p>{"اِخْتار الطَّرِيقَة اللِّي بِتْرِيحَك."}</p>
+          <h2>{prompt.text}</h2>
+          <p>{prompt.sub}</p>
           <AudioButton
-            text="أَنا سامِعَك، خُذ وَقْتَك. اِخْتار الطَّرِيقَة اللِّي بِتْرِيحَك."
+            text={prompt.text + " " + prompt.sub}
             compact={!1}
           />
         </div>
@@ -80,7 +84,7 @@ function Home() {
           </div>
           <div>
             <b>{"عِنْدَك سُؤال بِانْتِظارَك"}</b>
-            <p>{p[0].question}</p>
+            <p>{present(p[0].question).displayText}</p>
           </div>
           <Icon name="ChevronLeft" />
         </button>

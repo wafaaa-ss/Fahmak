@@ -41,8 +41,8 @@ export function validateQuestionResult(result, fallbackQuestion) {
 
 export function createQuestionService({ adapter, baseUrl } = {}) {
   return async function processQuestion(input, signal) {
-    const question = input.trim();
-    if (!question) throw new Error("empty-question");
+    const question = input;
+    if (!question.trim()) throw new Error("empty-question");
     signal?.throwIfAborted();
     if (baseUrl || adapter) {
       if (!adapter) throw new Error("backend-contract-unavailable");
@@ -51,7 +51,11 @@ export function createQuestionService({ adapter, baseUrl } = {}) {
         signal,
       });
       signal?.throwIfAborted();
-      return { ...validateQuestionResult(result, question), source: "backend" };
+      return {
+        ...validateQuestionResult(result, question),
+        originalText: question,
+        source: "backend",
+      };
     }
     await new Promise((resolve, reject) => {
       const cancel = () => {
@@ -65,7 +69,11 @@ export function createQuestionService({ adapter, baseUrl } = {}) {
       signal?.addEventListener("abort", cancel, { once: true });
     });
     const result = generateDemoOptions(question);
-    return { ...validateQuestionResult(result, question), source: "demo" };
+    return {
+      ...validateQuestionResult(result, question),
+      originalText: question,
+      source: "demo",
+    };
   };
 }
 

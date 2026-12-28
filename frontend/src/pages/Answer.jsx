@@ -1,6 +1,9 @@
+import { useChoiceLimit } from "../context/useChoiceLimit.js";
+import { answers } from "../data/guidance.js";
 import * as React from "react";
 import { Navigate, useNavigate, useLocation } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
+import { useArabicPresentation } from "../context/useArabicPresentation.js";
 import { useMessageReview } from "../context/useMessageReview.js";
 import {
   ShamsMascot,
@@ -38,7 +41,7 @@ function Answer() {
         <ShamsMascot mood="wait" className="center-bird" />
         <EmptyState
           icon="MessageCircle"
-          title="ما في سؤال جديد هلّق."
+          title="مَا فِي سُؤَال جْدِيد هَلَّق."
           sub="فِيك تَبْدَأ سُؤالًا جَدِيدًا مِن نَفْس الجِهاز."
         >
           <Button onClick={() => navigate("/patient/ask")} icon="Mic">
@@ -57,7 +60,7 @@ function AnswerChoices({ session }) {
     restoredDraft?.sessionId === session.id ? restoredDraft : null;
   const [selected, setSelected] = React.useState(restored?.items ?? []);
   const [selectionRevision, setSelectionRevision] = React.useState(0);
-  const [page, setPage] = React.useState(restored?.restoreDetails?.page ?? 0);
+  const [requestedPage, setPage] = React.useState(restored?.restoreDetails?.page ?? 0);
   const isFallback = ({ id }) => id === "none" || id === "clarify";
   const fallbacks = [needsById.none, needsById.clarify].map(
     (fallback) =>
@@ -68,7 +71,7 @@ function AnswerChoices({ session }) {
   );
   const bothOption = session.both && {
     id: "__both",
-    label: "الثِّنَيْن مَع بَعْض",
+    label: "الثِّنَيْن مَع بَعْضْ",
     request: ordinaryOptions
       .map(({ request, label }) => request || label)
       .join("، و"),
@@ -78,8 +81,17 @@ function AnswerChoices({ session }) {
   const choices = bothOption
     ? [...ordinaryOptions, bothOption]
     : ordinaryOptions;
-  const pageSize = prefs.large ? Math.min(prefs.count, 4) : prefs.count;
+  const present = useArabicPresentation([
+    session.question,
+    ...[...choices, ...fallbacks].flatMap(({ label, request }) => [
+      label,
+      request,
+    ]),
+  ]);
+  const question = present(session.question);
+  const pageSize = useChoiceLimit(prefs);
   const pageCount = Math.ceil(choices.length / pageSize);
+  const page = Math.min(requestedPage, Math.max(0, pageCount - 1));
   const pageOptions = choices.slice(page * pageSize, (page + 1) * pageSize);
   const scanOptions = [...choices, ...fallbacks];
   const hasBoth = (items) =>
@@ -122,12 +134,12 @@ function AnswerChoices({ session }) {
             <Icon name="MessageCircle" size={18} />
             {" السُّؤال المُوَجَّه لَك"}
           </span>
-          <h1>{session.question}</h1>
+          <h1>{question.displayText}</h1>
           {session.source === "demo" && (
             <small className="question-demo-label">{"خِيارات تَجْرِيبِيَّة"}</small>
           )}
         </div>
-        <AudioButton text={session.question} />
+        <AudioButton text={question.originalText} spoken={question} />
       </div>
       <GuidanceBubble
         mood={
@@ -136,19 +148,20 @@ function AnswerChoices({ session }) {
         revision={selectionRevision}
         text={
           needsClarification
-            ? "ولا يهمك، منقدر نطلب إعادة السؤال."
+            ? answers.clarify
             : selected.length
-              ? "هاد اللِّي بِدَّك تِحْكِيه؟"
-              : "اِخْتار اللِّي بِناسِبَك."
+              ? answers.confirm
+              : answers.choose
         }
         sub={
           session.multi
-            ? "مُمْكِن تِخْتار أَكْثَر مِن جَواب."
-            : "اِخْتار جَواب واحِد، أَو اُطْلُب تَوْضِيح."
+            ? answers.multiple
+            : answers.single
         }
       />
       {prefs.single ? (
         <SingleSwitchScanner
+          present={present}
           items={[
             ...(selected.length
               ? [
@@ -180,6 +193,7 @@ function AnswerChoices({ session }) {
             {pageOptions.map((H) => (
               <ChoiceCard
                 item={H}
+                present={present}
                 selected={isSelected(H)}
                 onSelect={() => toggleOption(H)}
                 key={H.id}
@@ -197,7 +211,7 @@ function AnswerChoices({ session }) {
                 السّابِق
               </Button>
               <span aria-live="polite">
-                {page + 1} من {pageCount}
+                {page + 1} مِن {pageCount}
               </span>
               <Button
                 icon="ChevronLeft"
@@ -213,6 +227,7 @@ function AnswerChoices({ session }) {
             {fallbacks.map((H) => (
               <ChoiceCard
                 item={H}
+                present={present}
                 selected={selected.some((ue) => ue.id === H.id)}
                 onSelect={() => toggleOption(H)}
                 key={H.id}
@@ -238,6 +253,7 @@ function AnswerChoices({ session }) {
       </div>
       <MessageComposer
         items={selected}
+        present={present}
         remove={toggleOption}
         action={reviewAnswer}
         label="راجِع جَوابِي"
