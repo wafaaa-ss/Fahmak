@@ -1,0 +1,25 @@
+id,case,text,source,asr_certain,mock_candidate,mock_verdict,expected_route,provenance,review_status
+R-001,compound,بدك تشرب من الكاسة وبعدين تنام بالتخت؟,text,,WATER_REQUEST,single,compound,synthetic,unreviewed
+R-002,compound,في دوخة معك وغثيان بعد المشوار؟,text,,DIZZINESS_PRESENCE,single,compound,synthetic,unreviewed
+R-003,compound,هل تشعر بألم في كتفك؟ هل تريد ماء باردا؟,text,,PAIN_PRESENCE,single,compound,synthetic,unreviewed
+R-004,single,المي بدك تشربها باردة ولا فاترة يا عمو؟,text,,WATER_REQUEST,single,confirmed_single,synthetic,unreviewed
+R-005,single,الوجع عند الرسغ أو عند الكوع اليمين؟,text,,PAIN_LOCATION,single,confirmed_single,synthetic,unreviewed
+R-006,negated,مش عطشان بعد ما رجعت من الساحة؟,text,,WATER_REQUEST,single,confirmed_single,synthetic,unreviewed
+R-007,negated,ما عندك دوخة لما تطلع من المصعد؟,text,,DIZZINESS_PRESENCE,single,confirmed_single,synthetic,unreviewed
+R-008,ambiguous,طيب وين هسا؟,text,,PAIN_LOCATION,single,clarification,synthetic,unreviewed
+R-009,ambiguous,هيك كمان؟,text,,COMFORT_CHECK,single,clarification,synthetic,unreviewed
+R-010,ambiguous,بناسبك نفس اللي عملناه مبارح؟,text,,COMFORT_CHECK,ambiguous,clarification,synthetic,unreviewed
+R-011,single,وين مكان الوجع حول رسغك الشمال؟,text,,PAIN_LOCATION,single,confirmed_single,synthetic,unreviewed
+R-012,unsupported,بتعرف رقم الخط اللي بمر من البوابة الشمالية؟,text,,OTHER,none,unsupported,synthetic,unreviewed
+R-013,unsupported,مين فاز بمسابقة الرسم بالمدرسة؟,text,,CONTACT_FAMILY,unsupported,unsupported,synthetic,unreviewed
+R-014,single,حاب نرن لبنتك من تلفون القسم؟,text,,CONTACT_FAMILY,single,confirmed_single,synthetic,unreviewed
+R-015,asr,تريد ما مي من القا رورة الصغيرة,asr,false,WATER_REQUEST,single,clarification,synthetic,unreviewed
+R-016,asr,حسيت بدوخة عند مدخل المبنى؟,asr,,DIZZINESS_PRESENCE,single,clarification,synthetic,unreviewed
+R-017,asr,حاب تشرب من القنينة اللي جنبك؟,asr,true,WATER_REQUEST,single,confirmed_single,synthetic,unreviewed
+R-018,unavailable,بدك ترتاح وتنام بعد الفطور يا خال؟,text,,SLEEP_REQUEST,none,human_confirmation,synthetic,unreviewed
+R-019,failure,في وجع عند طرف إصبعك الصغير؟,text,,PAIN_PRESENCE,error,clarification,synthetic,unreviewed
+R-020,disagreement,حسيت بدوار وإنت بتقرأ الجريدة؟,text,,FOOD_REQUEST,DIZZINESS_PRESENCE,clarification,synthetic,unreviewed
+R-021,compound,أجيبلك بطانية وأتصل بأخوك الكبير؟,text,,CONTACT_FAMILY,compound,compound,synthetic,unreviewed
+R-022,invalid,؟؟؟!!!,text,,FOOD_REQUEST,single,clarification,synthetic,unreviewed
+R-023,invalid,ـَـُـ,text,,WATER_REQUEST,single,clarification,synthetic,unreviewed
+R-024,single,بدك تنام قبل موعد الزيارة المسائية؟,text,,SLEEP_REQUEST,single,confirmed_single,synthetic,unreviewed

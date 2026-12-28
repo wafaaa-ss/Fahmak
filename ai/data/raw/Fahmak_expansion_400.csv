@@ -1,0 +1,401 @@
+﻿id,text,intent,dialect,source,group_id
+FA-NEW-0001,تنفّسك ماشي معك بسهولة؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-01
+FA-NEW-0002,بتحس إنك مش قادر تاخد نفس كفاية؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-02
+FA-NEW-0003,هل بتحتاج تبذل جهد عشان تدخل الهوا؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-03
+FA-NEW-0004,لما تحكي جملة كاملة، بتقدر تتنفس براحتك؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-04
+FA-NEW-0005,حاسس نفسك ضيّق وإنت قاعد؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-05
+FA-NEW-0006,في صعوبة لما تطلّع النفس لبرا؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-06
+FA-NEW-0007,بتحس الهوا بوصل لرئتيك بشكل مريح؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-07
+FA-NEW-0008,لما تمشي خطوات بسيطة، بصير تنفّسك أصعب؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-08
+FA-NEW-0009,هل بتقدر تاخد شهيق من غير ما تتعب؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-09
+FA-NEW-0010,بتحس إنك محتاج هوا أكثر من المعتاد؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-10
+FA-NEW-0011,في جهد أو تعب واضح مع كل نفس؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-11
+FA-NEW-0012,تنفّسك طبيعي هسّا ولا حاسس فيه صعوبة؟,BREATHING_DIFFICULTY,PS,synthetic,SYN-BREATHING_DIFFICULTY-NEW-12
+FA-NEW-0013,متى بلش ضيق التنفس عندك؟,BREATHING_DIFFICULTY,PS,human_written,HUM-BREATHING_DIFFICULTY-01
+FA-NEW-0014,متى بلشت تحس بضيق في النفس؟,BREATHING_DIFFICULTY,PS,human_written,HUM-BREATHING_DIFFICULTY-01
+FA-NEW-0015,ضيق التنفس ظهر عندك فجأة؟,BREATHING_DIFFICULTY,PS,human_written,HUM-BREATHING_DIFFICULTY-03
+FA-NEW-0016,متى بتحس بضيق التنفس؟,BREATHING_DIFFICULTY,PS,human_written,HUM-BREATHING_DIFFICULTY-04
+FA-NEW-0017,بضل معك ولا بس تعمل إشي معين؟,BREATHING_DIFFICULTY,PS,human_written,HUM-BREATHING_DIFFICULTY-05
+FA-NEW-0018,إيش الأشياء اللي بتزيد الخنقة عندك؟,BREATHING_DIFFICULTY,PS,human_written,HUM-BREATHING_DIFFICULTY-06
+FA-NEW-0019,بتحس حالك انخنقت لما تعمل جهد؟,BREATHING_DIFFICULTY,PS,human_written,HUM-BREATHING_DIFFICULTY-07
+FA-NEW-0020,إيش الأشياء اللي بتخفف عنك شعور الخنقة؟,BREATHING_DIFFICULTY,PS,human_written,HUM-BREATHING_DIFFICULTY-08
+FA-NEW-0021,قعدتك الحالية مريحة إلك؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-01
+FA-NEW-0022,حاسس جسمك مرتاح على هالمخدة؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-02
+FA-NEW-0023,الفرشة مريحة ولا في إشي مضايق جسمك؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-03
+FA-NEW-0024,وضعك الحالي على التخت مريح؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-04
+FA-NEW-0025,الغطا مناسب لجسمك من ناحية الراحة؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-05
+FA-NEW-0026,في ضغط أو إزعاج جسدي من طريقة استلقائك؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-06
+FA-NEW-0027,مرتاح وإنت قاعد بهالشكل؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-07
+FA-NEW-0028,المخدة مسندة رقبتك بطريقة مريحة؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-08
+FA-NEW-0029,في إشي بالسرير مخليك مش مرتاح جسدياً؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-09
+FA-NEW-0030,كيف حاسس براحة جسمك بالمكان اللي إنت فيه؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-10
+FA-NEW-0031,رجليك مرتاحات على المسند؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-11
+FA-NEW-0032,هل وضعك الحالي مريح من غير ما نغيّر إشي؟,COMFORT_CHECK,PS,synthetic,SYN-COMFORT_CHECK-NEW-12
+FA-NEW-0033,مرتاح بالقعدة؟,COMFORT_CHECK,PS,human_written,HUM-COMFORT_CHECK-01
+FA-NEW-0034,أعدّلك المخدة؟,COMFORT_CHECK,PS,human_written,HUM-COMFORT_CHECK-02
+FA-NEW-0035,بتحب تتمدد؟,POSITION_CHANGE,PS,human_written,HUM-COMFORT_CHECK-03
+FA-NEW-0036,بدك أغيّرلك وضعية القعدة؟,POSITION_CHANGE,PS,human_written,HUM-COMFORT_CHECK-04
+FA-NEW-0037,مرتاح عجنبك ولا أقلبك؟,COMFORT_CHECK,PS,human_written,HUM-COMFORT_CHECK-05
+FA-NEW-0038,في إشي مضايقك في مكانك؟,COMFORT_CHECK,PS,human_written,HUM-COMFORT_CHECK-06
+FA-NEW-0039,بدك أرفع ظهر التخت؟,POSITION_CHANGE,PS,human_written,HUM-COMFORT_CHECK-07
+FA-NEW-0040,بدك أرفع رجليك ترتاح؟,POSITION_CHANGE,PS,human_written,HUM-COMFORT_CHECK-08
+FA-NEW-0041,بتحب نتصل بحدا من أهلك؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-01
+FA-NEW-0042,بتحب نرتبلك مكالمة فيديو مع واحد من أهلك؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-02
+FA-NEW-0043,بدك نساعدك تبعت رسالة لأهلك؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-03
+FA-NEW-0044,مين من العيلة بتحب نرتّبله مكالمة معك؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-04
+FA-NEW-0045,حابب نحكي مع شخص قريب منك ونطمنه عليك؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-05
+FA-NEW-0046,في قريب إلك نفسك تسمع صوته هسّا؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-06
+FA-NEW-0047,بتفضّل نحاول نتواصل مع أهلك بالتلفون؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-07
+FA-NEW-0048,بدك نرتّب زيارة لحدا من عيلتك؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-08
+FA-NEW-0049,في شخص من أهلك بتحب يكون معك؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-09
+FA-NEW-0050,حابب تتواصل مع إخوتك أو مع حدا من العيلة؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-10
+FA-NEW-0051,بدك نساعدك تتصل بالشخص اللي بتختاره؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-11
+FA-NEW-0052,في حدا من أهلك بتحب نبلّغه إنك حابب تحكي معه؟,CONTACT_FAMILY,PS,synthetic,SYN-CONTACT_FAMILY-NEW-12
+FA-NEW-0053,بدك ترن على حدا من أهلك؟,CONTACT_FAMILY,PS,human_written,HUM-CONTACT_FAMILY-01
+FA-NEW-0054,مع مين نتواصل من عيلتك؟,CONTACT_FAMILY,PS,human_written,HUM-CONTACT_FAMILY-02
+FA-NEW-0055,معك رقم ولي أمرك؟,CONTACT_FAMILY,PS,human_written,HUM-CONTACT_FAMILY-03
+FA-NEW-0056,في حدا من أهلك حابب تطمّن عليه؟,CONTACT_FAMILY,PS,human_written,HUM-CONTACT_FAMILY-04
+FA-NEW-0057,في شخص معيّن بتحب تحكي معه هسّا؟,CONTACT_FAMILY,PS,human_written,HUM-CONTACT_FAMILY-05
+FA-NEW-0058,بتحب نساعدك تتصل بأهلك؟,CONTACT_FAMILY,PS,human_written,HUM-CONTACT_FAMILY-06
+FA-NEW-0059,بتحب نطمن أهلك عليك، ولا بتفضّل تحكي معهم بنفسك؟,CONTACT_FAMILY,PS,human_written,HUM-CONTACT_FAMILY-07
+FA-NEW-0060,مين من عيلتك راح نوخذ موافقته في حال حدوث مشكلة؟,CONTACT_FAMILY,PS,human_written,HUM-CONTACT_FAMILY-08
+FA-NEW-0061,بتحس بدوخة وإنت قاعد؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-01
+FA-NEW-0062,لما تقوم من التخت، بتحس الدنيا بتلفّ فيك؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-02
+FA-NEW-0063,في خفّة براسك بهاللحظة؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-03
+FA-NEW-0064,حاسس إن المكان حواليك بدور؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-04
+FA-NEW-0065,هل بيجيك دوار لما تحرّك راسك؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-05
+FA-NEW-0066,بتحس إنك مش متوازن من الدوخة؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-06
+FA-NEW-0067,وأنت واقف، بتحس راسك خفيف أو الدنيا بتتمايل؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-07
+FA-NEW-0068,في دوخة بتجيك حتى من غير ما تتحرك؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-08
+FA-NEW-0069,لما تغيّر اتجاه راسك، بتحس بدوخة؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-09
+FA-NEW-0070,هل عندك إحساس بالدوار هسّا؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-10
+FA-NEW-0071,بتحس إن الأرض مش ثابتة تحت رجليك؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-11
+FA-NEW-0072,مرّ عليك إحساس إن الغرفة بتدور اليوم؟,DIZZINESS_PRESENCE,PS,synthetic,SYN-DIZZINESS_PRESENCE-NEW-12
+FA-NEW-0073,هل بتحس بغشاوة على عينك، أو ثقل بالرأس، أو كأنك رح يغمى عليك؟,DIZZINESS_PRESENCE,PS,human_written,HUM-DIZZINESS_PRESENCE-01
+FA-NEW-0074,هل بتحس إن الغرفة بتلف فيك أو إنت اللي بتلف؟,DIZZINESS_PRESENCE,PS,human_written,HUM-DIZZINESS_PRESENCE-02
+FA-NEW-0075,بتحس حالك مش متوازن على رجليك أو بتميل لجهة معينة وقت المشي؟,DIZZINESS_PRESENCE,PS,human_written,HUM-DIZZINESS_PRESENCE-03
+FA-NEW-0076,متى بدأت الدوخة لأول مرة؟ وهل بدأت فجأة ولا بالتدريج؟,DIZZINESS_PRESENCE,PS,human_written,HUM-DIZZINESS_PRESENCE-04
+FA-NEW-0077,بتقدر تسيطر على حالك بس تيجيك الدوخة؟,DIZZINESS_PRESENCE,PS,human_written,HUM-DIZZINESS_PRESENCE-05
+FA-NEW-0078,بتحس راسك يلف وعينيك بغبشوا ؟,DIZZINESS_PRESENCE,PS,human_written,HUM-DIZZINESS_PRESENCE-06
+FA-NEW-0079,هل في طنين بالأذن، ضعف بالسمع، أو شعور بضغط وانسداد في الأذن؟,OTHER,PS,human_written,HUM-DIZZINESS_PRESENCE-07
+FA-NEW-0080,هل الدوخة مستمرة طول الوقت، ولا بتيجي على شكل نوبات بتروح وبتيجي؟,DIZZINESS_PRESENCE,PS,human_written,HUM-DIZZINESS_PRESENCE-08
+FA-NEW-0081,كيف كان شعورك من وقت ما بلّشنا نحكي؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-01
+FA-NEW-0082,في إشي مقلقك أو مخوّفك بهالفترة؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-02
+FA-NEW-0083,حاسس حالك مطمّن بالمكان اللي إنت فيه؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-03
+FA-NEW-0084,هل في خوف مسيطر عليك من اللي بصير حواليك؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-04
+FA-NEW-0085,حاسس بضيق أو زعل اليوم؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-05
+FA-NEW-0086,في إشي مخليك متوتر أو مش مرتاح من جوّا؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-06
+FA-NEW-0087,حاسس بالوحدة ولا وجود الناس حواليك بيريّحك؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-07
+FA-NEW-0088,في موضوع شاغل بالك ومسببلك قلق؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-08
+FA-NEW-0089,حاسس بأمان واطمئنان بهاللحظة؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-09
+FA-NEW-0090,كيف مزاجك من وقت ما وصلت؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-10
+FA-NEW-0091,في إشي محبطك أو مضايقك نفسياً؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-11
+FA-NEW-0092,حاسس إنك هادي ومطمّن، ولا في خوف جواك؟,EMOTIONAL_STATE,PS,synthetic,SYN-EMOTIONAL_STATE-NEW-12
+FA-NEW-0093,ذايقوك الممرضين؟,EMOTIONAL_STATE,PS,human_written,HUM-EMOTIONAL_STATE-01
+FA-NEW-0094,بتحس بالاحراج لما تعمل الفحوصات؟,EMOTIONAL_STATE,PS,human_written,HUM-EMOTIONAL_STATE-02
+FA-NEW-0095,كيف همتك؟,EMOTIONAL_STATE,PS,human_written,HUM-EMOTIONAL_STATE-03
+FA-NEW-0096,عندك خوف من العلاج؟,EMOTIONAL_STATE,PS,human_written,HUM-EMOTIONAL_STATE-04
+FA-NEW-0097,خايف من العملية؟,EMOTIONAL_STATE,PS,human_written,HUM-EMOTIONAL_STATE-05
+FA-NEW-0098,مبسوط؟,EMOTIONAL_STATE,PS,human_written,HUM-EMOTIONAL_STATE-06
+FA-NEW-0099,مرتاح بالقعدة هون؟,COMFORT_CHECK,PS,human_written,HUM-EMOTIONAL_STATE-07
+FA-NEW-0100,في اشي مزعلك؟,EMOTIONAL_STATE,PS,human_written,HUM-EMOTIONAL_STATE-08
+FA-NEW-0101,مناسب إلك تاخد وجبة صغيرة بهالوقت؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-01
+FA-NEW-0102,بدك نجهزلك وجبتك هسّا؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-02
+FA-NEW-0103,إلك نفس تاكل ولا مش جوعان؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-03
+FA-NEW-0104,بتحب تاخد لقمة قبل ما نرجع نحكي؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-04
+FA-NEW-0105,في نوع أكل نفسك فيه من الموجود؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-05
+FA-NEW-0106,بدك نتركلك جزء من الوجبة لوقت لاحق؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-06
+FA-NEW-0107,بتفضّل تاكل هسّا ولا بعدين؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-07
+FA-NEW-0108,حابب نجيبلك وجبة خفيفة؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-08
+FA-NEW-0109,لسه بدك تكمل أكلك ولا شبعت؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-09
+FA-NEW-0110,في بالك تاكل فطورك بهالوقت؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-10
+FA-NEW-0111,بدك نرتّبلك وجبة لما يصير وقت الأكل؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-11
+FA-NEW-0112,بتشتهي تاكل أي إشي من الوجبة؟,FOOD_REQUEST,PS,synthetic,SYN-FOOD_REQUEST-NEW-12
+FA-NEW-0113,جعان، بدك توكل؟,FOOD_REQUEST,PS,human_written,HUM-FOOD_REQUEST-01
+FA-NEW-0114,بدك توكل إشي خفيف ولا وجبة كاملة؟,FOOD_REQUEST,PS,human_written,HUM-FOOD_REQUEST-02
+FA-NEW-0115,شبعت؟,FOOD_REQUEST,PS,human_written,HUM-FOOD_REQUEST-03
+FA-NEW-0116,بدك مساعدة في الأكل؟,FOOD_REQUEST,PS,human_written,HUM-FOOD_REQUEST-04
+FA-NEW-0117,بتحب توكل إشي حلو ولا مالح؟,FOOD_REQUEST,PS,human_written,HUM-FOOD_REQUEST-05
+FA-NEW-0118,بتحب هاض الأكل؟,FOOD_REQUEST,PS,human_written,HUM-FOOD_REQUEST-06
+FA-NEW-0119,بدك توكل الحين ولا كمان شوي؟,FOOD_REQUEST,PS,human_written,HUM-FOOD_REQUEST-07
+FA-NEW-0120,بدك أحطلك كمان أكل؟,FOOD_REQUEST,PS,human_written,HUM-FOOD_REQUEST-08
+FA-NEW-0121,شو ممكن أعمل عشان أساعدك هسّا؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-01
+FA-NEW-0122,في إشي ثاني محتاجه وما سألناك عنه؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-02
+FA-NEW-0123,كيف فيني أكون عون إلك بهالوقت؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-03
+FA-NEW-0124,في طلب حابب تحكيلنا عنه؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-04
+FA-NEW-0125,شو ناقصك حالياً؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-05
+FA-NEW-0126,في أي حاجة ثانية بتحب ننتبه إلها؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-06
+FA-NEW-0127,كيف ممكن نسهّل عليك وجودك هون؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-07
+FA-NEW-0128,في إشي بخاطرك بدك تطلبه؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-08
+FA-NEW-0129,شو بتحب نعمل إلك قبل ما نطلع؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-09
+FA-NEW-0130,في أي مساعدة عامة بتحتاجها؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-10
+FA-NEW-0131,حابب تطلب أي إشي ثاني؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-11
+FA-NEW-0132,في موضوع أو حاجة بتحب تحكيلنا عنها؟,GENERAL_NEEDS,PS,synthetic,SYN-GENERAL_NEEDS-NEW-12
+FA-NEW-0133,بدك توكل؟,FOOD_REQUEST,PS,human_written,HUM-GENERAL_NEEDS-01
+FA-NEW-0134,تشرب اشي؟,WATER_REQUEST,PS,human_written,HUM-GENERAL_NEEDS-02
+FA-NEW-0135,حاس حالك بدك تروح عالحمام؟,TOILET_REQUEST,PS,human_written,HUM-GENERAL_NEEDS-03
+FA-NEW-0136,بدك تنام ؟,SLEEP_REQUEST,PS,human_written,HUM-GENERAL_NEEDS-04
+FA-NEW-0137,حاب تطلع تتمشى شوي,OTHER,PS,human_written,HUM-GENERAL_NEEDS-05
+FA-NEW-0138,نجيبلك شاحن,OTHER,PS,human_written,HUM-GENERAL_NEEDS-06
+FA-NEW-0139,معك النت تاع المستشفى؟,OTHER,PS,human_written,HUM-GENERAL_NEEDS-07
+FA-NEW-0140,محتاج تغير ملابسك؟,OTHER,PS,human_written,HUM-GENERAL_NEEDS-08
+FA-NEW-0141,حاسس بلعيّة نفس أو رغبة إنك ترجع؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-01
+FA-NEW-0142,في غثيان عندك هسّا؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-02
+FA-NEW-0143,لما تشم ريحة الأكل، بتحس إنك بدك تستفرغ؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-03
+FA-NEW-0144,بتحس معدتك مقلوبة أو نفسك ترجّع؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-04
+FA-NEW-0145,في إحساس بالغثيان حتى وإنت قاعد ومرتاح؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-05
+FA-NEW-0146,هل بتحس برغبة بالترجيع بهالوقت؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-06
+FA-NEW-0147,لما تتحرك من مكانك، بيجيك غثيان؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-07
+FA-NEW-0148,حاسس إنك ممكن تستفرغ، ولا ما عندك هالإحساس؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-08
+FA-NEW-0149,في لعيّة نفس بتضايقك اليوم؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-09
+FA-NEW-0150,هل ريحة معيّنة بتخليك تحس بالغثيان؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-10
+FA-NEW-0151,بتحس بدوخة بالمعدة أو رغبة بالترجيع؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-11
+FA-NEW-0152,الغثيان موجود معك هسّا ولا راح؟,NAUSEA_PRESENCE,PS,synthetic,SYN-NAUSEA_PRESENCE-NEW-12
+FA-NEW-0153,بتحس إنك بدك تنتؤ؟,NAUSEA_PRESENCE,PS,human_written,HUM-NAUSEA_PRESENCE-01
+FA-NEW-0154,متى حسيت بشعور لعية المعدة؟,NAUSEA_PRESENCE,PS,human_written,HUM-NAUSEA_PRESENCE-02
+FA-NEW-0155,أجاك شعور إنك بدك تستفرغ فجأة؟,NAUSEA_PRESENCE,PS,human_written,HUM-NAUSEA_PRESENCE-03
+FA-NEW-0156,في نوعية أكل حسيتها بتسببلك غثيان؟,NAUSEA_PRESENCE,PS,human_written,HUM-NAUSEA_PRESENCE-04
+FA-NEW-0157,بيجي عبالك تستفرغ بس تصحى من النوم مثلًا؟,NAUSEA_PRESENCE,PS,human_written,HUM-NAUSEA_PRESENCE-05
+FA-NEW-0158,هلحين حاس بدك تستفرغ؟,NAUSEA_PRESENCE,PS,human_written,HUM-NAUSEA_PRESENCE-06
+FA-NEW-0159,هئيت معدتك لاعية ومش آدر تاكل؟,NAUSEA_PRESENCE,PS,human_written,HUM-NAUSEA_PRESENCE-07
+FA-NEW-0160,لما تيجي بدك توقف بتحس بدوخة مع الاستفراغ؟,NAUSEA_PRESENCE,PS,human_written,HUM-NAUSEA_PRESENCE-08
+FA-NEW-0161,الإضاءة بالغرفة مناسبة إلك ولا قوية؟,OTHER,PS,synthetic,SYN-OTHER-NEW-01
+FA-NEW-0162,الصوت حواليك عالي ومزعج؟,OTHER,PS,synthetic,SYN-OTHER-NEW-02
+FA-NEW-0163,بتقدر تشوف الساعة من مكانك؟,OTHER,PS,synthetic,SYN-OTHER-NEW-03
+FA-NEW-0164,بدك نقرّبلك النظارة أو جهاز السمع؟,OTHER,PS,synthetic,SYN-OTHER-NEW-04
+FA-NEW-0165,في خصوصية كافية إلك وقت ما تحتاجها؟,OTHER,PS,synthetic,SYN-OTHER-NEW-05
+FA-NEW-0166,بتسمعني منيح من مكاني ولا أقرب؟,OTHER,PS,synthetic,SYN-OTHER-NEW-06
+FA-NEW-0167,بدك نعدّل ضو الغرفة عشان تشوف أوضح؟,OTHER,PS,synthetic,SYN-OTHER-NEW-07
+FA-NEW-0168,في صوت معيّن بالغرفة مضايقك؟,OTHER,PS,synthetic,SYN-OTHER-NEW-08
+FA-NEW-0169,بتقدر توصل لزر النداء من مكانك؟,OTHER,PS,synthetic,SYN-OTHER-NEW-09
+FA-NEW-0170,بدك نجيبلك غرضك الشخصي الموجود بالخزانة؟,OTHER,PS,synthetic,SYN-OTHER-NEW-10
+FA-NEW-0171,الشاشة قدامك واضحة ولا بدك نغيّر مكانها؟,OTHER,PS,synthetic,SYN-OTHER-NEW-11
+FA-NEW-0172,في إشي متعلق بالضو أو الصوت بتحب ننتبهله؟,OTHER,PS,synthetic,SYN-OTHER-NEW-12
+FA-NEW-0173,وين انت ساكن؟,OTHER,PS,human_written,HUM-OTHER-01
+FA-NEW-0174,مين المرافق؟,OTHER,PS,human_written,HUM-OTHER-02
+FA-NEW-0175,مع مين نتواصل عشان الفواتير,OTHER,PS,human_written,HUM-OTHER-03
+FA-NEW-0176,حاب تقعد فترة أطول بعد العمليه في المستشفى عشان نتطمن عليك؟,OTHER,PS,human_written,HUM-OTHER-04
+FA-NEW-0177,راح تتلقى عناية كافيه في البيت ولا بدك ممرض معك؟,OTHER,PS,human_written,HUM-OTHER-05
+FA-NEW-0178,كيف الحال؟,OTHER,PS,human_written,HUM-OTHER-06
+FA-NEW-0179,كيف أمورك؟,OTHER,PS,human_written,HUM-OTHER-07
+FA-NEW-0180,شو بتشتغل؟,OTHER,PS,human_written,HUM-OTHER-08
+FA-NEW-0181,من آخر مرة حكينا، بتحس الوجع خفّ ولا زاد؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-01
+FA-NEW-0182,لما تقعد بدل ما توقف، بتلاحظ الألم بتغيّر؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-02
+FA-NEW-0183,بعد ما ترتاح شوي، بصير الوجع أخف؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-03
+FA-NEW-0184,الألم هسّا زي ما كان قبل، ولا اختلف؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-04
+FA-NEW-0185,لما تتحرك، الوجع بقوى ولا بضلّ بنفس الحال؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-05
+FA-NEW-0186,من الصبح لهسّا، صار الألم أهدى ولا أشد؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-06
+FA-NEW-0187,بعد تغيير وضعيتك، حسّيت إن الوجع اتبدّل؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-07
+FA-NEW-0188,هل في حركة معيّنة بتخلّي الألم يزيد عن قبل؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-08
+FA-NEW-0189,لما توقف النشاط، برجع الوجع مثل ما كان ولا بتغيّر؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-09
+FA-NEW-0190,مقارنة ببداية الزيارة، كيف صار الألم؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-10
+FA-NEW-0191,لما تاخد استراحة، بتلاحظ فرق بشدة الوجع؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-11
+FA-NEW-0192,الألم بزيد مع الوقت ولا بضلّ على نفس المستوى؟,PAIN_CHANGE,PS,synthetic,SYN-PAIN_CHANGE-NEW-12
+FA-NEW-0193,بتحس الوجع بخف عندك ؟,PAIN_CHANGE,PS,human_written,HUM-PAIN_CHANGE-01
+FA-NEW-0194,شو زاد الوجع عندك؟,PAIN_CHANGE,PS,human_written,HUM-PAIN_CHANGE-02
+FA-NEW-0195,كيف حسيت حالك بعد الإبرة؟,PAIN_CHANGE,PS,human_written,HUM-PAIN_CHANGE-03
+FA-NEW-0196,تحسنت بعد ما أخدت الدوا؟,PAIN_CHANGE,PS,human_written,HUM-PAIN_CHANGE-04
+FA-NEW-0197,تحسنت مع الإبرة؟,PAIN_CHANGE,PS,human_written,HUM-PAIN_CHANGE-03
+FA-NEW-0198,خف الوجع مع النوم ولا زاد؟,PAIN_CHANGE,PS,human_written,HUM-PAIN_CHANGE-06
+FA-NEW-0199,الألم أو الوجع بروح وبيجي ولا بضل نفس ما هو؟,PAIN_DURATION,PS,human_written,HUM-PAIN_CHANGE-07
+FA-NEW-0200,انت بتحس حالك عمالك بتتحسن ولا لا؟,PAIN_CHANGE,PS,human_written,HUM-PAIN_CHANGE-08
+FA-NEW-0201,من إمتى بلّش معك الوجع أول مرة؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-01
+FA-NEW-0202,لما بيجيك الألم، قديش بضلّ مستمر؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-02
+FA-NEW-0203,الوجع عندك طول الوقت ولا بروح وبرجع؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-03
+FA-NEW-0204,من قديش وإنت بتحس بهالألم؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-04
+FA-NEW-0205,كل مرة بيظهر فيها الوجع، تقريباً كم دقيقة بضل؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-05
+FA-NEW-0206,بتتذكر بأي وقت من اليوم بدأ الألم؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-06
+FA-NEW-0207,هل الوجع بيضل معك ساعات ولا بس لفترة قصيرة؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-07
+FA-NEW-0208,من وقت ما صحيت، والألم موجود ولا بلّش بعدين؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-08
+FA-NEW-0209,قديش بتطول نوبة الوجع قبل ما تروح؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-09
+FA-NEW-0210,الألم بيجي على فترات ولا مستمر من وقت ما بدأ؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-10
+FA-NEW-0211,صارلك أيام بتحس فيه، ولا بلّش اليوم؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-11
+FA-NEW-0212,لما يختفي الوجع، بعد قديش عادةً برجع؟,PAIN_DURATION,PS,synthetic,SYN-PAIN_DURATION-NEW-12
+FA-NEW-0213,الوجع بضل مستمر ولا لفترة قصيرة؟,PAIN_DURATION,PS,human_written,HUM-PAIN_DURATION-01
+FA-NEW-0214,كم إلك بتعاني من هالوجع؟,PAIN_DURATION,PS,human_written,HUM-PAIN_DURATION-02
+FA-NEW-0215,قديش صارلك بتحس بهاد الحكي ؟,PAIN_DURATION,PS,human_written,HUM-PAIN_DURATION-03
+FA-NEW-0216,كم إلك بتشعر فيه؟,PAIN_DURATION,PS,human_written,HUM-PAIN_DURATION-04
+FA-NEW-0217,متى بلش هاذ الوجع بالزبط؟,PAIN_DURATION,PS,human_written,HUM-PAIN_DURATION-05
+FA-NEW-0218,بتعرف قديش بضل عندك الوجع بس ييجيك؟,PAIN_DURATION,PS,human_written,HUM-PAIN_DURATION-06
+FA-NEW-0219,كم مرة بتكرر عندك بالأسبوع أو الشهر ؟,PAIN_DURATION,PS,human_written,HUM-PAIN_DURATION-07
+FA-NEW-0220,عمرك شعرت بهيك وجع قبل هالمرة؟,PAIN_DURATION,PS,human_written,HUM-PAIN_DURATION-08
+FA-NEW-0221,قديش قوة الوجع عندك من صفر لعشرة؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-01
+FA-NEW-0222,بتوصف الألم إنه خفيف ولا متوسط ولا قوي؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-02
+FA-NEW-0223,قديش قادر تتحمّل الوجع هسّا؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-03
+FA-NEW-0224,لما يكون الألم بأقوى حالاته، قديش بتعطيه من عشرة؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-04
+FA-NEW-0225,الوجع محتمل بالنسبة إلك ولا شدّته عالية؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-05
+FA-NEW-0226,إذا بدنا نقيسه بكلمة، قديش الألم قوي؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-06
+FA-NEW-0227,هل الألم بسيط ولا مأثر عليك من شدّته؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-07
+FA-NEW-0228,على مقياس من واحد لعشرة، وين بتحط شدة الوجع؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-08
+FA-NEW-0229,قديش الوجع قوي بهاللحظة؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-09
+FA-NEW-0230,بتقدر تتحمّل الألم، ولا صعب عليك من قوّته؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-10
+FA-NEW-0231,لو عشرة أقوى وجع، قديش مستوى الألم اللي حاسس فيه؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-11
+FA-NEW-0232,هل شدة الوجع عندك عالية ولا قليلة؟,PAIN_INTENSITY,PS,synthetic,SYN-PAIN_INTENSITY-NEW-12
+FA-NEW-0233,أكم بتقدر تتحمله ؟,PAIN_INTENSITY,PS,human_written,HUM-PAIN_INTENSITY-01
+FA-NEW-0234,بتقدر عادي تكمل يومك مع هيك وجع؟,PAIN_INTENSITY,PS,human_written,HUM-PAIN_INTENSITY-02
+FA-NEW-0235,بتقدر تتحمل الوجع اللي بيجيك؟,PAIN_INTENSITY,PS,human_written,HUM-PAIN_INTENSITY-03
+FA-NEW-0236,بتحتاج لمسكن قوي وبشكل سريع لما تحس فيه؟,PAIN_INTENSITY,PS,human_written,HUM-PAIN_INTENSITY-04
+FA-NEW-0237,هل بتعرف تنام مع الوجع هاد ولا ما بتقدر؟,PAIN_INTENSITY,PS,human_written,HUM-PAIN_INTENSITY-05
+FA-NEW-0238,بخليك بحاجة تضل متمدد أو مستلقي أو مبطوح؟,PAIN_INTENSITY,PS,human_written,HUM-PAIN_INTENSITY-06
+FA-NEW-0239,إيش أشد وجع حسيته لغاية اللحظة؟,PAIN_INTENSITY,PS,human_written,HUM-PAIN_INTENSITY-07
+FA-NEW-0240,كيف بتوصف شعور الألم أو الوجع؟ (هل هو مثل الطعن، الحرقان، الثقل/الضغط، النبض، أم التقلص/المغص؟),OTHER,PS,human_written,HUM-PAIN_INTENSITY-08
+FA-NEW-0241,وين بتحس بالوجع بالزبط؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-01
+FA-NEW-0242,الألم بأي جهة من جسمك، اليمين ولا الشمال؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-02
+FA-NEW-0243,ممكن تورجيني بإيدك المكان اللي بيوجعك؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-03
+FA-NEW-0244,الوجع قريب من ظهرك ولا من بطنك؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-04
+FA-NEW-0245,من أي نقطة بتحس الألم ببلّش؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-05
+FA-NEW-0246,هل الوجع محصور بمكان واحد ولا واصل لمكان ثاني؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-06
+FA-NEW-0247,أي جزء من رجلك حاسس فيه بالألم؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-07
+FA-NEW-0248,الألم عندك من قدّام الجسم ولا من ورا؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-08
+FA-NEW-0249,لما تحكي عن الوجع، قصدك بمنطقة الصدر ولا بمكان ثاني؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-09
+FA-NEW-0250,وين موقع الوجع بالنسبة للمفصل؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-10
+FA-NEW-0251,هل الألم ممتد من مكان لمكان، وإذا آه لوين بوصل؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-11
+FA-NEW-0252,بأي ناحية بتحس بالوجع أكثر: فوق ولا تحت؟,PAIN_LOCATION,PS,synthetic,SYN-PAIN_LOCATION-NEW-12
+FA-NEW-0253,فرجيني بالزبط وين بوجعك,PAIN_LOCATION,PS,human_written,HUM-PAIN_LOCATION-01
+FA-NEW-0254,بمتد على كل المنطقة ولا بس منطقة محددة؟,PAIN_LOCATION,PS,human_written,HUM-PAIN_LOCATION-02
+FA-NEW-0255,مكان الألم عندك ثابت من بدايته ولا انتقل عندك بعدين؟,PAIN_LOCATION,PS,human_written,HUM-PAIN_LOCATION-03
+FA-NEW-0256,بتحس الوجع بأثر على منطقة تانية أو على راسك أو ما بتعرف تشوف ؟,PAIN_LOCATION,PS,human_written,HUM-PAIN_LOCATION-04
+FA-NEW-0257,إيدك نفسها ولا كل المفصل؟,PAIN_LOCATION,PS,human_written,HUM-PAIN_LOCATION-05
+FA-NEW-0258,أشّرلي بإيدك وين الوجع بالضبط؟,PAIN_LOCATION,PS,human_written,HUM-PAIN_LOCATION-01
+FA-NEW-0259,هل يبقى الألم في مكان واحد، أم ينتقل ويمتد إلى أماكن أخرى (مثل الظهر، الكتف، الذراع، أو الساق)؟,PAIN_LOCATION,MSA,human_written,HUM-PAIN_LOCATION-07
+FA-NEW-0260,هل الألم أو الوجع في جهة وحدة بس (اليمين أو اليسار) ولا في الجهتين ؟,PAIN_LOCATION,PS,human_written,HUM-PAIN_LOCATION-08
+FA-NEW-0261,في عندك وجع هسّا، ولا أمورك تمام من ناحية الألم؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-01
+FA-NEW-0262,بتحس بأي ألم وإنت مرتاح بمكانك؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-02
+FA-NEW-0263,لما تتحرك شوي، بصير معك وجع؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-03
+FA-NEW-0264,هل في إشي بيوجعك بهالوقت؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-04
+FA-NEW-0265,من وقت ما قعدنا معك، حسّيت بألم بأي لحظة؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-05
+FA-NEW-0266,إذا ضلّيت ساكن، بتكون حاسس بوجع ولا لا؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-06
+FA-NEW-0267,في وجع بيظهر معك لما تاخد نفس عميق؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-07
+FA-NEW-0268,وأنت نايم، بتحس بأي ألم؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-08
+FA-NEW-0269,هل الوجع موجود هسّا، حتى لو كان خفيف؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-09
+FA-NEW-0270,لما تغيّر نشاطك أو توقف، بتحس بألم؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-10
+FA-NEW-0271,في منطقة بجسمك بتوجعك حالياً؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-11
+FA-NEW-0272,مرّ عليك وجع اليوم، ولا ما حسّيت بإشي؟,PAIN_PRESENCE,PS,synthetic,SYN-PAIN_PRESENCE-NEW-12
+FA-NEW-0273,حاليًا كيف حاس؟,OTHER,PS,human_written,HUM-PAIN_PRESENCE-01
+FA-NEW-0274,حاس حالك أحسن هسا؟,PAIN_PRESENCE,PS,human_written,HUM-PAIN_PRESENCE-02
+FA-NEW-0275,كيف بيظهر الوجع معك؟,PAIN_PRESENCE,PS,human_written,HUM-PAIN_PRESENCE-03
+FA-NEW-0276,يعني ما في أي نغز، حرقة، أو شد بأي منطقة؟,PAIN_PRESENCE,PS,human_written,HUM-PAIN_PRESENCE-04
+FA-NEW-0277,حتى مع الحركة أو لما تاخد نفس عميق، ما بتحس بأي وجع؟,PAIN_PRESENCE,PS,human_written,HUM-PAIN_PRESENCE-05
+FA-NEW-0278,جرب خد نفس، كيف حسيت؟,PAIN_PRESENCE,PS,human_written,HUM-PAIN_PRESENCE-06
+FA-NEW-0279,مد إيدك أو رجلك أو ارفع راسك حسيت بوجع؟,PAIN_PRESENCE,PS,human_written,HUM-PAIN_PRESENCE-07
+FA-NEW-0280,انت بتشعر بإشي غلط هسا يعني في إشي بوجعك؟,PAIN_PRESENCE,PS,human_written,HUM-PAIN_PRESENCE-08
+FA-NEW-0281,بدك نرفع راس التخت شوي؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-01
+FA-NEW-0282,حابب تتحول من القعدة للاستلقاء؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-02
+FA-NEW-0283,نساعدك تتقلب على الجهة الثانية؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-03
+FA-NEW-0284,في طرف من أطرافك حابب نغيّر مكانه؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-04
+FA-NEW-0285,حابب نرفع الجزء العلوي من جسمك لتصير أقرب للجلوس؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-05
+FA-NEW-0286,حابب نرفع الجزء العلوي من جسمك؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-06
+FA-NEW-0287,بدك تغيّر الجهة اللي نايم عليها؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-07
+FA-NEW-0288,نساعدك تمدّ رجليك أو تثنيهم؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-08
+FA-NEW-0289,في رغبة إنك تغيّر وضع جسمك هسّا؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-09
+FA-NEW-0290,بدك نرجّع ظهرك لورا شوي؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-10
+FA-NEW-0291,حابب نعدّل ميلان السرير؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-11
+FA-NEW-0292,بتفضّل تكون بوضعية جلوس بدل الاستلقاء؟,POSITION_CHANGE,PS,synthetic,SYN-POSITION_CHANGE-NEW-12
+FA-NEW-0293,هل تشعر بالإزعاج من مرضى الغرف المشتركة؟,OTHER,MSA,human_written,HUM-POSITION_CHANGE-01
+FA-NEW-0294,هل الغرفة بعيدة عن الشمس ؟,OTHER,MSA,human_written,HUM-POSITION_CHANGE-02
+FA-NEW-0295,هل رطوبة الغرفة مزعجة لك؟,OTHER,MSA,human_written,HUM-POSITION_CHANGE-03
+FA-NEW-0296,هل تحتاج غرفة اكبر لك وللمرافق؟,OTHER,MSA,human_written,HUM-POSITION_CHANGE-04
+FA-NEW-0297,هل تحتاج غرفة أقرب لغرفة الممرضيين؟,OTHER,MSA,human_written,HUM-POSITION_CHANGE-05
+FA-NEW-0298,هل تحتاج غرفة مع حمام؟,OTHER,MSA,human_written,HUM-POSITION_CHANGE-06
+FA-NEW-0299,أنقلك فراشك من هان؟,POSITION_CHANGE,PS,human_written,HUM-POSITION_CHANGE-07
+FA-NEW-0300,بتحب تغير مكانك؟,POSITION_CHANGE,PS,human_written,HUM-POSITION_CHANGE-08
+FA-NEW-0301,حابب تنام شوي هسّا؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-01
+FA-NEW-0302,بدك نخفف الحكي عشان تاخد غفوة؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-02
+FA-NEW-0303,حاسس بالنعاس وبدك ترتاح بالنوم؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-03
+FA-NEW-0304,بتحب نأجّل الأسئلة لحد ما تصحى؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-04
+FA-NEW-0305,بدك تنام هسّا ولا لسه صاحي ونشيط؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-05
+FA-NEW-0306,في نفسك تاخد غفوة قصيرة؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-06
+FA-NEW-0307,بتفضّل نتركك تنام شوي؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-07
+FA-NEW-0308,حابب تكمل نومك إذا ما عندك مانع؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-08
+FA-NEW-0309,مناسب إلك تنام بهالوقت؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-09
+FA-NEW-0310,بدك فرصة تنام قبل ما نكمل؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-10
+FA-NEW-0311,حاسس إنك محتاج تنام شوي؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-11
+FA-NEW-0312,بتحب نرجع نحكي معك بعد ما ترتاح بالنوم؟,SLEEP_REQUEST,PS,synthetic,SYN-SLEEP_REQUEST-NEW-12
+FA-NEW-0313,نعسان؟,SLEEP_REQUEST,PS,human_written,HUM-SLEEP_REQUEST-01
+FA-NEW-0314,بدك تقوم تنام؟,SLEEP_REQUEST,PS,human_written,HUM-SLEEP_REQUEST-02
+FA-NEW-0315,بدك أساعدك تروح تنام؟,SLEEP_REQUEST,PS,human_written,HUM-SLEEP_REQUEST-03
+FA-NEW-0316,مرتاح هيك، بتعرف تنام؟,SLEEP_REQUEST,PS,human_written,HUM-SLEEP_REQUEST-04
+FA-NEW-0317,نمت منيح مبارح؟,SLEEP_REQUEST,PS,human_written,HUM-SLEEP_REQUEST-05
+FA-NEW-0318,أطفي الضو عشان تعرف تنام؟,SLEEP_REQUEST,PS,human_written,HUM-SLEEP_REQUEST-06
+FA-NEW-0319,بدك أصحيك كمان شوي ولا بدك تكمل نوم؟,SLEEP_REQUEST,PS,human_written,HUM-SLEEP_REQUEST-07
+FA-NEW-0320,بدك تغفى شوي ولا نومة طويلة؟,SLEEP_REQUEST,PS,human_written,HUM-SLEEP_REQUEST-08
+FA-NEW-0321,حاسس الجو حواليك بارد ولا دافي؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-01
+FA-NEW-0322,إنت حران هسّا ولا الحرارة مناسبة إلك؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-02
+FA-NEW-0323,حاسس ببرودة بجسمك حتى لو الغرفة دافية؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-03
+FA-NEW-0324,بتحس الهوا اللي لامس جسمك بارد زيادة ولا دافي؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-04
+FA-NEW-0325,بدك الجو يكون أدفى ولا أبرد؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-05
+FA-NEW-0326,هل حاسس بسخونة أو حرّ بجسمك؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-06
+FA-NEW-0327,إيديك ورجليك حاسسهم باردين؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-07
+FA-NEW-0328,الغطا مخليك حران ولا لسه حاسس بالبرد؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-08
+FA-NEW-0329,كيف إحساسك بحرارة المكان، مناسب ولا مزعج؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-09
+FA-NEW-0330,حاسس بدفا زيادة ولا الجو بارد عليك؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-10
+FA-NEW-0331,هل محتاج تدفئة لأنك بردان؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-11
+FA-NEW-0332,الهواء بالغرفة بارد بالنسبة إلك؟,TEMPERATURE_FEELING,PS,synthetic,SYN-TEMPERATURE_FEELING-NEW-12
+FA-NEW-0333,حاسس بالبرد ولا بالحر؟,TEMPERATURE_FEELING,PS,human_written,HUM-TEMPERATURE_FEELING-01
+FA-NEW-0334,كيف شايف الجو؟,TEMPERATURE_FEELING,PS,human_written,HUM-TEMPERATURE_FEELING-02
+FA-NEW-0335,بدك أغطيك؟,TEMPERATURE_FEELING,PS,human_written,HUM-TEMPERATURE_FEELING-03
+FA-NEW-0336,بدك أطفي المروحة؟,TEMPERATURE_FEELING,PS,human_written,HUM-TEMPERATURE_FEELING-04
+FA-NEW-0337,حاسس إنك بردان؟,TEMPERATURE_FEELING,PS,human_written,HUM-TEMPERATURE_FEELING-05
+FA-NEW-0338,بدك أفتح الشباك؟,TEMPERATURE_FEELING,PS,human_written,HUM-TEMPERATURE_FEELING-06
+FA-NEW-0339,أخفف من الحرامات؟,TEMPERATURE_FEELING,PS,human_written,HUM-TEMPERATURE_FEELING-07
+FA-NEW-0340,بدك تلبس إشي أدفى؟,TEMPERATURE_FEELING,PS,human_written,HUM-TEMPERATURE_FEELING-08
+FA-NEW-0341,بدك مساعدة عشان تروح عالحمّام؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-01
+FA-NEW-0342,محتاج تستخدم الحمّام هسّا؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-02
+FA-NEW-0343,حابب نوصّلك للحمّام؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-03
+FA-NEW-0344,بدك كرسي الحمّام قريب منك؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-04
+FA-NEW-0345,في حاجة عندك للتبوّل أو للتبرّز؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-05
+FA-NEW-0346,بتحتاج حدا يرافقك وإنت رايح عالحمّام؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-06
+FA-NEW-0347,بدك نساعدك توصل للحمّام بأمان؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-07
+FA-NEW-0348,محتاج تستخدم الحمّام قبل ما ترتاح؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-08
+FA-NEW-0349,بتفضّل نجهّزلك كرسي الحمّام؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-09
+FA-NEW-0350,في داعي نساعدك تقضي حاجتك هسّا؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-10
+FA-NEW-0351,حابب تروح عالحمّام ولا لسه؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-11
+FA-NEW-0352,بدك مساعدة بخصوص دخول الحمّام؟,TOILET_REQUEST,PS,synthetic,SYN-TOILET_REQUEST-NEW-12
+FA-NEW-0353,تروح على الحمام؟,TOILET_REQUEST,PS,human_written,HUM-TOILET_REQUEST-01
+FA-NEW-0354,بدك تتحمم؟,OTHER,PS,human_written,HUM-TOILET_REQUEST-02
+FA-NEW-0355,بدك أساعدك تروح على الحمام؟,TOILET_REQUEST,PS,human_written,HUM-TOILET_REQUEST-03
+FA-NEW-0356,لسا محتاج الحمام ولا خلصت؟,TOILET_REQUEST,PS,human_written,HUM-TOILET_REQUEST-04
+FA-NEW-0357,بدك أساعدك تقوم تطلع من الحمام؟,TOILET_REQUEST,PS,human_written,HUM-TOILET_REQUEST-05
+FA-NEW-0358,بدك مساعدة بالتنظيف بعد الحمام؟,TOILET_REQUEST,PS,human_written,HUM-TOILET_REQUEST-06
+FA-NEW-0359,محتاج الحمام هسا ولا بتقدر تستنى؟,TOILET_REQUEST,PS,human_written,HUM-TOILET_REQUEST-07
+FA-NEW-0360,بدك تروح على الحمام ولا لأ، لسا؟,TOILET_REQUEST,PS,human_written,HUM-TOILET_REQUEST-08
+FA-NEW-0361,كان الشرح اللي أعطيتك إياه واضح؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-01
+FA-NEW-0362,فهمت شو المطلوب منك بالخطوة الجاية؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-02
+FA-NEW-0363,بتقدر تحكيلي إذا التعليمات وصلتلك بشكل مفهوم؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-03
+FA-NEW-0364,في جزء من اللي شرحته محتاج أوضحه مرة ثانية؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-04
+FA-NEW-0365,طريقة شرح استخدام الجهاز كانت مفهومة إلك؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-05
+FA-NEW-0366,بدك أعيد الكلام بطريقة أبسط؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-06
+FA-NEW-0367,هل معنى السؤال واضح، ولا أصيغه بشكل ثاني؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-07
+FA-NEW-0368,فهمت كيف تستخدم هالأداة بعد الشرح؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-08
+FA-NEW-0369,في كلمة أو خطوة بالشرح مش واضحة إلك؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-09
+FA-NEW-0370,بتحب أشرحلك التعليمات مرة ثانية؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-10
+FA-NEW-0371,هل صار واضح إلك شو رح نعمل بعد شوي؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-11
+FA-NEW-0372,في نقطة بتحب نتأكد إنك فهمتها منيح؟,UNDERSTANDING,PS,synthetic,SYN-UNDERSTANDING-NEW-12
+FA-NEW-0373,هل كان سؤالي واضح؟,UNDERSTANDING,PS,human_written,HUM-UNDERSTANDING-01
+FA-NEW-0374,فهمت علي؟,UNDERSTANDING,PS,human_written,HUM-UNDERSTANDING-02
+FA-NEW-0375,أعيد سؤالي؟,UNDERSTANDING,PS,human_written,HUM-UNDERSTANDING-03
+FA-NEW-0376,اسألك كمان مرة؟,UNDERSTANDING,PS,human_written,HUM-UNDERSTANDING-04
+FA-NEW-0377,كلشي تمام؟,UNDERSTANDING,PS,human_written,HUM-UNDERSTANDING-05
+FA-NEW-0378,استوعبت؟,UNDERSTANDING,PS,human_written,HUM-UNDERSTANDING-06
+FA-NEW-0379,أوضحلك أكثر؟,UNDERSTANDING,PS,human_written,HUM-UNDERSTANDING-07
+FA-NEW-0380,أغير السؤال؟,UNDERSTANDING,PS,human_written,HUM-UNDERSTANDING-08
+FA-NEW-0381,بتحب نشربك شوية مي؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-01
+FA-NEW-0382,بتحب أجهزلك مشروب تشرب منه شوي؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-02
+FA-NEW-0383,حابب تشرب مي ولا مش نفسك؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-03
+FA-NEW-0384,بتفضّل تشرب رشفات صغيرة ولا ما بدك؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-04
+FA-NEW-0385,في بالك تشرب إشي بهالوقت؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-05
+FA-NEW-0386,بدك مي جنبك إذا عطشت؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-06
+FA-NEW-0387,بتحب أجيبلك مي بعد شوي؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-07
+FA-NEW-0388,قديش بتحب تشرب من المي إذا بدك؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-08
+FA-NEW-0389,نجيبلك شوية مي ولا بتكتفي هسّا؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-09
+FA-NEW-0390,إلك نفس تشرب إشي قبل ما نكمل؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-10
+FA-NEW-0391,بدك تشرب مي مع الدوا إذا كان مسموح إلك؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-11
+FA-NEW-0392,بتحب نوفّرلك مشروب هسّا ولا بوقت ثاني؟,WATER_REQUEST,PS,synthetic,SYN-WATER_REQUEST-NEW-12
+FA-NEW-0393,عطشان، تشرب مي؟,WATER_REQUEST,PS,human_written,HUM-WATER_REQUEST-01
+FA-NEW-0394,بدك المي باردة ولا عادية؟,WATER_REQUEST,PS,human_written,HUM-WATER_REQUEST-02
+FA-NEW-0395,لسا عطشان؟,WATER_REQUEST,PS,human_written,HUM-WATER_REQUEST-03
+FA-NEW-0396,أساعدك تشرب؟,WATER_REQUEST,PS,human_written,HUM-WATER_REQUEST-04
+FA-NEW-0397,بتحب تشرب بكاسة ولا مصاصة؟,WATER_REQUEST,PS,human_written,HUM-WATER_REQUEST-05
+FA-NEW-0398,بدك تشرب هسا ولا كمان شوي؟,WATER_REQUEST,PS,human_written,HUM-WATER_REQUEST-06
+FA-NEW-0399,بدك تشرب إشي هسا؟,WATER_REQUEST,PS,human_written,HUM-WATER_REQUEST-07
+FA-NEW-0400,بدك أجيبلك كاسة مي؟,WATER_REQUEST,PS,human_written,HUM-WATER_REQUEST-08

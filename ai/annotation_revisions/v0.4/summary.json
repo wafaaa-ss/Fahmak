@@ -1,0 +1,67 @@
+{
+  "evidence_status": {
+    "approved": 66,
+    "ambiguous": 17,
+    "prior_confirmation": 1,
+    "asr_pending": 16
+  },
+  "review_status": {
+    "approved": 66,
+    "needs_revision": 33,
+    "human_confirmed": 1
+  },
+  "category": {
+    "clear": 17,
+    "compound": 17,
+    "ambiguous": 17,
+    "unsupported": 17,
+    "negated": 16,
+    "asr_error": 16
+  },
+  "expected_route": {
+    "confirmed_single": 33,
+    "compound": 17,
+    "clarification": 33,
+    "unsupported": 17
+  },
+  "overlap": {
+    "csv_sources": [
+      "data\\evaluation\\challenge_questions_v0.1.csv/text",
+      "data\\evaluation\\routing_development_v0.1.csv/text",
+      "data\\processed\\Fahmak_200_cleaned.csv/text",
+      "data\\processed\\Fahmak_200_cleaned.csv/clean_text",
+      "data\\processed\\Fahmak_expansion_train_candidates.csv/text",
+      "data\\raw\\expert_questions.csv/text",
+      "data\\raw\\Fahmak_200.csv/text",
+      "data\\raw\\Fahmak_expansion_400.csv/text",
+      "data\\raw\\person_1_questions.csv/text",
+      "data\\raw\\person_2_questions.csv/text",
+      "data\\synthetic\\fahmak_synthetic_v0.1.csv/text",
+      "reports\\Fahmak_expansion_label_audit.csv/text",
+      "reports\\metrics\\classification_challenge_results.csv/text",
+      "reports\\metrics\\final_test_results.csv/Question",
+      "reports\\metrics\\validation_confidence.csv/Question"
+    ],
+    "workbook": "Fahmak_Dataset_Review.xlsx",
+    "normalized_matches": [],
+    "reference_strings": 1399,
+    "internal_max": 0.4740753518419528,
+    "external_max": 0.6173872133958335,
+    "near_ids": []
+  },
+  "sha256": {
+    "data/evaluation/routing_evaluation_v0.1.csv": "f62c291c50ffa610af3a1a46ea3e24ad1100f86c81f1ec79d76977799a4ccf59",
+    "data/evaluation/routing_evaluation_v0.2.csv": "3fdaa782a4a487778dde64fedba6a8489e4d026727d720dd4109f5ac15de0581",
+    "data/evaluation/routing_evaluation_v0.3.csv": "4d13338f0881eb619434c5cd8cd10512b4daaa143d68315681be96e108a86051",
+    "annotation_revisions/v0.3/decision.json": "2f494cac52c3e30acf0754b962bc45499bf6d70171da2557af18d9462e1759fb",
+    "phase17e/local/annotation_review_recommendations/Fahmak_Phase17F_reviewed_final_v3.xlsx": "2721424e7972342f6c443d602e8dca211fa83a9b7d90a79c7ab8490c409fd593",
+    "phase17e/local/annotation_review_recommendations/Fahmak_Phase17F_reviewed_final_v3.csv": "ad3b70a52f51b55e3479d3b556fdc59f6e1740950d96c6867871ea7f024a0b79",
+    "phase17f/local/blind.csv": "9a644811a1c91977778aebe29ead266585ea54962f523fcd8d64fbe39741fabe",
+    "phase17f/local/pending.csv": "d1f4c2a92bd4c7e692177173ffbde3fff911a27676e56b063fa080d359b0994d",
+    "config/intents.json": "fcb0897e84ed343a910c5161e6c6ff63845c179bbe8abb868ca622963b57e448",
+    "data/evaluation/routing_evaluation_v0.4.csv": "18a7f5ce9bcfbfbf74f8d51390a976af6d75febd4222c8f2139efdc190f62353",
+    "annotation_revisions/v0.4/approved.csv": "cf36152c68dab688c83fd76536b91be7febe747c0f42822b0bf2f9bf2a8781bd",
+    "annotation_revisions/v0.4/ambiguous.csv": "63fc8e470a682e5cc89abfe3582a8fc4e835ac626aa149cac044299b4b3841e6",
+    "annotation_revisions/v0.4/asr_pending.csv": "01a6c5af0042f8ab4b0c43f0dfeca8f931f7edb9bd909120a810630ca4778be9"
+  }
+}

@@ -1,0 +1,25 @@
+kind	labels	text
+independent	FOOD_REQUEST CONTACT_FAMILY	نحضرلك صحن شوربة؟ بترغب نحكي مع زوجتك؟
+independent	TOILET_REQUEST EMOTIONAL_STATE	محتاج تفوت عالمرحاض وحاسس بتوتر من الفحص؟
+independent	PAIN_DURATION PAIN_INTENSITY	من إمتى بيوجعك ضهرك وقديش بتعطي هالوجع من عشرة؟
+independent	SLEEP_REQUEST TEMPERATURE_FEELING	عبالك تنعس شوي وحاسس الجو كتير بارد؟
+independent	COMFORT_CHECK WATER_REQUEST	القعدة مريحة إلك، أقدملك كاسة تشرب منها مي؟
+independent	UNDERSTANDING POSITION_CHANGE	وصلتك الفكرة يلي شرحتها وبتفضل نرفعلك راس التخت؟
+short	NAUSEA_PRESENCE PAIN_PRESENCE	غثيان ووجع كمان؟
+short	FOOD_REQUEST WATER_REQUEST	عطشان وجوعان سوا؟
+short	DIZZINESS_PRESENCE BREATHING_DIFFICULTY	دوخة وضيق بالنفس؟
+negated_pair	PAIN_PRESENCE CONTACT_FAMILY	ما في وجع هسا؟ أتصل بخالتك تزورك؟
+negated_pair	WATER_REQUEST TOILET_REQUEST	مش حاب تشرب مي وهل تحتاج تدخل الحمام؟
+triple	TEMPERATURE_FEELING PAIN_LOCATION SLEEP_REQUEST	حاسس بسقعة؟ وين مكان الوجع؟ بتحب تغفى شوي؟
+repeat	NAUSEA_PRESENCE	نفسك بتقلب؟ يعني حاسس إنك رح تستفرغ؟
+repeat	BREATHING_DIFFICULTY	الهوا مش مكفيك؟ قصدي عم تتنفس بصعوبة؟
+repeat	CONTACT_FAMILY	أنادي أخوك؟ أخليه يفوت لعندك؟
+alternative	PAIN_CHANGE	وجع إيدك صار أخف ولا أقوى من مبارح؟
+alternative	POSITION_CHANGE	أخليك تنام على جنبك اليمين ولا نقلبك عالشمال؟
+alternative	FOOD_REQUEST	بتفضل تتغدى رز أو تاكل شوية لبن؟
+negation	WATER_REQUEST	ما بدي آكل، بس أعطيني شربة مي
+negation	SLEEP_REQUEST	مش قصدي تغيّرلي قعدتي، بدي أغفى شوي
+negation	PAIN_PRESENCE	ما عم بسألك عن الدوخة، في عندك وجع حالياً؟
+long	COMFORT_CHECK	بعد ما غيرنا المخدة وحطينا غطا زيادة على رجليك وصرت قاعد بهالشكل حاسس إنك مرتاح أكتر؟
+long	PAIN_CHANGE	بالمقارنة مع أول ما وصلت عالغرفة وقبل ما ترتاح شوي هل وجع كتفك هلأ أخف من وقتها؟
+long	UNDERSTANDING	لما حكيتلك قبل شوي عن طريقة طلب المي والأكل من الممرضة كان الشرح واضح بالنسبة إلك؟
