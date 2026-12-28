@@ -48,19 +48,33 @@ POLAR = ("نعم", "لا", "لا أعرف", "لا أستطيع الإجابة", 
 WANT = r"(?:بدك|بتحب|بتحبي|حابب|حابة)"
 FORMS = (
     (rf"{WANT} (?:تشرب(?:ي)? )?(?:مي|مية|ماء)", LIBRARY["بدك تشرب مي؟"]),
-    (r"وين (?:بتحس(?:ي)? ب(?:ال)?(?:وجع|ألم)|بوجعك|مكان (?:الوجع|الألم))",
+    (r"وين (?:(?:حاسس(?:ة)?|حاسة|بتحس(?:ي)?) ب(?:ال)?(?:وجع|ألم)|"
+     r"(?:مكان )?(?:الوجع|الألم)|بوجعك|بتتوجع(?:ي)?)",
      LIBRARY["وين بتحس بوجع؟"]),
-    (r"(?:(?:في )?عندك (?:وجع|ألم)|بتتوجع(?:ي)?|حاسس(?:ة)? ب(?:وجع|ألم))",
+    (r"(?:(?:في )?عندك (?:وجع|ألم)|بتتوجع(?:ي)?|(?:حاسس(?:ة)?|حاسة) ب(?:وجع|ألم))",
      ("PAIN_PRESENCE", "single_choice", POLAR)),
     (rf"{WANT} تنام(?:ي)?", ("SLEEP_REQUEST", "single_choice",
                              POLAR[:2] + ("لاحقًا",) + POLAR[2:])),
-    (r"(?:بردان(?:ة)?|حران(?:ة)?|حاسس(?:ة)? ب(?:ال)?(?:برد|حر))",
+    (r"(?:بردان(?:ة)?|حران(?:ة)?|(?:حاسس(?:ة)?|حاسة) ب(?:ال)?(?:برد|حر))",
      ("TEMPERATURE_FEELING", "single_choice",
       ("برد", "حر", "مناسب") + POLAR[2:])),
 )
 
 
+THERMAL = re.compile(
+    r"(?:هل )?(?:(?:حاسس(?:ة)?|حاسة) |بتحس(?:ي)? )?ب?(?:ال)?(برد|حر) "
+    r"(?:ولا|أو|او) ب?(?:ال)?(برد|حر) ?[؟?.]?"
+)
+OPEN_NEEDS = re.compile(
+    r"(?:(?:شو|إيش|ايش) (?:بدك|محتاج(?:ة)?|بتحتاج(?:ي)?)|(?:كيف|بشو) (?:بقدر )?أساعدك)"
+    r"(?: هسا| هلأ)? ?[؟?.]?"
+)
+
+
 def library_entry(q):
+    match = THERMAL.fullmatch(q)
+    if match and match[1] != match[2]:
+        return ("TEMPERATURE_FEELING", "single_choice", match.groups())
     for pattern, entry in FORMS:
         if re.fullmatch(r"(?:هل )?" + pattern + r" ?[؟?.]?", q):
             return entry
@@ -74,23 +88,25 @@ WATER_CHOICE = re.compile(
 
 
 # A single communicative act, with no free-form suffix or user-provided intent.
-# All forms here have mutually exclusive answers. The reviewer checks meaning,
+# Polar and exclusive forms use single choice. The reviewer checks meaning,
 # speaker perspective and alternatives, not just the schema.
 DYNAMIC_FORMS = (
     ("GENERAL_NEEDS", rf"(?:{WANT}|محتاج(?:ة)?) (?:مساعدة|حدا يساعدك)|{WANT} أساعدك"),
-    ("COMFORT_CHECK", r"(?:مرتاح(?:ة)?|حاسس(?:ة)? بالراحة)(?: بهالوضعية| بالسرير)?"),
+    ("COMFORT_CHECK", r"(?:مرتاح(?:ة)?|(?:حاسس(?:ة)?|حاسة) بالراحة)(?: بهالوضعية| بالسرير)?"),
     ("SLEEP_REQUEST", rf"{WANT} (?:تغفى|تاخد غفوة|تكمل(?:ي)? نوم)"),
     ("FOOD_REQUEST", rf"{WANT} (?:تاكل(?:ي)?|تتعشى|تفطر(?:ي)?|تتغدى)"),
-    ("TOILET_REQUEST", rf"{WANT} (?:تروح(?:ي)? (?:عالحمام|على الحمام)|الحمام)"),
+    ("TOILET_REQUEST", rf"{WANT} (?:مساعدة ل)?(?:تروح(?:ي)? (?:عالحمام|على الحمام)|الحمام)"),
     ("POSITION_CHANGE", rf"{WANT} (?:نغير وضعيتك|أرفع راس السرير|تغير(?:ي)? وضعيتك)"),
     ("CONTACT_FAMILY", rf"{WANT} (?:أحكي مع |أتصل ب|نحكي مع )(?:أهلك|أخوك|أختك|أمك|أبوك)"),
     ("PAIN_INTENSITY", r"قديش (?:(?:قوة|شدة) (?:الوجع|الألم)|(?:الوجع|الألم) قوي)"),
-    ("DIZZINESS_PRESENCE", r"(?:عندك |حاسس(?:ة)? ب)دوخة"),
-    ("NAUSEA_PRESENCE", r"(?:عندك |حاسس(?:ة)? ب)غثيان"),
+    ("DIZZINESS_PRESENCE", r"(?:عندك |(?:حاسس(?:ة)?|حاسة) ب)دوخة"),
+    ("NAUSEA_PRESENCE", r"(?:عندك |(?:حاسس(?:ة)?|حاسة) ب)غثيان"),
 )
 
 
 def dynamic_intent(q):
+    if OPEN_NEEDS.fullmatch(q):
+        return "GENERAL_NEEDS"
     match = WATER_CHOICE.fullmatch(q)
     if match and match[2] != match[3]:
         return "WATER_REQUEST"
@@ -129,7 +145,7 @@ class ScopeVerifier:
             return Verdict("single", expected)
         # Clear topics with no safe equivalent in the supported answer sets.
         if re.fullmatch(
-            rf"(?:تعبان(?:ة)?|عطشان(?:ة)?|حاسس(?:ة)? ب(?:ال)?(?:تعب|عطش)|"
+            rf"(?:تعبان(?:ة)?|عطشان(?:ة)?|(?:حاسس(?:ة)?|حاسة) ب(?:ال)?(?:تعب|عطش)|"
             rf"{WANT} ترتاح(?:ي)?|شو (?:الدوا|الدواء) المناسب) ?[؟?.]?",
             normalize_arabic(question),
         ):
@@ -188,8 +204,10 @@ def respond(data, *, fixtures, review_enabled, submit_review=None, reviewed_text
         return Reply(status="review_required", reason="generation_disabled", failure_stage="eligibility")
     if not reserve_request():
         return Reply(status="review_required", reason="budget_exhausted", failure_stage="eligibility")
-    # Only the exclusive choice type is known. No trusted literal answer labels.
-    expected = TrustedExpectations(data.question, "single_choice")
+    # Simultaneous needs are compatible. A reviewer must still check every
+    # proposed combination. Never reinterpret exclusive questions as multi.
+    kind = "multiple_choice" if OPEN_NEEDS.fullmatch(q) else "single_choice"
+    expected = TrustedExpectations(data.question, kind)
     try:
         with Generator() as generator:
             draft = generator.generate(data.question, generation_approved=True, expected=expected)

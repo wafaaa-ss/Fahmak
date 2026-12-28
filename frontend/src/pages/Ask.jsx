@@ -63,7 +63,24 @@ const clarificationReasons = new Set([
   "transcript_review_required", "confirm_or_correct_transcript",
 ]);
 
-function NoOptions({ question, onNew }) {
+function TranscriptChange({ before, after }) {
+  if (!before || before === after) return null;
+  const left = before.trim().split(/\s+/u);
+  const right = after.trim().split(/\s+/u);
+  let start = 0, end = 0;
+  const n = Math.min(left.length, right.length);
+  while (start < n && left[start] === right[start]) start++;
+  while (start + end < n && left.at(-1-end) === right.at(-1-end)) end++;
+  if (start === n && left.length === right.length) return null;
+  const line = words => words.map((word, i) =>
+    i < start || i >= words.length - end ? word + " " : <strong key={i}>{word} </strong>);
+  return <div role="status">
+    <p>النص أثناء التسجيل: {line(left)}</p>
+    <p>النص النهائي المقترح: {line(right)}</p>
+  </div>;
+}
+
+function NoOptions({ question, reason, onNew }) {
   const { prefs } = useCommunication();
   const navigate = useNavigate();
   const actions = [
@@ -74,7 +91,17 @@ function NoOptions({ question, onNew }) {
     <ShamsMascot mood="clarify" className="center-bird" />
     <div role="status">
       <h2>ما فِي خِيارات مُتاحَة حَالِيًّا</h2>
-      <p>تَعَذَّر تَجْهِيز خِيارات مُناسِبَة لِهَذا السُّؤالْ.</p>
+      <p>{({
+        outside_scope: "السؤال خارج نطاق الخيارات المدعومة.",
+        verifier_disagreement: "اختلف تحديد معنى السؤال، فلم تُعرض إجابات.",
+        verifier_ambiguous: "تعذّر التحقق من معنى السؤال بهذه الصياغة.",
+        generation_disabled: "توليد الإجابات أو المراجعة غير متاح حاليًا.",
+        budget_exhausted: "نفد رصيد التوليد المحلي.",
+        rate_limited: "وصلت خدمة التوليد لحد الطلبات المؤقت. حاول لاحقًا.",
+        review_rejected: "لم يعتمد المراجع الخيارات.",
+        review_expired: "انتهت المراجعة أو لم تعد متاحة في هذه الجلسة.",
+        unavailable: "تعذّر الاتصال بخدمة تجهيز الإجابات.",
+      })[reason] || "لم تصل خيارات معتمدة للعرض."}</p>
       <p className="sub" dir="auto">{question}</p>
     </div>
     {prefs.single ? (
@@ -148,14 +175,14 @@ export function Ask() {
     }
   }
 
-  function receiveAudio(file, recorded = false, visible = "") {
+  function receiveAudio(file, recorded = false, visible = "", preview = visible) {
     run(async signal => {
       setPhase("transcribing");
       const wav = recorded ? file : await toWav(file, false);
       signal.throwIfAborted();
       const result = await transcribe(wav, signal);
       signal.throwIfAborted();
-      setDraft(result);
+      setDraft({ ...result, preview });
       setRevision(null);
       setQuestion(result.text);
       if (visible.trim() && visible.length <= 500 && visible === result.raw_text &&
@@ -197,12 +224,12 @@ export function Ask() {
     run(signal => sendQuestion(text, draft, resume, signal));
   }
 
-  function noOptions() {
+  function noOptions(cause) {
     // Keep the confirmed question for display, never reuse a consumed voice draft.
     setShowRecorder(false);
     setDraft(null);
     setRevision(null);
-    setReason("");
+    setReason(cause);
     setError("");
     setPending(null);
     setPhase("noOptions");
@@ -218,7 +245,7 @@ export function Ask() {
       } catch (error) {
         // Keep invalid requests and expired draft errors separate from generation failures.
         if (signal.aborted || error.status === 409 || error.status === 422) throw error;
-        return noOptions();
+        return noOptions(error.status === 429 ? "rate_limited" : "unavailable");
       }
       signal.throwIfAborted();
       if (result?.status === "review_required" && result.reason === "pending_human_review" && result.review_id) {
@@ -232,10 +259,15 @@ export function Ask() {
       while (true) {
         if (Date.now() >= review.until) {
           setPending(null);
-          throw new Error("انتهت مدة المراجعة. ابدأ سؤالًا جديدًا.");
+          return noOptions("review_expired");
         }
         await pause(signal);
-        result = await checkReview(review.id, signal);
+        try {
+          result = await checkReview(review.id, signal);
+        } catch (error) {
+          if (!signal.aborted && error.status === 404) return noOptions("review_expired");
+          throw error;
+        }
         signal.throwIfAborted();
         if (result.status !== "review_required") break;
         if (result.reason !== "pending_human_review" || result.review_id !== review.id) throw new Error("تعذّر مطابقة المراجعة.");
@@ -247,7 +279,7 @@ export function Ask() {
     if (draft?.reviewed_text === text && result?.status === "clarification_required" &&
         result.reason === "verifier_ambiguous" && result.failure_stage === "eligibility" &&
         result.allow_response_options === false) {
-      return noOptions();
+      return noOptions(result?.reason);
     }
     if (result?.status === "clarification_required" && clarificationReasons.has(result.reason)) {
       setReason(result.reason);
@@ -257,12 +289,12 @@ export function Ask() {
       setPhase(showRecorder && !review ? "compose" : "clarify");
       return;
     }
-    if (result?.status !== "success") return noOptions();
+    if (result?.status !== "success") return noOptions(result?.reason);
     let authorized;
     try {
       authorized = authorizedSession(result, text, Boolean(review));
     } catch {
-      return noOptions();
+      return noOptions(result?.reason);
     }
     const session = createSession({ ...authorized, originalText: original || text });
     navigate("/patient/question", { replace: Boolean(previous), state: { sessionId: session.id } });
@@ -273,7 +305,7 @@ export function Ask() {
     if (phase === "compose" && (draft || original)) editor.current?.focus();
   }, [phase, draft, original]);
 
-  if (phase === "noOptions") return <NoOptions question={question} onNew={() => {
+  if (phase === "noOptions") return <NoOptions reason={reason} question={question} onNew={() => {
     abandon();
     navigate("/patient/ask", { replace: true, state: null });
   }} />;
@@ -385,6 +417,7 @@ export function Ask() {
       {phase === "compose" && draft && <>
         <p role="status">{needsEdit ? "وضّح السؤال بكلمات أخرى قبل الإرسال." :
           draft.decision === "CORRECTION_SUGGESTED" ? "تحقّق من التصحيح المقترح." : "راجع النص النهائي قبل إرساله."}</p>
+        <TranscriptChange before={draft.preview} after={draft.text} />
         {draft.raw_text !== question && <p>النص الأصلي: {draft.raw_text}</p>}
         <textarea ref={editor} className="large-input" value={question} maxLength={500}
           aria-label="نص السؤال" onChange={event => edit(event.target.value)} />

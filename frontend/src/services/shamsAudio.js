@@ -6,16 +6,16 @@ const loopbackHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const localTts = import.meta.env.VITE_TTS_BASE_URL?.trim();
 
 function ttsEndpoint(operation) {
-  const base = new URL(localTts);
+  const base = new URL(localTts, window.location.origin);
   if (
-    !loopbackHosts.has(base.hostname) ||
+    (!loopbackHosts.has(base.hostname) && base.protocol !== "https:") ||
     !["http:", "https:"].includes(base.protocol) ||
     base.username ||
     base.password ||
     base.search ||
     base.hash
   ) {
-    throw new Error("A local TTS endpoint is required.");
+    throw new Error("A secure TTS endpoint is required.");
   }
   return new URL(
     `${base.pathname.replace(/\/$/, "")}/${operation}`,
@@ -148,7 +148,10 @@ export function createShamsAudio(onState) {
     const text = canonical(callbacks.spoken?.speechText ?? value);
     if (!text) return;
 
-    if (active?.value === value && !active.started) return;
+    if (active?.value === value && !active.started) {
+      // Keep the in-flight synthesis. A second press must not enqueue it again.
+      return;
+    }
     const switching = active && !active.started;
     release();
     if (switching) media = undefined;
@@ -202,6 +205,7 @@ export function createShamsAudio(onState) {
 
     async function begin(src) {
       if (active !== run) return;
+      run.fallingBack = false;
       run.src = src;
       clearTimeout(run.timeout);
       run.timeout = setTimeout(fail, 12_000);
@@ -212,15 +216,19 @@ export function createShamsAudio(onState) {
         await media.play();
       } catch (error) {
         // A media error event may already have started the retry.
-        if (active === run && run.src === src) mediaFailure(error);
+        if (active === run && run.src === src && !run.fallingBack) mediaFailure(error);
       }
     }
 
     function mediaFailure(error) {
       if (active !== run) return;
-      if (filename && !run.retried && !run.started && error?.name !== "NotAllowedError") {
+      if (filename && !run.dynamic && !run.retried && !run.started && error?.name !== "NotAllowedError") {
         run.retried = true;
         begin(clipUrl(filename) + "?retry=1").catch(fail);
+      } else if (filename && localTts && !run.started && !run.dynamic &&
+                 !callbacks.welcome && error?.name !== "NotAllowedError") {
+        run.fallingBack = true;
+        synthesize();
       } else fail(error);
     }
 
@@ -229,6 +237,7 @@ export function createShamsAudio(onState) {
       () => {
         if (active !== run) return;
         clearTimeout(run.timeout);
+        run.timeout = setTimeout(fail, 180_000);
         notify("playing");
         if (!run.started) {
           run.started = true;
@@ -241,7 +250,7 @@ export function createShamsAudio(onState) {
     );
     media.addEventListener("timeupdate", progress, { signal });
     media.addEventListener("error", () => {
-      if (media.error) mediaFailure(media.error);
+      if (media.error && !run.fallingBack) mediaFailure(media.error);
     }, { signal });
     media.addEventListener(
       "ended",
@@ -262,42 +271,48 @@ export function createShamsAudio(onState) {
       return;
     }
 
-    if (!localTts) return fail();
-    const prepared = callbacks.spoken?.prepared === true;
-    function playBlob(wav) {
-      if (active !== run) return;
-      run.objectUrl = URL.createObjectURL(wav);
-      begin(run.objectUrl).catch(fail);
-    }
-    const cacheKey = JSON.stringify([text, prepared]);
-    if (recent.has(cacheKey)) {
-      playBlob(recent.get(cacheKey).wav);
-      return;
-    }
-    run.timeout = setTimeout(fail, Math.min(120_000, 30_000 + text.length * 150));
-    async function requestAudio(attempt = 0) {
-      try {
-        const response = await postTts("synthesize", { text, prepared }, signal);
-        if (!response.ok && ![408, 429, 502, 503, 504].includes(response.status)) {
-          fail();
-          return;
-        }
-        if (!response.ok || response.headers.get("content-type")?.split(";")[0] !== "audio/wav") {
-          throw new Error("Nabra unavailable");
-        }
-        const wav = await response.blob();
-        if (wav.size <= 44) throw new Error("Empty WAV");
-        if (signal.aborted) return;
-        remember(cacheKey, wav);
-        playBlob(wav);
-      } catch (error) {
-        if (signal.aborted) return;
-        if (attempt >= 2) return fail(error);
-        run.retry = setTimeout(() => requestAudio(attempt + 1), attempt ? 1200 : 400);
+    synthesize();
+
+    function synthesize() {
+      run.dynamic = true;
+      clearTimeout(run.timeout);
+      if (!localTts) return fail();
+      const prepared = callbacks.spoken?.prepared === true;
+      function playBlob(wav) {
+        if (active !== run) return;
+        run.objectUrl = URL.createObjectURL(wav);
+        begin(run.objectUrl).catch(fail);
       }
+      const cacheKey = JSON.stringify([text, prepared]);
+      if (recent.has(cacheKey)) {
+        playBlob(recent.get(cacheKey).wav);
+        return;
+      }
+      run.timeout = setTimeout(fail, Math.min(60_000, 20_000 + text.length * 150));
+      async function requestAudio(attempt = 0) {
+        try {
+          const response = await postTts("synthesize", { text, prepared }, signal);
+          if (!response.ok && ![408, 429, 502, 503, 504].includes(response.status)) {
+            fail();
+            return;
+          }
+          if (!response.ok || response.headers.get("content-type")?.split(";")[0] !== "audio/wav") {
+            throw new Error("Nabra unavailable");
+          }
+          const wav = await response.blob();
+          if (wav.size <= 44) throw new Error("Empty WAV");
+          if (signal.aborted) return;
+          remember(cacheKey, wav);
+          playBlob(wav);
+        } catch (error) {
+          if (signal.aborted) return;
+          if (attempt >= 2) return fail(error);
+          run.retry = setTimeout(() => requestAudio(attempt + 1), attempt ? 1200 : 400);
+        }
+      }
+      // Skip intermediate selections during a rapid series of button presses.
+      run.start = setTimeout(requestAudio, switching ? 150 : 45);
     }
-    // Skip intermediate selections during a rapid series of button presses.
-    run.start = setTimeout(requestAudio, switching ? 150 : 45);
   }
 
   return { play, stop, setRate, forget };

@@ -62,7 +62,7 @@ function AnswerChoices({ session, onRevise }) {
   const navigate = useNavigate();
   const restored =
     restoredDraft?.sessionId === session.id ? restoredDraft : null;
-  const [selected, setSelected] = React.useState(restored?.items ?? []);
+  const [selected, setSelected] = React.useState(restored?.items ?? session.selection ?? []);
   const [selectionRevision, setSelectionRevision] = React.useState(0);
   const [requestedPage, setPage] = React.useState(restored?.restoreDetails?.page ?? 0);
   const isFallback = ({ id }) => id === "none" || id === "clarify";
@@ -103,15 +103,14 @@ function AnswerChoices({ session, onRevise }) {
 
   function toggleOption(option) {
     setSelectionRevision((revision) => revision + 1);
-    setSelected((current) => {
-      if (option.id === "__both")
-        return hasBoth(current) ? [] : ordinaryOptions;
-      if (current.some(({ id }) => id === option.id)) {
-        return current.filter(({ id }) => id !== option.id);
-      }
-      if (!session.multi || isFallback(option)) return [option];
-      return [...current.filter((item) => !isFallback(item)), option];
-    });
+    const current = selected;
+    let next;
+    if (option.id === "__both") next = hasBoth(current) ? [] : ordinaryOptions;
+    else if (isSelected(option)) next = current.filter(item => item.id !== option.id);
+    else if (!session.multi || isFallback(option)) next = [option];
+    else next = [...current.filter(item => !isFallback(item)), option];
+    setSelected(next);
+    updateSession(session.id, { selection: next, status: next.length ? "selected" : "awaiting" });
   }
   function reviewAnswer() {
     if (!selected.length) return;
@@ -164,7 +163,11 @@ function AnswerChoices({ session, onRevise }) {
       {prefs.single ? (
         <SingleSwitchScanner
           present={present}
+          multi={session.multi}
+          onDouble={session.multi && selected.length ? reviewAnswer : undefined}
+          isSelected={isSelected}
           items={[
+            ...scanOptions,
             ...(selected.length
               ? [
                   {
@@ -174,7 +177,6 @@ function AnswerChoices({ session, onRevise }) {
                   },
                 ]
               : []),
-            ...scanOptions,
             {
               id: "__home",
               label: "الرَّئِيسِيَّة",

@@ -145,6 +145,12 @@ function AccessibilitySettings({ prefs, onChange }) {
           ))}
         </select>
       </PreferenceField>
+      {prefs.single && <PreferenceField label="مهلة الضغط المزدوج" icon="Timer">
+        <select aria-label="مهلة الضغط المزدوج" value={prefs.doubleWindow ?? 550}
+          onChange={event => o("doubleWindow", Number(event.target.value))}>
+          {[350, 550, 850].map(ms => <option key={ms} value={ms}>{ms} مللي ثانية</option>)}
+        </select>
+      </PreferenceField>}
       <PreferenceField label="عَدَد الخِيارات الظّاهِرَة" icon="LayoutGrid">
         <select
           aria-label="عَدَد الخِيارات الظّاهِرَة"

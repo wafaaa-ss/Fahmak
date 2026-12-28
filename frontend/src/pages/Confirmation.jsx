@@ -94,7 +94,7 @@ function MessageSummary({ message, confirmed = false, children }) {
 }
 
 function ConfirmationPanel() {
-  const { draft, submitDraft, setDraft, prefs } = useCommunication();
+  const { draft, submitDraft, setDraft, prefs, updateSession } = useCommunication();
   const { state } = useLocation();
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
@@ -109,7 +109,11 @@ function ConfirmationPanel() {
   function returnToDraft(keepSelection) {
     if (saving) return;
     setLeaving(true);
-    if (!keepSelection) setDraft(null);
+    if (!keepSelection) {
+      if (draft.type === "question")
+        updateSession(draft.sessionId, { selection: [], status: "awaiting" });
+      setDraft(null);
+    }
     navigate(-1);
   }
 

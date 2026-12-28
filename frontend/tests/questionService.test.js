@@ -11,7 +11,7 @@ const library = { status: "success", reason: "demo_library", allow_response_opti
 function requests(t, ...responses) {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url, options) => {
-    calls.push([new URL(url).pathname, options]);
+    calls.push([new URL(url, "https://demo.invalid").pathname, options]);
     assert.equal(options.credentials, "include");
     assert.ok(responses.length);
     const next = responses.shift();
@@ -91,4 +91,16 @@ test("both is limited to distinct compatible pairs with multiple selection", () 
   assert.equal(authorizedSession({ ...library, response_type: "multiple_choice" }, question).both, false);
   assert.equal(authorizedSession({ ...sites, options: [...sites.options, "بظهري"] }, location).both, false);
   assert.equal(authorizedSession({ ...sites, options: ["براسي", "بمكان تاني"] }, location).both, false);
+});
+
+test("polite and dialect variants keep their full labels and conservative images", () => {
+  const labels = ["بِدّي مَيّ", "بدي أكل", "أنا تعبان", "بدي أروح عالحمام", "ما بدي أكل", "مي ولا أكل"];
+  const { options } = authorizedSession({ ...library, options: labels }, question);
+  assert.deepEqual(options.map(item => item.request), labels);
+  assert.equal(options[0].pictureId, "water");
+  assert.equal(options[1].pictureId, "food");
+  assert.equal(options[2].icon, "BatteryLow");
+  assert.equal(options[3].pictureId, "toilet");
+  assert.equal(options[4].position, 5);
+  assert.equal(options[5].position, 6);
 });

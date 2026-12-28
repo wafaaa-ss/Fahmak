@@ -16,23 +16,31 @@ export const localHistory = {
   },
 };
 
-const base = (import.meta.env?.VITE_API_BASE_URL?.trim() ||
-  "http://127.0.0.1:8001/api/v1").replace(/\/$/, "");
+const configured = import.meta.env?.VITE_API_BASE_URL?.trim();
+const loopback = ["localhost", "127.0.0.1", "[::1]"];
+const host = globalThis.location;
+const development = import.meta.env?.DEV && host && loopback.includes(host.hostname);
+const base = (configured || (development
+  ? host.protocol + "//" + host.hostname + ":8001/api/v1"
+  : "/api/v1")).replace(/\/$/, "");
 
 export function backendHealth(signal) {
   return requestJson("/health", { signal }, 5000);
 }
 
 export async function requestJson(path, options = {}, timeout = 90000) {
-  if (base !== "http://127.0.0.1:8001/api/v1")
-    throw new Error("عنوان خادم فاهمك غير معتمد في هذا العرض المحلي.");
+  const api = base === "/api/v1" ? null : new URL(base, host?.origin);
+  if (api && (api.username || api.password || api.search || api.hash ||
+      !(api.protocol === "https:" || (loopback.includes(api.hostname) && api.protocol === "http:"))))
+    throw new Error("عنوان الخادم غير آمن.");
   const controller = new AbortController();
   const abort = () => controller.abort();
   options.signal?.throwIfAborted();
   options.signal?.addEventListener("abort", abort, { once: true });
   const timer = setTimeout(abort, timeout);
   try {
-    const response = await fetch(path === "/health" ? new URL(path, base) : base + path, {
+    const url = path === "/health" ? (api ? new URL(path, api) : path) : base + path;
+    const response = await fetch(url, {
       ...options, signal: controller.signal, credentials: "include",
       cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
     });

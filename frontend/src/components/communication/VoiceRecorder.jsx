@@ -59,12 +59,13 @@ export function VoiceRecorder({ onAudio, onClose, status, children }) {
       session.node.onprocessorerror = fail;
       stream.getAudioTracks()[0].onended = fail;
       capture(session, value => {
+        session.preview = value.text;
         setLive(value);
         setError("");
       }, () => setError("تعذّر تحديث النص. راجعه عند الانتهاء."), wav => {
         if (current.current !== session) return;
         release();
-        onAudio(wav, true, session.visible);
+        onAudio(wav, true, session.visible, session.preview);
       });
       session.fail = fail;
       context.createMediaStreamSource(stream).connect(session.node).connect(context.destination);

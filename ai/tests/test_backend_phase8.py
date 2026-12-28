@@ -336,3 +336,40 @@ def test_preview_has_no_review_authority(api, monkeypatch):
     decoder.assert_called_once()
     classify.assert_not_called()
     factory.assert_not_called()
+
+
+@pytest.mark.parametrize("q,intent,kind", [
+    ("وين الوجع؟", "PAIN_LOCATION", "multiple_choice"),
+    ("حاسس بالبرد ولا الحر؟", "TEMPERATURE_FEELING", "single_choice"),
+    ("حاسّة بالحر أو البرد؟", "TEMPERATURE_FEELING", "single_choice"),
+])
+def test_polish_library(api, q, intent, kind):
+    client, classify, factory = api
+    classify.return_value.update(intent=intent)
+    reply = client.post(URL, json=dict(question=q, confirmed=True)).json()
+    assert reply["allow_response_options"] and reply["response_type"] == kind
+    assert len(reply["options"]) == (4 if intent == "PAIN_LOCATION" else 2)
+    factory.assert_not_called()
+
+
+@pytest.mark.parametrize("q,intent,kind", [
+    ("شو محتاج هسا؟", "GENERAL_NEEDS", "multiple_choice"),
+    ("كيف بقدر أساعدك؟", "GENERAL_NEEDS", "multiple_choice"),
+    ("بدك مساعدة لتروح عالحمام؟", "TOILET_REQUEST", "single_choice"),
+])
+def test_polish_expectations(api, q, intent, kind):
+    client, classify, factory = api
+    classify.return_value.update(intent=intent)
+    generate = factory.return_value.__enter__.return_value.generate
+    generate.return_value = Draft("technical_error", error="timeout")
+    reply = client.post(URL, json=dict(question=q, confirmed=True)).json()
+    assert not reply["allow_response_options"]
+    assert generate.call_args.kwargs["expected"] == policy.TrustedExpectations(q, kind)
+
+
+@pytest.mark.parametrize("q", ["تعبان", "بدك ترتاح؟", "بدك مي ولا أكل؟", "مش حاسس بالبرد ولا الحر؟"])
+def test_no_false_match(api, q):
+    client, _, factory = api
+    reply = client.post(URL, json=dict(question=q, confirmed=True)).json()
+    assert not reply["allow_response_options"] and not reply["options"]
+    factory.assert_not_called()
