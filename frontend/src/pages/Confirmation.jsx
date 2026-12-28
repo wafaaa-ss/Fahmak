@@ -6,11 +6,13 @@ import {
   useNavigationType,
 } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
+import { useArabicPresentation } from "../context/useArabicPresentation.js";
 import { ProgressIndicator } from "../components/common/Feedback.jsx";
 import { Button, AudioButton } from "../components/common/Buttons.jsx";
 import { ShamsMascot } from "../components/common/ShamsMascot.jsx";
 import { Icon } from "../components/ui/Icon.jsx";
 import { Pictogram } from "../components/communication/ChoiceCard.jsx";
+import { useScan } from "../components/accessibility/useScan.js";
 import { SingleSwitchScanner } from "../components/accessibility/SingleSwitchScanner.jsx";
 
 const confirmationOptions = [
@@ -18,13 +20,13 @@ const confirmationOptions = [
     id: "confirm",
     label: "نَعَم، هاد قَصْدِي",
     icon: "Check",
-    request: "نعم هذا قصدي",
+    request: "نَعَم، هَاد قَصْدِي",
   },
   {
     id: "change",
-    label: "بدي أغيّر الجواب",
+    label: "بِدِّي أَغَيِّر الْجَوَاب",
     icon: "RotateCcw",
-    request: "بدي أغير الجواب",
+    request: "بِدِّي أَغَيِّر الْجَوَاب",
   },
   {
     id: "cancel",
@@ -36,9 +38,14 @@ const confirmationOptions = [
 
 function MessageSummary({ message, confirmed = false, children }) {
   const items = confirmed ? message.options : message.items;
+  const present = useArabicPresentation([
+    message.text,
+    ...items.map(({ label }) => label),
+  ]);
+  const copy = present(message.text);
   return (
     <div className={confirmed ? "confirmation confirmed" : "confirmation"}>
-      <ProgressIndicator current={confirmed ? 3 : 2} total={3} label="رسالتك" />
+      <ProgressIndicator current={confirmed ? 3 : 2} total={3} label="رِسالْتَك" />
       <div className="confirm-stage">
         <ShamsMascot
           mood={confirmed ? "celebrate" : "think"}
@@ -54,25 +61,25 @@ function MessageSummary({ message, confirmed = false, children }) {
         <p>
           {confirmed
             ? "رِسالْتَك واضِحَة وَجاهِزَة لِلشَّخْص اللِّي مَعَك."
-            : "ما رَح نْأَكِّد إِشِي بِدُون اخْتِيارَك."}
+            : "مَا رَح نِأَكِّد إِشِي إِلّا لَمّا تِخْتار."}
         </p>
         <div className="confirm-items">
           {items.map((item) => (
             <div className="confirm-item" key={item.id}>
               <Pictogram item={item} />
-              <strong>{item.label}</strong>
+              <strong>{present(item.label).displayText}</strong>
             </div>
           ))}
         </div>
         <div className="message-preview">
-          <div>{message.text}</div>
-          <AudioButton text={message.text} compact={false} />
+          <div>{copy.displayText}</div>
+          <AudioButton text={copy.originalText} spoken={copy} compact={false} />
         </div>
         {message.urgent && (
           <div className="urgent-note">
             <Icon name="AlertTriangle" />
             <p>
-              <strong>{"طلب مهم"}</strong>
+              <strong>{"طَلَب مُهِمّ"}</strong>
               <br />
               {
                 "اِعْرِض الرِّسالَة لِلشَّخْص المَوْجُود مَعَك. النُّسْخَة التَّجْرِيبِيَّة لا تُرْسِل تَنْبِيهات حَقِيقِيَّة."
@@ -136,7 +143,7 @@ function ConfirmationPanel() {
   return (
     <MessageSummary message={draft}>
       {error && (
-        <p className="error-box">{"ما تَمَّ تَأْكِيد الرِّسالَة. حاول مرة تانية."}</p>
+        <p className="error-box">{"مَا قِدِرْنا نِأَكِّد الرِّسالَة. جَرِّب مَرَّة تانْيَة."}</p>
       )}
       {prefs.single ? (
         <SingleSwitchScanner
@@ -153,7 +160,7 @@ function ConfirmationPanel() {
             className="full"
             onClick={confirm}
           >
-            {saving ? "جاري التأكيد…" : "نَعَم، هاد قَصْدِي"}
+            {saving ? "جارٍ تَأْكِيد الرِّسالَة…" : "نَعَم، هاد قَصْدِي"}
           </Button>
           <Button
             kind="secondary"
@@ -172,11 +179,42 @@ function ConfirmationPanel() {
   );
 }
 
+const destinations = [
+  { id: "home", label: "الرَّئِيسِيَّة", icon: "House" },
+  { id: "ask", label: "سُؤال آخَرْ", icon: "Mic" },
+];
+
+function ReceiptActions() {
+  const { prefs, stopAudio } = useCommunication();
+  const navigate = useNavigate();
+  function go(item) {
+    stopAudio();
+    navigate("/patient/" + item.id, { replace: true });
+  }
+  const { activeIndex } = useScan(destinations, go);
+  return (
+    <div className="confirm-actions">
+      {destinations.map((item, index) => (
+        <button
+          type="button"
+          key={item.id}
+          aria-label={item.label}
+          aria-current={prefs.single && activeIndex === index ? "true" : undefined}
+          className={"btn full " + (index ? "secondary" : "primary")}
+          onClick={() => go(item)}
+        >
+          <Icon name={item.icon} size={index ? 24 : 34} />
+          {index === 1 && item.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function ConfirmationReceipt() {
   const { history } = useCommunication();
   const { state } = useLocation();
   const navigation = useNavigationType();
-  const navigate = useNavigate();
   // Show the receipt only on completion, never on a history traversal.
   const record =
     navigation === "REPLACE" &&
@@ -185,24 +223,7 @@ function ConfirmationReceipt() {
 
   return (
     <MessageSummary message={record} confirmed>
-      <div className="confirm-actions">
-        <button
-          type="button"
-          className="btn primary full"
-          aria-label="الرَّئِيسِيَّة"
-          onClick={() => navigate("/patient/home", { replace: true })}
-        >
-          <Icon name="House" size={34} />
-        </button>
-        <Button
-          kind="secondary"
-          className="full"
-          icon="Mic"
-          onClick={() => navigate("/patient/ask", { replace: true })}
-        >
-          {"وَجِّه سُؤالًا جَدِيدًا"}
-        </Button>
-      </div>
+      <ReceiptActions />
     </MessageSummary>
   );
 }

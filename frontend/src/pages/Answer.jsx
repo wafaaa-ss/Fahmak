@@ -1,3 +1,6 @@
+import { useChoiceLimit } from "../context/useChoiceLimit.js";
+import { useArabicPresentation } from "../context/useArabicPresentation.js";
+import { answers } from "../data/guidance.js";
 import * as React from "react";
 import { Navigate, useNavigate, useLocation } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
@@ -21,6 +24,7 @@ function Answer() {
     navigate = useNavigate(),
     location = useLocation(),
     sessionId = location.state?.sessionId;
+  const [revising, setRevising] = React.useState(false);
   const isPending = (session) =>
     session?.authorized === true && session.patientId === patient.id &&
     ["awaiting", "selected"].includes(session.status);
@@ -31,6 +35,8 @@ function Answer() {
     : isPending(active)
       ? active
       : sessions.find(isPending);
+  // Cancellation updates the provider before HashRouter finishes navigation.
+  if (revising) return null;
   if (sessionId && !session) return <Navigate to="/patient/home" replace />;
   if (!session)
     return (
@@ -47,9 +53,9 @@ function Answer() {
         </EmptyState>
       </div>
     );
-  return <AnswerChoices key={session.id + location.key} session={session} />;
+  return <AnswerChoices key={session.id + location.key} session={session} onRevise={() => setRevising(true)} />;
 }
-function AnswerChoices({ session }) {
+function AnswerChoices({ session, onRevise }) {
   const { openReview, restoredDraft } = useMessageReview();
   const { prefs, setDraft, updateSession, setActiveId } = useCommunication();
   const navigate = useNavigate();
@@ -57,10 +63,13 @@ function AnswerChoices({ session }) {
     restoredDraft?.sessionId === session.id ? restoredDraft : null;
   const [selected, setSelected] = React.useState(restored?.items ?? []);
   const [selectionRevision, setSelectionRevision] = React.useState(0);
-  const [page, setPage] = React.useState(restored?.restoreDetails?.page ?? 0);
+  const [requestedPage, setPage] = React.useState(restored?.restoreDetails?.page ?? 0);
   const choices = session.options;
-  const pageSize = prefs.large ? Math.min(prefs.count, 4) : prefs.count;
+  const present = useArabicPresentation([session.question, ...choices.map(item => item.label)]);
+  const question = present(session.question);
+  const pageSize = useChoiceLimit(prefs);
   const pageCount = Math.ceil(choices.length / pageSize);
+  const page = Math.min(requestedPage, Math.max(0, pageCount - 1));
   const pageOptions = choices.slice(page * pageSize, (page + 1) * pageSize);
   const isSelected = (option) => selected.some(({ id }) => id === option.id);
 
@@ -85,6 +94,13 @@ function AnswerChoices({ session }) {
       restoreDetails: { page },
     });
   }
+  function requestClarification() {
+    onRevise();
+    updateSession(session.id, { status: "cancelled" });
+    setActiveId(null);
+    setDraft(current => current?.sessionId === session.id ? null : current);
+    navigate("/patient/ask", { replace: true, state: { reviseSessionId: session.id } });
+  }
   return (
     <>
       <ProgressIndicator current={1} total={2} label="جَوابَك عَلى السُّؤال" />
@@ -94,28 +110,19 @@ function AnswerChoices({ session }) {
             <Icon name="MessageCircle" size={18} />
             {" السُّؤال المُوَجَّه لَك"}
           </span>
-          <h1>{session.question}</h1>
-          {session.source === "demo" && (
-            <small className="question-demo-label">{"خِيارات تَجْرِيبِيَّة"}</small>
-          )}
+          <h1>{question.displayText}</h1>
         </div>
-        <AudioButton text={session.question} />
+        <AudioButton text={session.question} spoken={question} />
       </div>
       <GuidanceBubble
         mood={selected.length ? "help" : "listen"}
         revision={selectionRevision}
-        text={selected.length
-              ? "هاد اللِّي بِدَّك تِحْكِيه؟"
-              : "اِخْتار اللِّي بِناسِبَك."
-        }
-        sub={
-          session.multi
-            ? "مُمْكِن تِخْتار أَكْثَر مِن جَواب."
-            : "اِخْتار جَواب واحِد، أَو اُطْلُب تَوْضِيح."
-        }
+        text={selected.length ? answers.confirm : answers.choose}
+        sub={session.multi ? answers.multiple : answers.single}
       />
       {prefs.single ? (
         <SingleSwitchScanner
+          present={present}
           items={[
             ...(selected.length
               ? [
@@ -127,19 +134,19 @@ function AnswerChoices({ session }) {
                 ]
               : []),
             ...choices,
+            { id: "__clarify", label: "اطلب توضيحًا", icon: "HelpCircle" },
             {
               id: "__home",
               label: "الرَّئِيسِيَّة",
               icon: "House",
             },
           ]}
-          onSelect={(H) =>
-            H.id === "__review"
-              ? reviewAnswer()
-              : H.id === "__home"
-                ? navigate("/patient/home")
-                : toggleOption(H)
-          }
+          onSelect={item => {
+            if (item.id === "__review") return reviewAnswer();
+            if (item.id === "__clarify") return requestClarification();
+            if (item.id === "__home") return navigate("/patient/home");
+            toggleOption(item);
+          }}
         />
       ) : (
         <>
@@ -147,6 +154,7 @@ function AnswerChoices({ session }) {
             {pageOptions.map((H) => (
               <ChoiceCard
                 item={H}
+                present={present}
                 selected={isSelected(H)}
                 onSelect={() => toggleOption(H)}
                 key={H.id}
@@ -182,19 +190,13 @@ function AnswerChoices({ session }) {
       <div className="row wrap question-controls">
         <button
           className="text-btn"
-          onClick={() => {
-            updateSession(session.id, { status: "cancelled" });
-            setActiveId(null);
-            setDraft((draft) =>
-              draft?.sessionId === session.id ? null : draft,
-            );
-            navigate("/patient/ask", { replace: true });
-          }}
+          onClick={requestClarification}
         >
           {"لا أريد الإجابة / اطلب توضيحًا"}
         </button>
       </div>
       <MessageComposer
+        present={present}
         items={selected}
         remove={toggleOption}
         action={reviewAnswer}

@@ -1,12 +1,15 @@
-﻿import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { defaultPreferences, makeId, nowIso } from "../data/communication.js";
 import { CommunicationContext } from "./useCommunication.js";
 import { localHistory } from "../services/communicationService.js";
+import { createShamsAudio } from "../services/shamsAudio.js";
 
 const preferencesKey = "fahmak-access-v11";
 function loadPreferences() {
   try {
     const saved = JSON.parse(localStorage.getItem(preferencesKey) || "{}");
+    delete saved.name;
+    delete saved.patientName;
     return { ...defaultPreferences, ...saved, autoAudio: false, audio: false };
   } catch {
     return { ...defaultPreferences };
@@ -15,7 +18,7 @@ function loadPreferences() {
 
 export function CommunicationProvider({ children }) {
   const [prefs, setPrefs] = useState(loadPreferences);
-  const [patient, setPatient] = useState({ id: "local", name: "" });
+  const patient = { id: "local" };
   const [assessment, setAssessment] = useState({});
   const [draft, setDraft] = useState(null);
   const [sessions, setSessions] = useState([]);
@@ -24,17 +27,15 @@ export function CommunicationProvider({ children }) {
   const [notice, setNotice] = useState("");
   const [online, setOnline] = useState(navigator.onLine);
   const [audio, setAudio] = useState({ text: "", state: "idle" });
-  const utterance = useRef(null);
-  const audioSequence = useRef(0);
+  const [player] = useState(() => createShamsAudio(setAudio));
   const submitted = useRef(new Set());
   const active = sessions.find((session) => session.id === activeId);
 
-  const stopAudio = useCallback(() => {
-    audioSequence.current += 1;
-    window.speechSynthesis?.cancel();
-    utterance.current = null;
-    setAudio({ text: "", state: "idle" });
-  }, []);
+  const stopAudio = player.stop;
+
+  useEffect(() => {
+    player.setRate(prefs.rate);
+  }, [player, prefs.rate]);
 
   useEffect(() => {
     try {
@@ -59,7 +60,6 @@ export function CommunicationProvider({ children }) {
     const updateOnline = () => setOnline(navigator.onLine);
     window.addEventListener("online", updateOnline);
     window.addEventListener("offline", updateOnline);
-    window.speechSynthesis?.getVoices();
     return () => {
       window.removeEventListener("online", updateOnline);
       window.removeEventListener("offline", updateOnline);
@@ -69,69 +69,23 @@ export function CommunicationProvider({ children }) {
 
   const play = useCallback(
     (text, quiet = false, callbacks = {}) => {
-      if (!text) return false;
-      stopAudio();
-      const sequence = audioSequence.current;
-      const synth = window.speechSynthesis;
-      const onError = () => {
-        if (sequence !== audioSequence.current) return;
-        utterance.current = null;
-        setAudio({ text, state: "error" });
-        callbacks.onError?.();
-        if (!quiet)
-          setNotice("الصوت العربي غير متوفر على جهازك. النص والرموز متاحان.");
-      };
-      if (!synth || !window.SpeechSynthesisUtterance) {
-        onError();
-        return false;
-      }
-
-      const voices = synth.getVoices();
-      const voice =
-        voices.find(({ lang }) => /^ar[-_]PS$/i.test(lang)) ??
-        voices.find(({ lang }) => /^ar[-_](JO|LB)$/i.test(lang)) ??
-        voices.find(({ lang }) => /^ar([-_]|$)/i.test(lang));
-      if (voices.length && !voice) {
-        onError();
-        return false;
-      }
-      const speech = new SpeechSynthesisUtterance(text);
-      if (voice) speech.voice = voice;
-      speech.lang = voice?.lang ?? "ar-PS";
-      speech.rate = prefs.rate;
-      speech.pitch = 1.04;
-      utterance.current = speech;
-      speech.onstart = () => {
-        if (sequence !== audioSequence.current) return;
-        setAudio({ text, state: "playing" });
-        callbacks.onStart?.();
-      };
-      speech.onboundary = (event) => {
-        if (sequence === audioSequence.current) callbacks.onBoundary?.(event);
-      };
-      speech.onend = () => {
-        if (sequence !== audioSequence.current) return;
-        utterance.current = null;
-        setAudio({ text: "", state: "idle" });
-        callbacks.onEnd?.();
-      };
-      speech.onerror = onError;
-      try {
-        synth.speak(speech);
-        return true;
-      } catch {
-        onError();
-        return false;
-      }
+      player.play(text, prefs.rate, {
+        ...callbacks,
+        onError: (kind) => {
+          callbacks.onError?.();
+          if (quiet) return;
+          setNotice(
+            kind === "blocked"
+              ? "لِسَماع الصَّوْت، اِضْغَط زِرّ السَّمّاعَة مَرَّة تانْيَة."
+              : kind === "service"
+                ? "الصَّوْت مِش مُتاح هَلَّق. جَرِّب زِرّ السَّمّاعَة مَرَّة تانْيَة."
+                : "مَا قِدِرْنا نِشَغِّل الصَّوْت. جَرِّب تِضْغَط زِرّ السَّمّاعَة مَرَّة تانْيَة.",
+          );
+        },
+      });
     },
-    [prefs.rate, stopAudio],
+    [player, prefs.rate],
   );
-
-  function updatePatient(id, update) {
-    setPatient((current) =>
-      current.id === id ? { ...current, ...update } : current,
-    );
-  }
 
   function createSession(questionData) {
     const session = {
@@ -188,7 +142,7 @@ export function CommunicationProvider({ children }) {
         text: message.text,
         options: message.items,
         urgent: Boolean(message.urgent),
-        ...(session && { sessionId: session.id, question: session.question }),
+        ...(session && { sessionId: session.id, question: session.question, originalText: session.originalText }),
       });
       if (session) {
         updateSession(session.id, { status: "confirmed", answer: record });
@@ -198,7 +152,7 @@ export function CommunicationProvider({ children }) {
       return record;
     } catch {
       submitted.current.delete(message.id);
-      setNotice("ما قدرنا نسجّل الرسالة. جرّب مرة ثانية، أو اعرضها مباشرة.");
+      setNotice("مَا قِدِرْنا نِسَجِّل الرِّسالَة. جَرِّب مَرَّة ثانْيَة، أَو اِعْرِضْها مُباشَرَة.");
       return null;
     }
   }
@@ -209,7 +163,6 @@ export function CommunicationProvider({ children }) {
         prefs,
         setPrefs,
         patient,
-        updatePatient,
         assessment,
         setAssessment,
         draft,
@@ -227,6 +180,7 @@ export function CommunicationProvider({ children }) {
         audio,
         play,
         stopAudio,
+        clearAudioCache: player.forget,
       }}
     >
       {children}

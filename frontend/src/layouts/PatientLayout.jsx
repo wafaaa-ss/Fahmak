@@ -1,25 +1,19 @@
 ﻿import shamsIcon from "../assets/shams-icon.png";
 import { useNavigate, useLocation, Link } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
+import { useArabicPresentation } from "../context/useArabicPresentation.js";
 import { Brand, AudioButton } from "../components/common/Buttons.jsx";
 import { Icon } from "../components/ui/Icon.jsx";
 import { formatDate } from "../data/communication.js";
 import { StatusBadge, EmptyState } from "../components/common/Feedback.jsx";
 
 function Header({ patient = false }) {
-  const { patient: profile } = useCommunication();
   const navigate = useNavigate();
   return (
     <header className="top-header">
       <div className="top-inner">
         <Brand />
         <div className="top-tools">
-          {patient && profile.name && (
-            <span className="role-tag">
-              <Icon name="UserRound" size={18} />
-              {profile.name}
-            </span>
-          )}
           <button
             type="button"
             className="header-action"
@@ -51,7 +45,7 @@ function AboutShams({ mobile = !1 }) {
         <h3>{"مِين شَمْس؟"}</h3>
         <p>
           {
-            "أَنا شَمْس، عُصْفُور الشَّمْس الفِلَسْطِينِيّ، صَدِيقَك فِي التَّواصُل. بِسَاعِدَك تْعَبِّر عَن احْتِياجاتَك بِالطَّرِيقَة اللِّي بْتِرِيحَك."
+            "أَنا شَمْس، صَدِيقْتَك فِي التَّواصُل. أَنا عُصْفُور الشَّمْس الفِلَسْطِينِيّ. بَساعِدَك تْعَبِّر عَن احْتِياجاتَك بِالطَّرِيقَة اللِّي بِتْرِيحَك."
           }
         </p>
       </div>
@@ -93,7 +87,7 @@ function NavigationLinks({ showPending = false }) {
 function Sidebar() {
   return (
     <aside className="patient-sidebar">
-      <nav className="patient-nav" aria-label="التنقّل الرئيسي">
+      <nav className="patient-nav" aria-label="التَّنَقُّل الرَّئِيسِيّ">
         <NavigationLinks showPending />
       </nav>
       <AboutShams />
@@ -103,7 +97,7 @@ function Sidebar() {
 
 function BottomNavigation() {
   return (
-    <nav className="patient-bottom" aria-label="التنقّل الرئيسي">
+    <nav className="patient-bottom" aria-label="التَّنَقُّل الرَّئِيسِيّ">
       <NavigationLinks />
     </nav>
   );
@@ -137,8 +131,11 @@ function PatientLayout({ children }) {
 function HistoryEntries({
   records,
 
-  empty = "ما في رسائل مؤكدة بعد",
+  empty = "لِسَّا مَا فِي رَسايِل مُؤَكَّدَة",
 }) {
+  const present = useArabicPresentation(
+    records.flatMap(({ question, text }) => [question, text]),
+  );
   return records.length ? (
     <div className="history-list">
       {records.map((h) => {
@@ -156,18 +153,20 @@ function HistoryEntries({
               />
             </div>
             <div className="record-main">
-              {h.question && <p className="sub">{h.question}</p>}
-              <h3>{h.text}</h3>
+              {h.question && (
+                <p className="sub">{present(h.question).displayText}</p>
+              )}
+              <h3>{present(h.text).displayText}</h3>
               <small>{formatDate(h.createdAt)}</small>
             </div>
             <StatusBadge value={h.status} urgent={h.urgent} />
-            <AudioButton text={h.text} />
+            <AudioButton text={h.text} spoken={present(h.text)} />
           </article>
         );
       })}
     </div>
   ) : (
-    <EmptyState icon="History" title={empty} sub="الرسائل المؤكدة بتظهر هون." />
+    <EmptyState icon="History" title={empty} sub="الرَّسايِل المُؤَكَّدَة بِتِظْهَر هُون." />
   );
 }
 

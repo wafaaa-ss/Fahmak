@@ -1,0 +1,9 @@
+# Install the CPU PyTorch wheel separately as shown in src/tts/README.md.
+kokoro @ git+https://github.com/Oddadmix/kokoro.git@df50e07df746aec0bd7a6f237752d7109ace0b3d
+torch==2.16.0
+transformers==4.43.4
+huggingface-hub==0.36.2
+misaki[en]==0.9.4
+espeakng-loader==0.2.4
+camel-tools==1.5.7
+soundfile==0.13.1

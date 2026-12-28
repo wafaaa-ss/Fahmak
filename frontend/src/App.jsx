@@ -14,7 +14,6 @@ import { Icon } from "./components/ui/Icon.jsx";
 import { Welcome } from "./pages/Welcome.jsx";
 import { Settings } from "./pages/Settings.jsx";
 import {
-  OptionalName,
   Assessment,
   Recommendation,
 } from "./pages/Onboarding.jsx";
@@ -30,15 +29,19 @@ import {
 } from "./pages/Confirmation.jsx";
 import { History } from "./pages/History.jsx";
 function RouteEffects() {
-  const { pathname } = useLocation();
-  const { stopAudio } = useCommunication();
+  const location = useLocation();
+  const { pathname } = location;
+  const { stopAudio, clearAudioCache } = useCommunication();
+  React.useEffect(() => {
+    stopAudio();
+    clearAudioCache();
+  }, [location, stopAudio, clearAudioCache]);
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    stopAudio();
     if (pathname !== "/") {
       document.getElementById("main-content")?.focus({ preventScroll: true });
     }
-  }, [pathname, stopAudio]);
+  }, [pathname]);
   return null;
 }
 function PatientRoutes() {
@@ -66,7 +69,7 @@ function AppRoutes() {
       {!online && (
         <div className="offline-alert">
           <Icon name="WifiOff" size={18} />
-          {" غير متصل — يمكن عرض اللوحة المحلية، لا توجد مزامنة حقيقية."}
+          {" مَا فِي اتِّصال. فِيك تِسْتَخْدِم الصُّوَر لِلتَّواصُل."}
         </div>
       )}
       <Routes>
@@ -88,7 +91,7 @@ function AppRoutes() {
             </>
           }
         />
-        <Route path="/patient/onboarding" element={<OptionalName />} />
+        <Route path="/patient/onboarding" element={<Navigate to="/patient/home" replace />} />
         <Route path="/patient/assessment" element={<Assessment />} />
         <Route path="/patient/recommendation" element={<Recommendation />} />
         <Route element={<PatientRoutes />}>

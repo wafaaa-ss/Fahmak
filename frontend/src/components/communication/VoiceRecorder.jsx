@@ -62,8 +62,8 @@ export function VoiceRecorder({ onAudio, onClose }) {
       if (current.current !== session) return;
       release();
       setPhase("idle");
-      setError(e.name === "NotAllowedError" ? "اسمح باستخدام الميكروفون من إعدادات المتصفح." :
-        "التسجيل غير متاح. ارفع ملفًا صوتيًا أو اكتب السؤال.");
+      setError(e.name === "NotAllowedError" ? "تَمّ رَفْض إِذْن الْمِيكْرُوفُون. اِسْمَح بِاسْتِخْدام المِيكْرُوفُون أَو اُكْتُب السُّؤَال." :
+        "التَّسْجِيل مِش مُتاح هَلَّق. اِرْفَع تَسْجِيل أَو اُكْتُب السُّؤَال.");
     }
   }
 

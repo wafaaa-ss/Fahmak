@@ -1,3 +1,4 @@
+import { guidance } from "../data/guidance.js";
 import * as React from "react";
 import { useNavigate } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
@@ -25,11 +26,11 @@ function Pain() {
     if (!location || !severity) return;
     const N =
       severity.value === 0
-        ? "ما في وجع"
+        ? "مَا فِي وَجَع"
         : location.request +
-          "، الوجع " +
+          "، الْوَجَع " +
           severity.label +
-          (score !== null ? "، " + score + " من 10" : "");
+          (score !== null ? "، " + score + " مِن 10" : "");
     openReview({
       type: "request",
       items: [
@@ -50,16 +51,11 @@ function Pain() {
       <ProgressIndicator
         current={step + 1}
         total={3}
-        label="اِحْكِي لَنا عَنِ الوَجَع"
+        label="اِحْكِيلْنا عَن الوَجَع"
       />
       <GuidanceBubble
         mood={location ? "reassure" : "listen"}
-        text={step === 0 ? "وَيْن بِتْحِسّ بِالوَجَع؟" : "قَدَّيْش الوَجَع قَوِيّ؟"}
-        sub={
-          step === 0
-            ? "اختار مكان من الرسم أو من الخيارات."
-            : "اختار الوصف اللي بناسبك."
-        }
+        {...(step === 0 ? guidance.pain : guidance.severity)}
       />
       {step === 0 ? (
         <div className="pain-layout">
@@ -68,7 +64,7 @@ function Pain() {
               value={location == null ? void 0 : location.id}
               onSelect={(N) => setLocation(needsById[N])}
             />
-            <p>{"اختار مكان الوجع على الرسم"}</p>
+            <p>{"اِخْتَار مَكَان الْوَجَع عَلَى الرَّسْم"}</p>
           </Panel>
           <div>
             {prefs.single ? (
@@ -126,7 +122,7 @@ function Pain() {
                 })),
                 {
                   id: "__back",
-                  label: "رجوع",
+                  label: "رُجُوع",
                   icon: "ChevronRight",
                 },
               ]}
@@ -159,7 +155,7 @@ function Pain() {
               </div>
               <Panel className="scale-panel">
                 <div className="head-row">
-                  <h3>{"مقياس من ٠ إلى ١٠ (اختياري)"}</h3>
+                  <h3>{"مِقْيَاس مِن ٠ إِلَى ١٠ (اخْتِيَارِيّ)"}</h3>
                   <span className="scale-value">
                     {score === null ? "—" : score}
                   </span>
@@ -168,7 +164,7 @@ function Pain() {
                   type="range"
                   min="0"
                   max="10"
-                  aria-label="درجة الوجع من صفر إلى عشرة"
+                  aria-label="دَرَجَة الْوَجَع مِن صِفْر إِلَى عَشَرَة"
                   value={score ?? 0}
                   onChange={(N) => {
                     let L = +N.target.value;
@@ -179,8 +175,8 @@ function Pain() {
                   }}
                 />
                 <div className="row justify-between">
-                  <span>{"ما في وجع"}</span>
-                  <span>{"وجع شديد"}</span>
+                  <span>{"مَا فِي وَجَع"}</span>
+                  <span>{"وَجَع شَدِيد"}</span>
                 </div>
               </Panel>
             </>
@@ -192,7 +188,7 @@ function Pain() {
           kind="secondary"
           onClick={() => (step ? setStep(0) : navigate("/patient/home"))}
         >
-          {"رجوع"}
+          {"رُجُوع"}
         </Button>
         <Button
           className="grow"

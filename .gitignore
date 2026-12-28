@@ -57,6 +57,8 @@ __pycache__/
 *.wav
 *.webm
 *.mp3
+# Published synthetic Shams clips only (20 hex characters).
+!/frontend/public/audio/shams/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].mp3
 *.m4a
 *.ogg
 *.flac

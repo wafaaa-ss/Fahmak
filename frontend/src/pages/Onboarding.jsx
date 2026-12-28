@@ -1,8 +1,8 @@
+import { guidance } from "../data/guidance.js";
 import * as React from "react";
 import { useNavigate, useLocation } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
 import {
-  defaultPreferences,
   assessmentQuestions,
   recommendPreferences,
   describePreferences,
@@ -19,81 +19,6 @@ import { Button } from "../components/common/Buttons.jsx";
 import { SingleSwitchScanner } from "../components/accessibility/SingleSwitchScanner.jsx";
 import { ChoiceCard } from "../components/communication/ChoiceCard.jsx";
 import { AccessibilitySettings } from "../components/accessibility/Preferences.jsx";
-function OptionalName() {
-  var y;
-  const { patient, updatePatient, setAssessment, setPrefs } =
-      useCommunication(),
-    navigate = useNavigate(),
-    location = useLocation(),
-    [name, setName] = React.useState(patient.name || ""),
-    customize = ((y = location.state) == null ? void 0 : y.customize) !== !1;
-  function finishName(N = !1) {
-    (updatePatient(patient.id, {
-      name: N ? "" : name.trim(),
-    }),
-      setAssessment({}),
-      customize
-        ? navigate("/patient/assessment")
-        : (setPrefs((L) => ({
-            ...defaultPreferences,
-            introNarration: L.introNarration,
-            high: !1,
-          })),
-          navigate("/patient/home")));
-  }
-  return (
-    <>
-      <Header />
-      <main
-        className="onboarding name-onboarding"
-        id="main-content"
-        tabIndex={-1}
-      >
-        <PageHeading title="" back="/" />
-        <GuidanceBubble
-          mood="welcome"
-          text="أَهْلًا وَسَهْلًا! كِيف أُنَادِيك؟"
-          sub="إِذا بِتْحِبّ، اِكْتُب اسْمَك. مِش ضَرُورِي."
-          large={!0}
-        />
-        <Panel className="name-panel">
-          <label className="field">
-            <span>
-              {"الاسْم "}
-              <span className="optional-label">{"(اخْتِيارِيّ)"}</span>
-            </span>
-            <input
-              autoComplete="off"
-              maxLength={50}
-              placeholder="اِكْتُب اسْمَك هُون"
-              value={name}
-              onChange={(N) => setName(N.target.value)}
-              onKeyDown={(N) => {
-                N.key === "Enter" && finishName();
-              }}
-            />
-          </label>
-          <p className="sub">
-            <Icon name="ShieldCheck" size={18} />
-            {" اسْمَك لِلتَّرْحِيب فَقَط. فِي النُّسْخَة التَّجْرِيبِيَّة، اسْتَخْدِم اسْمًا مُسْتَعارًا."}
-          </p>
-        </Panel>
-        <div className="onboard-actions">
-          <Button
-            onClick={() => finishName()}
-            className="full"
-            icon="ChevronLeft"
-          >
-            {customize ? "نِخَصِّص تَجْرِبْتَك" : "نَبْدَأ التَّواصُل"}
-          </Button>
-          <button className="text-btn" onClick={() => finishName(!0)}>
-            {"تَخَطِّي الاسْم"}
-          </button>
-        </div>
-      </main>
-    </>
-  );
-}
 function Assessment() {
   var V;
   const { assessment, setAssessment, prefs } = useCommunication(),
@@ -123,7 +48,7 @@ function Assessment() {
       label: "مِش مُتْأَكِّد",
       icon: "HelpCircle",
       category: "رد",
-      request: "مش متأكد",
+      request: "مِش مُتْأَكِّد",
     },
   ];
   function next(U = !1) {
@@ -147,7 +72,7 @@ function Assessment() {
       <main className="onboarding assessment" id="main-content" tabIndex={-1}>
         <PageHeading
           title=""
-          back={step === 0 ? "/patient/onboarding" : void 0}
+          back={step === 0 ? "/" : void 0}
         />
         <ProgressIndicator
           current={step + 1}
@@ -157,7 +82,7 @@ function Assessment() {
         {((V = location.state) == null ? void 0 : V.assisted) && (
           <span className="soft-tag">
             <Icon name="HandHelping" size={16} />
-            {" تقييم بمساعدة الطاقم"}
+            {" تَقْيِيم بِمُسَاعَدَة الطَّاقِم"}
           </span>
         )}
         <GuidanceBubble
@@ -173,11 +98,12 @@ function Assessment() {
         {answer && (
           <div className="selection-feedback">
             <Icon name="CheckCircle2" size={19} />
-            {answer === "no" ? "وَلا يِهِمَّك، مِنْكَيِّفْها إِلَك." : "تَمام، سَجَّلْت اخْتِيارَك."}
+            {answer === "no" ? "وَلا يِهِمَّك، بِنْعَدِّلْها عَشان تْناسِبَك." : "تَمام، سَجَّلْت اخْتِيارَك."}
           </div>
         )}
         {prefs.single ? (
           <SingleSwitchScanner
+            key={step}
             items={[
               ...(answer
                 ? [
@@ -191,7 +117,7 @@ function Assessment() {
               ...choices,
               {
                 id: "__skip",
-                label: "تخطّي السؤال",
+                label: "تَخَطِّي السُّؤَال",
                 icon: "SkipForward",
               },
             ]}
@@ -245,39 +171,33 @@ function Assessment() {
           </Button>
         </div>
         <button className="text-btn center" onClick={() => next(!0)}>
-          {"مِش مُتْأَكِّد / تخطّي السؤال"}
+          {"تَخَطِّي السُّؤال"}
         </button>
       </main>
     </>
   );
 }
 function Recommendation() {
-  const { assessment, setPrefs, patient, updatePatient } = useCommunication(),
+  const { assessment, prefs, setPrefs } = useCommunication(),
     navigate = useNavigate(),
-    [recommended, setRecommended] = React.useState(() =>
-      recommendPreferences(assessment),
-    ),
+    [recommended, setRecommended] = React.useState(() => ({
+      ...recommendPreferences(assessment),
+      introNarration: prefs.introNarration && assessment.hear !== "no",
+    })),
     [expanded, setExpanded] = React.useState(!1),
     description = describePreferences(recommended);
   function startCommunication() {
-    (setPrefs(recommended),
-      updatePatient(patient.id, {
-        assessment: {
-          ...assessment,
-        },
-        prefs: recommended,
-      }),
-      navigate("/patient/home"));
+    setPrefs(recommended);
+    navigate("/patient/home");
   }
   return (
     <>
       <Header />
       <main className="onboarding" id="main-content" tabIndex={-1}>
-        <ProgressIndicator current={3} total={3} label="تَجْرِبْتَك جاهِزَة" />
+        <ProgressIndicator current={2} total={2} label="تَجْرِبَتَك جاهِزَة" />
         <GuidanceBubble
           mood="celebrate"
-          text="تَمام! لَقِينا طَرِيقَة بِتْناسِبَك."
-          sub="بِتْقْدَر تْعَدِّلْها بِأَيّ وَقْت."
+          {...guidance.recommendation}
           large={!0}
         />
         <Panel className="recommended-card">
@@ -288,17 +208,17 @@ function Recommendation() {
             <small>{"طَرِيقَة التَّواصُل المُقْتَرَحَة"}</small>
             <h2>{description}</h2>
             <div className="chips">
-              <span>{recommended.pics ? "صور واضحة" : "نص واضح"}</span>
-              <span>{recommended.large ? "أزرار كبيرة" : "أزرار عادية"}</span>
-              {recommended.audio && <span>{"صوت اختياري"}</span>}
-              {recommended.single && <span>{"زر واحد"}</span>}
+              <span>{recommended.pics ? "صُوَر واضِحَة" : "نَصّ واضِح"}</span>
+              <span>{recommended.large ? "أَزْرار كَبِيرَة" : "أَزْرار عادِيَّة"}</span>
+              {recommended.single && recommended.auditoryScan && <span>{"قِراءَة الخِيارات"}</span>}
+              {recommended.single && <span>{"زِرّ واحِد"}</span>}
             </div>
           </div>
         </Panel>
         <Panel>
           <button className="disclosure" onClick={() => setExpanded(!expanded)}>
             <Icon name="Settings2" />
-            {" مراجعة الإعدادات وتعديلها "}
+            {" مُراجَعَة الإِعْدادات وَتَعْدِيلها "}
             <Icon name={expanded ? "ChevronUp" : "ChevronDown"} />
           </button>
           {expanded && (
@@ -324,4 +244,4 @@ function Recommendation() {
     </>
   );
 }
-export { OptionalName, Assessment, Recommendation };
+export { Assessment, Recommendation };

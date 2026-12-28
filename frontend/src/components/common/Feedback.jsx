@@ -10,7 +10,7 @@ function ProgressIndicator({ current, total, label }) {
         <span>{label}</span>
         <span>
           {current}
-          {" من "}
+          {" مِن "}
           {total}
         </span>
       </div>
@@ -42,7 +42,7 @@ function PageHeading({ title, sub, action, back, small = !1 }) {
           onClick={() => m(typeof back == "string" ? back : -1)}
         >
           <Icon name="ChevronRight" size={20} />
-          {" رجوع"}
+          {" رُجُوع"}
         </button>
       )}
       <div className="head-row">
@@ -61,7 +61,7 @@ function StatusBadge({ value, urgent = !1 }) {
     <span className={"status status-" + value + (urgent ? " important" : "")}>
       {urgent && <Icon name="AlertTriangle" size={15} />}
       <span>
-        {urgent ? "مهم · " : ""}
+        {urgent ? "مُهِمّ · " : ""}
         {statusLabels[value] || value}
       </span>
     </span>
@@ -70,7 +70,7 @@ function StatusBadge({ value, urgent = !1 }) {
 
 function EmptyState({
   icon = "Inbox",
-  title = "ما في معلومات بعد",
+  title = "لِسَّا مَا فِي مَعْلُومات",
   sub,
   children,
 }) {
@@ -149,7 +149,7 @@ function Dialog({ title, children, onClose }) {
           <button
             className="icon-btn"
             type="button"
-            aria-label="إغلاق"
+            aria-label="إِغْلاق"
             onClick={onClose}
           >
             <Icon name="X" />

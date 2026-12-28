@@ -33,7 +33,7 @@ export async function requestJson(path, options = {}, timeout = 90000) {
       cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
     });
     if (!response.ok) {
-      throw new Error(({
+      const failure = new Error(({
         403: "تحقّق من صلاحية المراجع واستخدم جلسة منفصلة عن المريض.",
         404: "انتهت المراجعة أو تغيّرت جلسة المتصفح.",
         409: "انتهت صلاحية المسودة أو استُخدمت. ابدأ من جديد.",
@@ -43,6 +43,8 @@ export async function requestJson(path, options = {}, timeout = 90000) {
         503: "إحدى خدمات المعالجة غير متاحة حاليًا.",
         504: "انتهت مهلة المعالجة. لم تُعتمد إجابة.",
       })[response.status] || "تعذّر إكمال الطلب.");
+      failure.status = response.status;
+      throw failure;
     }
     return await response.json();
   } catch (error) {

@@ -1,7 +1,18 @@
+import { Circle, Diamond, Hexagon, Square, Pentagon, Octagon } from "lucide-react";
 import { pictograms } from "../../data/pictograms.js";
 import { useCommunication } from "../../context/useCommunication.js";
 import { Icon } from "../ui/Icon.jsx";
 import { AudioButton } from "../common/Buttons.jsx";
+
+// Stable, neutral markers distinguish answers without guessing their meanings.
+const symbols = [Circle, Square, Diamond, Hexagon, Pentagon, Octagon];
+function ResponseSymbol({ position }) {
+  const Shape = symbols[(position - 1) % symbols.length];
+  return <span className="response-symbol">
+    <Shape strokeWidth={1.6} />
+    <span>{position.toLocaleString("ar-EG")}</span>
+  </span>;
+}
 
 function Pictogram({ item, size = "normal" }) {
   const { prefs } = useCommunication();
@@ -29,7 +40,9 @@ function Pictogram({ item, size = "normal" }) {
       }
       aria-hidden="true"
     >
-      {r ? (
+      {item.position ? (
+        <ResponseSymbol position={item.position} />
+      ) : r ? (
         <svg viewBox="0 0 160 150" className="picture-svg">
           <g
             stroke="#264653"
@@ -53,6 +66,7 @@ function Pictogram({ item, size = "normal" }) {
 
 function ChoiceCard({
   item,
+  present,
   selected = !1,
   onSelect,
   large = !1,
@@ -81,15 +95,20 @@ function ChoiceCard({
           {selected && <Icon name="Check" size={18} />}
         </span>
         {!hidePicture && <Pictogram item={item} />}
-        <span className="choice-label">{item.label}</span>
+        <span className="choice-label">
+          {present?.(item.label).displayText ?? item.label}
+        </span>
         {item.urgent && (
           <span className="mini-urgent">
             <Icon name="AlertTriangle" size={14} />
-            {" مهم"}
+            {" مُهِمّ"}
           </span>
         )}
       </button>
-      <AudioButton text={item.request || item.label} />
+      <AudioButton
+        text={item.request || item.label}
+        spoken={present?.(item.request || item.label)}
+      />
     </div>
   );
 }

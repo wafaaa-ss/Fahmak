@@ -1,3 +1,5 @@
+import { useChoiceLimit } from "../context/useChoiceLimit.js";
+import { guidance } from "../data/guidance.js";
 import * as React from "react";
 import { useNavigate } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
@@ -17,11 +19,12 @@ function Needs() {
     o = useNavigate(),
     [h, m] = React.useState(restored?.category ?? "الكل"),
     [v, p] = React.useState(restored?.category ? restoredDraft.items : []),
-    [x, S] = React.useState(restored?.page ?? 0),
+    [requestedPage, S] = React.useState(restored?.page ?? 0),
     [E, y] = React.useState(0),
     N = h === "الكل" ? needs : needs.filter((G) => G.category === h),
-    L = prefs.large ? Math.min(prefs.count, 4) : prefs.count,
+    L = useChoiceLimit(prefs),
     V = Math.ceil(N.length / L),
+    x = Math.min(requestedPage, Math.max(0, V - 1)),
     U = N.slice(x * L, (x + 1) * L);
   function O(G) {
     (p((P) =>
@@ -43,16 +46,11 @@ function Needs() {
   }
   return (
     <>
-      <ProgressIndicator current={1} total={3} label="خَلِّينا نْجَهِّز رِسالْتَك" />
+      <ProgressIndicator current={1} total={3} label="خَلِّينا نِجَهِّز رِسالْتَك" />
       <GuidanceBubble
         mood={v.length ? "help" : "listen"}
         revision={E}
-        text={v.length ? "تَمام! بِدَّك تِضِيف إِشِي تانِي؟" : "شُو بِدَّك تِطْلُب؟"}
-        sub={
-          v.length
-            ? "اخْتِياراتَك مَوْجُودَة تَحْت. راجِعْها لَمَّا تْكُون جاهِز."
-            : "اِخْتار صُورَة أَو أَكْثَر مِن احْتِياجاتَك."
-        }
+        {...(v.length ? guidance.more : guidance.needs)}
       />
       <div className="category-bar">
         {["الكل", "أساسي", "أعراض", "تواصل", "راحة"].map((G) => (
@@ -63,7 +61,7 @@ function Needs() {
             }}
             key={G}
           >
-            {G}
+            {{ الكل: "الكُلّ", أساسي: "أَساسِيّ", أعراض: "أَعْراض", تواصل: "تَواصُل", راحة: "راحَة" }[G]}
           </button>
         ))}
       </div>
@@ -112,20 +110,20 @@ function Needs() {
             icon="ChevronRight"
             kind="secondary"
             disabled={!x}
-            onClick={() => S((G) => G - 1)}
+            onClick={() => S(x - 1)}
           >
             {"السّابِق"}
           </Button>
           <span>
             {x + 1}
-            {" من "}
+            {" مِن "}
             {V}
           </span>
           <Button
             icon="ChevronLeft"
             kind="secondary"
             disabled={x + 1 >= V}
-            onClick={() => S((G) => G + 1)}
+            onClick={() => S(x + 1)}
           >
             {"التّالِي"}
           </Button>
