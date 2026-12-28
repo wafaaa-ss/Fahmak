@@ -136,6 +136,7 @@ def generate(data: Question, response: Response, fahmak_review: str | None = Coo
             del pending[data.draft_id]
     try:
         result = respond(data, fixtures=FIXTURES, review_enabled=REVIEW and reviews.available(),
+                         transcript=saved[2] if data.draft_id else None,
                          submit_review=lambda q, d: reviews.submit(q, d, response, fahmak_owner))
     except HTTPException:
         raise

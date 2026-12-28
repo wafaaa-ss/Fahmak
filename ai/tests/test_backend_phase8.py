@@ -55,8 +55,11 @@ def test_routes(api):
     body = dict(question=CHOICE, confirmed=True)
     assert client.post(URL, json=body | {"generation_approved": True}).status_code == 422
     assert client.post(URL, json=body | {"question": "بدك تشرب مي؟"}).json()["allow_response_options"]
-    classify.return_value.update(intent="OTHER")
-    assert client.post(URL, json=body).json()["status"] == "unsupported"
+    classify.return_value.update(intent="OTHER", route="clarification_or_llm", reason="other_intent")
+    disputed = client.post(URL, json=body).json()
+    assert disputed["status"] == "clarification_required" and not disputed["allow_response_options"]
+    assert disputed["reason"] == "verifier_disagreement"
+    classify.return_value.update(route="classifier_candidate", reason="threshold_met")
     classify.return_value.update(intent="TEMPERATURE_FEELING")
     assert client.post(URL, json=body).json()["reason"] == "verifier_disagreement"
     classify.return_value.update(route="clarification", reason="low_margin", intent="WATER_REQUEST")
@@ -81,7 +84,7 @@ def test_reconfirm_bound_revision(api):
     ident = "a" * 32
     client.cookies.set("fahmak_review", "local")
     main.pending[ident] = (time.monotonic()+300, hashlib.sha256(b"local").digest(),
-                           dict(raw_text="بدك مي", decision="KEEP"))
+                           dict(raw_text="بدك مي", decision="KEEP", asr_certain=True))
     body = dict(draft_id=ident, question="بدك مي", confirmed=True)
     result = client.post(URL, json=body).json()
     assert result["original_question"] == "بدك مي"
@@ -117,4 +120,47 @@ def test_no_review_capacity(api, monkeypatch):
     assert client.get("/health").json()["dynamic_generation"] == "disabled"
     result = client.post(URL, json=dict(question=CHOICE, confirmed=True)).json()
     assert result["failure_stage"] == "eligibility"
+    factory.assert_not_called()
+
+
+@pytest.mark.parametrize("quality", [None, False, "true", 1])
+def test_confirmation_is_not_asr_evidence(api, quality):
+    client, classify, factory = api
+    ident = "b" * 32
+    client.cookies.set("fahmak_review", "local")
+    draft = dict(raw_text="بدك تشرب مي؟", decision="NO_KNOWN_CORRECTION")
+    if quality is not None:
+        draft["asr_certain"] = quality
+    main.pending[ident] = (time.monotonic()+300, hashlib.sha256(b"local").digest(), draft)
+    body = dict(draft_id=ident, question="بدك تشرب مي", confirmed=True)
+    assert client.post(URL, json=body | {"asr_certain": True}).status_code == 422
+    out = client.post(URL, json=body).json()
+    assert out["reason"] == "asr_uncertain" and not out["options"]
+    classify.assert_not_called()
+    factory.assert_not_called()
+    body.update(draft_id=out["draft_id"], question="بدك تشرب مي باردة؟")
+    assert not client.post(URL, json=body | {"confirmed": False}).json()["allow_response_options"]
+    classify.assert_not_called()
+    assert client.post(URL, json=body).json()["reason"] == "verifier_ambiguous"
+    classify.assert_called_once_with(body["question"])
+    factory.assert_not_called()
+
+
+def test_suggested_text_is_not_independent_evidence():
+    draft = dict(raw_text="raw", text=CHOICE, decision="CORRECTION_SUGGESTED")
+    assert policy.transcript_source(CHOICE, draft) == ("asr", False)
+    draft.update(asr_certain=True, ambiguous=True)
+    assert policy.transcript_source(CHOICE, draft) == ("asr", False)
+
+
+def test_low_margin_requires_independent_agreement(api):
+    client, classify, factory = api
+    classify.return_value.update(intent="PAIN_LOCATION", margin=0.046988,
+                                 route="clarification_or_llm", reason="low_margin")
+    body = dict(question="وين بتحس بوجع؟", confirmed=True)
+    result = client.post(URL, json=body).json()
+    assert result["allow_response_options"] and result["response_type"] == "multiple_choice"
+    assert result["options"] == list(policy.LIBRARY[body["question"]][2])
+    classify.return_value.update(intent="WATER_REQUEST")
+    assert client.post(URL, json=body).json()["reason"] == "verifier_disagreement"
     factory.assert_not_called()

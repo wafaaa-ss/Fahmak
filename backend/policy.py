@@ -57,7 +57,9 @@ def verified_intent(q):
 
 
 class ScopeVerifier:
-    def verify(self, question, candidate_intent):
+    """Question-only library and closed grammar. Abstain outside this scope."""
+
+    def verify_independent(self, question: str) -> Verdict:
         expected = verified_intent(normalize_arabic(question))
         return Verdict("single", expected) if expected else Verdict("ambiguous")
 
@@ -76,16 +78,31 @@ def technical(code, stage="validation"):
     return Reply(status="technical_error", reason=code, failure_stage=stage)
 
 
-def respond(data, *, fixtures, review_enabled, submit_review=None):
+def transcript_source(question, draft):
+    """Only a substantive edit to both raw and suggested text is user-authored."""
+    def words(text):
+        return re.findall(r"\w+", normalize_arabic(text))
+
+    if draft and draft.get("raw_text") and all(
+        words(question) != words(original)
+        for original in (draft["raw_text"], draft.get("text", draft["raw_text"]))
+    ):
+        return "text", None
+    if not draft or draft.get("decision") == "CLARIFY" or draft.get("ambiguous"):
+        return "asr", False
+    return "asr", draft.get("asr_certain") is True
+
+
+def respond(data, *, fixtures, review_enabled, submit_review=None, transcript=None):
     if not data.confirmed:
         return Reply(status="review_required", reason="confirm_question")
     q = normalize_arabic(data.question)
     if not any(c.isalpha() for c in q):
         return Reply(status="clarification_required", reason="invalid_question")
+    source, certainty = transcript_source(data.question, transcript) if data.draft_id else ("text", None)
     with model_slot():
         decision = route_question(
-            data.question, source="asr" if data.draft_id else "text",
-            asr_certain=data.confirmed if data.draft_id else None,
+            data.question, source=source, asr_certain=certainty,
             verifier=ScopeVerifier(), classifier=scripted_candidate if fixtures else None,
         )
     route = decision["route"]
