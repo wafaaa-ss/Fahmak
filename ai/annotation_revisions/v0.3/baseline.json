@@ -1,0 +1,1303 @@
+{
+  "n": 66,
+  "accuracy": 0.7575757575757576,
+  "balanced": 0.821078431372549,
+  "top2": 0.9242424242424242,
+  "report": {
+    "BREATHING_DIFFICULTY": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "COMFORT_CHECK": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1-score": 0.75,
+      "support": 3.0
+    },
+    "CONTACT_FAMILY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "DIZZINESS_PRESENCE": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6666666666666666,
+      "support": 3.0
+    },
+    "EMOTIONAL_STATE": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1-score": 0.4,
+      "support": 2.0
+    },
+    "FOOD_REQUEST": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6666666666666666,
+      "support": 3.0
+    },
+    "GENERAL_NEEDS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "NAUSEA_PRESENCE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "OTHER": {
+      "precision": 0.8333333333333334,
+      "recall": 0.5882352941176471,
+      "f1-score": 0.6896551724137931,
+      "support": 17.0
+    },
+    "PAIN_CHANGE": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "PAIN_DURATION": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1-score": 0.6666666666666666,
+      "support": 2.0
+    },
+    "PAIN_INTENSITY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "PAIN_LOCATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "PAIN_PRESENCE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "POSITION_CHANGE": {
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.5714285714285714,
+      "support": 3.0
+    },
+    "SLEEP_REQUEST": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.5,
+      "support": 3.0
+    },
+    "TEMPERATURE_FEELING": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 3.0
+    },
+    "TOILET_REQUEST": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "UNDERSTANDING": {
+      "precision": 0.6,
+      "recall": 1.0,
+      "f1-score": 0.75,
+      "support": 3.0
+    },
+    "WATER_REQUEST": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 3.0
+    },
+    "accuracy": 0.7575757575757576,
+    "macro avg": {
+      "precision": 0.8099999999999999,
+      "recall": 0.821078431372549,
+      "f1-score": 0.788768472906404,
+      "support": 66.0
+    },
+    "weighted avg": {
+      "precision": 0.8095959595959595,
+      "recall": 0.7575757575757576,
+      "f1-score": 0.7562820321441011,
+      "support": 66.0
+    }
+  },
+  "classes": [
+    "BREATHING_DIFFICULTY",
+    "COMFORT_CHECK",
+    "CONTACT_FAMILY",
+    "DIZZINESS_PRESENCE",
+    "EMOTIONAL_STATE",
+    "FOOD_REQUEST",
+    "GENERAL_NEEDS",
+    "NAUSEA_PRESENCE",
+    "OTHER",
+    "PAIN_CHANGE",
+    "PAIN_DURATION",
+    "PAIN_INTENSITY",
+    "PAIN_LOCATION",
+    "PAIN_PRESENCE",
+    "POSITION_CHANGE",
+    "SLEEP_REQUEST",
+    "TEMPERATURE_FEELING",
+    "TOILET_REQUEST",
+    "UNDERSTANDING",
+    "WATER_REQUEST"
+  ],
+  "matrix": [
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "brier": 0.2998714815184124,
+  "ece": 0.08668402514209521,
+  "reliability": [
+    {
+      "lower": 0.2,
+      "n": 3,
+      "confidence": 0.24650321907191539,
+      "accuracy": 0.3333333333333333
+    },
+    {
+      "lower": 0.3,
+      "n": 5,
+      "confidence": 0.37485985464861277,
+      "accuracy": 0.4
+    },
+    {
+      "lower": 0.4,
+      "n": 7,
+      "confidence": 0.44373895447351297,
+      "accuracy": 0.14285714285714285
+    },
+    {
+      "lower": 0.5,
+      "n": 6,
+      "confidence": 0.5791548982870779,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "lower": 0.6,
+      "n": 5,
+      "confidence": 0.6265177897761368,
+      "accuracy": 0.8
+    },
+    {
+      "lower": 0.7,
+      "n": 9,
+      "confidence": 0.7534006719918421,
+      "accuracy": 0.8888888888888888
+    },
+    {
+      "lower": 0.8,
+      "n": 7,
+      "confidence": 0.8431006419323908,
+      "accuracy": 0.8571428571428571
+    },
+    {
+      "lower": 0.9,
+      "n": 24,
+      "confidence": 0.978391217142543,
+      "accuracy": 1.0
+    }
+  ],
+  "selective": [
+    {
+      "threshold": 0,
+      "coverage": 1.0,
+      "accuracy": 0.7575757575757576
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.8787878787878788,
+      "accuracy": 0.8103448275862069
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.7727272727272727,
+      "accuracy": 0.9019607843137255
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.6060606060606061,
+      "accuracy": 0.95
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.3939393939393939,
+      "accuracy": 1.0
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.30303030303030304,
+      "accuracy": 1.0
+    }
+  ],
+  "errors": {
+    "PAIN_CHANGE -> PAIN_DURATION": 1,
+    "DIZZINESS_PRESENCE -> COMFORT_CHECK": 1,
+    "SLEEP_REQUEST -> PAIN_DURATION": 1,
+    "OTHER -> EMOTIONAL_STATE": 2,
+    "OTHER -> TEMPERATURE_FEELING": 1,
+    "OTHER -> UNDERSTANDING": 2,
+    "OTHER -> POSITION_CHANGE": 1,
+    "OTHER -> FOOD_REQUEST": 1,
+    "BREATHING_DIFFICULTY -> POSITION_CHANGE": 1,
+    "SLEEP_REQUEST -> DIZZINESS_PRESENCE": 1,
+    "EMOTIONAL_STATE -> COMFORT_CHECK": 1,
+    "FOOD_REQUEST -> OTHER": 1,
+    "POSITION_CHANGE -> OTHER": 1,
+    "TOILET_REQUEST -> WATER_REQUEST": 1
+  },
+  "nominal_interval": [
+    0.6363888076622838,
+    0.8546316735018491
+  ],
+  "unscaled_ece": 0.6631350689105149,
+  "unscaled_brier": 0.8698190253911918,
+  "temperature": 0.1088212756518362,
+  "confirmed_only": [
+    {
+      "id": "B-060",
+      "prediction": "OTHER",
+      "runner": "TOILET_REQUEST",
+      "third": "EMOTIONAL_STATE",
+      "margin": 0.17866918637543677,
+      "confidence": 0.7386246751996125,
+      "segments": [],
+      "route": "unsupported",
+      "expected": [
+        "OTHER"
+      ],
+      "expected_route": "unsupported",
+      "correct": true
+    }
+  ],
+  "routes": {
+    "legacy": {
+      "accuracy": 0.36,
+      "checked": 0,
+      "precision": 1.0,
+      "recall": 0.35294117647058826,
+      "f1": 0.5217391304347826,
+      "false_positive": [],
+      "misses": [
+        "B-018",
+        "B-019",
+        "B-020",
+        "B-022",
+        "B-024",
+        "B-027",
+        "B-028",
+        "B-029",
+        "B-030",
+        "B-032",
+        "B-034"
+      ],
+      "exact_sets": 3,
+      "per_intent": {
+        "BREATHING_DIFFICULTY": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "COMFORT_CHECK": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "CONTACT_FAMILY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "DIZZINESS_PRESENCE": {
+          "support": 2,
+          "detected": 0,
+          "predicted": 0
+        },
+        "EMOTIONAL_STATE": {
+          "support": 2,
+          "detected": 0,
+          "predicted": 0
+        },
+        "FOOD_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "GENERAL_NEEDS": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "NAUSEA_PRESENCE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_CHANGE": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "PAIN_DURATION": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "PAIN_INTENSITY": {
+          "support": 2,
+          "detected": 0,
+          "predicted": 0
+        },
+        "PAIN_LOCATION": {
+          "support": 2,
+          "detected": 0,
+          "predicted": 1
+        },
+        "PAIN_PRESENCE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "POSITION_CHANGE": {
+          "support": 2,
+          "detected": 0,
+          "predicted": 0
+        },
+        "SLEEP_REQUEST": {
+          "support": 2,
+          "detected": 0,
+          "predicted": 0
+        },
+        "TEMPERATURE_FEELING": {
+          "support": 2,
+          "detected": 0,
+          "predicted": 0
+        },
+        "TOILET_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "UNDERSTANDING": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "WATER_REQUEST": {
+          "support": 3,
+          "detected": 0,
+          "predicted": 0
+        }
+      },
+      "confirmed_annotation_hits": 1
+    },
+    "segments": {
+      "accuracy": 0.43,
+      "checked": 0,
+      "precision": 1.0,
+      "recall": 0.7647058823529411,
+      "f1": 0.8666666666666667,
+      "false_positive": [],
+      "misses": [
+        "B-019",
+        "B-020",
+        "B-022",
+        "B-028"
+      ],
+      "exact_sets": 9,
+      "per_intent": {
+        "BREATHING_DIFFICULTY": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "COMFORT_CHECK": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "CONTACT_FAMILY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "DIZZINESS_PRESENCE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "EMOTIONAL_STATE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "FOOD_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "GENERAL_NEEDS": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "NAUSEA_PRESENCE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "PAIN_CHANGE": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_DURATION": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "PAIN_INTENSITY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_LOCATION": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 3
+        },
+        "PAIN_PRESENCE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "POSITION_CHANGE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "SLEEP_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "TEMPERATURE_FEELING": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "TOILET_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "UNDERSTANDING": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "WATER_REQUEST": {
+          "support": 3,
+          "detected": 1,
+          "predicted": 1
+        }
+      },
+      "confirmed_annotation_hits": 1
+    },
+    "verify-other": {
+      "accuracy": 0.36,
+      "checked": 12,
+      "precision": 1.0,
+      "recall": 0.7647058823529411,
+      "f1": 0.8666666666666667,
+      "false_positive": [],
+      "misses": [
+        "B-019",
+        "B-020",
+        "B-022",
+        "B-028"
+      ],
+      "exact_sets": 9,
+      "per_intent": {
+        "BREATHING_DIFFICULTY": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "COMFORT_CHECK": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "CONTACT_FAMILY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "DIZZINESS_PRESENCE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "EMOTIONAL_STATE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "FOOD_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "GENERAL_NEEDS": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "NAUSEA_PRESENCE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "PAIN_CHANGE": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_DURATION": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "PAIN_INTENSITY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_LOCATION": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 3
+        },
+        "PAIN_PRESENCE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "POSITION_CHANGE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "SLEEP_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "TEMPERATURE_FEELING": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "TOILET_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "UNDERSTANDING": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "WATER_REQUEST": {
+          "support": 3,
+          "detected": 1,
+          "predicted": 1
+        }
+      },
+      "confirmed_annotation_hits": 0
+    },
+    "confidence": {
+      "accuracy": 0.46,
+      "checked": 0,
+      "precision": 1.0,
+      "recall": 0.7647058823529411,
+      "f1": 0.8666666666666667,
+      "false_positive": [],
+      "misses": [
+        "B-019",
+        "B-020",
+        "B-022",
+        "B-028"
+      ],
+      "exact_sets": 9,
+      "per_intent": {
+        "BREATHING_DIFFICULTY": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "COMFORT_CHECK": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "CONTACT_FAMILY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "DIZZINESS_PRESENCE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "EMOTIONAL_STATE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "FOOD_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "GENERAL_NEEDS": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "NAUSEA_PRESENCE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "PAIN_CHANGE": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_DURATION": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "PAIN_INTENSITY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_LOCATION": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 3
+        },
+        "PAIN_PRESENCE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "POSITION_CHANGE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "SLEEP_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "TEMPERATURE_FEELING": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "TOILET_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "UNDERSTANDING": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "WATER_REQUEST": {
+          "support": 3,
+          "detected": 1,
+          "predicted": 1
+        }
+      },
+      "confirmed_annotation_hits": 1
+    },
+    "selective": {
+      "accuracy": 0.41,
+      "checked": 27,
+      "precision": 1.0,
+      "recall": 0.7647058823529411,
+      "f1": 0.8666666666666667,
+      "false_positive": [],
+      "misses": [
+        "B-019",
+        "B-020",
+        "B-022",
+        "B-028"
+      ],
+      "exact_sets": 9,
+      "per_intent": {
+        "BREATHING_DIFFICULTY": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "COMFORT_CHECK": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "CONTACT_FAMILY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "DIZZINESS_PRESENCE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "EMOTIONAL_STATE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "FOOD_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "GENERAL_NEEDS": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "NAUSEA_PRESENCE": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "PAIN_CHANGE": {
+          "support": 1,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_DURATION": {
+          "support": 1,
+          "detected": 0,
+          "predicted": 0
+        },
+        "PAIN_INTENSITY": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "PAIN_LOCATION": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 3
+        },
+        "PAIN_PRESENCE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "POSITION_CHANGE": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "SLEEP_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "TEMPERATURE_FEELING": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "TOILET_REQUEST": {
+          "support": 2,
+          "detected": 1,
+          "predicted": 1
+        },
+        "UNDERSTANDING": {
+          "support": 2,
+          "detected": 2,
+          "predicted": 2
+        },
+        "WATER_REQUEST": {
+          "support": 3,
+          "detected": 1,
+          "predicted": 1
+        }
+      },
+      "confirmed_annotation_hits": 0
+    }
+  }
+}

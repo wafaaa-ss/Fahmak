@@ -1,0 +1,201 @@
+﻿id,text,intent,dialect,source,group_id,clean_text
+FA-01-01,في إشي بوجعك وإنت مرتاح؟,PAIN_PRESENCE,PS,synthetic,FA-G01-01,في إشي بوجعك وإنت مرتاح؟
+FA-01-02,لما بتلف ع جنبك بتحس بوجع؟,PAIN_PRESENCE,PS,synthetic,FA-G01-02,لما بتلف ع جنبك بتحس بوجع؟
+FA-01-03,هسا في ألم ولا لأ؟,PAIN_PRESENCE,PS,synthetic,FA-G01-03,هسا في ألم ولا لأ؟
+FA-01-04,بتوجعك إيدك لما ترفعها؟,PAIN_PRESENCE,PS,synthetic,FA-G01-04,بتوجعك إيدك لما ترفعها؟
+FA-01-05,حسّيتي بوجع وإنتِ بتقعدي؟,PAIN_PRESENCE,PS,synthetic,FA-G01-05,حسيتي بوجع وإنت بتقعدي؟
+FA-01-06,في محل بجسمك بيوجعك اليوم؟,PAIN_PRESENCE,PS,synthetic,FA-G01-06,في محل بجسمك بيوجعك اليوم؟
+FA-01-07,بتقدر تاخد نفس عميق من غير وجع؟,PAIN_PRESENCE,PS,synthetic,FA-G01-07,بتقدر تاخد نفس عميق من غير وجع؟
+FA-01-08,لما بلمس هون بوجعك؟,PAIN_PRESENCE,PS,synthetic,FA-G01-08,لما بلمس هون بوجعك؟
+FA-01-09,هل تشعر بألم أثناء الحركة؟,PAIN_PRESENCE,MSA,synthetic,FA-G01-09,هل تشعر بألم أثناء الحركة؟
+FA-01-10,هل يؤلمك موضع الجرح؟,PAIN_PRESENCE,MSA,synthetic,FA-G01-10,هل يؤلمك موضع الجرح؟
+FA-02-01,وين مركز الوجع؟,PAIN_LOCATION,PS,synthetic,FA-G02-01,وين مركز الوجع؟
+FA-02-02,بتأشّرلي ع أكتر محل بوجعك؟,PAIN_LOCATION,PS,synthetic,FA-G02-02,بتأشرلي ع أكتر محل بوجعك؟
+FA-02-03,الوجع عاليمين ولا عالشمال؟,PAIN_LOCATION,PS,synthetic,FA-G02-03,الوجع عاليمين ولا عالشمال؟
+FA-02-04,أي رجل فيهن بتوجعك؟,PAIN_LOCATION,PS,synthetic,FA-G02-04,أي رجل فيهن بتوجعك؟
+FA-02-05,من وين ببلّش الوجع بجسمك؟,PAIN_LOCATION,PS,synthetic,FA-G02-05,من وين ببلش الوجع بجسمك؟
+FA-02-06,وين كمان بتحسّي بالألم؟,PAIN_LOCATION,PS,synthetic,FA-G02-06,وين كمان بتحسي بالألم؟
+FA-02-07,الوجع من قدّام ولا من ورا؟,PAIN_LOCATION,PS,synthetic,FA-G02-07,الوجع من قدام ولا من ورا؟
+FA-02-08,وين بالزبط ببطنك بوجعك؟,PAIN_LOCATION,PS,synthetic,FA-G02-08,وين بالزبط ببطنك بوجعك؟
+FA-02-09,في أي جزء من ظهرك تشعر بالألم؟,PAIN_LOCATION,MSA,synthetic,FA-G02-09,في أي جزء من ظهرك تشعر بالألم؟
+FA-02-10,إلى أين يمتد الألم؟,PAIN_LOCATION,MSA,synthetic,FA-G02-10,إلى أين يمتد الألم؟
+FA-03-01,قديش بتعطي الوجع من عشرة؟,PAIN_INTENSITY,PS,synthetic,FA-G03-01,قديش بتعطي الوجع من عشرة؟
+FA-03-02,الوجع خفيف ولا قوي؟,PAIN_INTENSITY,PS,synthetic,FA-G03-02,الوجع خفيف ولا قوي؟
+FA-03-03,بتقدر تتحمّل هالوجع؟,PAIN_INTENSITY,PS,synthetic,FA-G03-03,بتقدر تتحمل هالوجع؟
+FA-03-04,أي وجه من هدول بعبّر عن شدة وجعك؟,PAIN_INTENSITY,PS,synthetic,FA-G03-04,أي وجه من هدول بعبر عن شدة وجعك؟
+FA-03-05,لما بتتحرّكي قديش بقوى عليك الوجع؟,PAIN_INTENSITY,PS,synthetic,FA-G03-05,لما بتتحركي قديش بقوى عليك الوجع؟
+FA-03-06,عالسلّم اللي قدامك وين بتحط الوجع هسا؟,PAIN_INTENSITY,PS,synthetic,FA-G03-06,عالسلم اللي قدامك وين بتحط الوجع هسا؟
+FA-03-07,الوجع قوي لدرجة بمنعك تنام؟,PAIN_INTENSITY,PS,synthetic,FA-G03-07,الوجع قوي لدرجة بمنعك تنام؟
+FA-03-08,كيف بتقيّمي قوة الألم وإنتِ قاعدة؟,PAIN_INTENSITY,PS,synthetic,FA-G03-08,كيف بتقيمي قوة الألم وإنت قاعدة؟
+FA-03-09,ما درجة الألم من صفر إلى عشرة؟,PAIN_INTENSITY,MSA,synthetic,FA-G03-09,ما درجة الألم من صفر إلى عشرة؟
+FA-03-10,هل الألم بسيط أم متوسط أم شديد؟,PAIN_INTENSITY,MSA,synthetic,FA-G03-10,هل الألم بسيط أم متوسط أم شديد؟
+FA-04-01,من إمتى وإنت موجوع؟,PAIN_DURATION,PS,synthetic,FA-G04-01,من إمتى وإنت موجوع؟
+FA-04-02,الوجع بلّش اليوم ولا مبارح؟,PAIN_DURATION,PS,synthetic,FA-G04-02,الوجع بلش اليوم ولا مبارح؟
+FA-04-03,قديش بتضل النوبة معك؟,PAIN_DURATION,PS,synthetic,FA-G04-03,قديش بتضل النوبة معك؟
+FA-04-04,بتتذكّري أي ساعة بلّش الألم؟,PAIN_DURATION,PS,synthetic,FA-G04-04,بتتذكري أي ساعة بلش الألم؟
+FA-04-05,صارلك أكتر من يوم هيك بتتوجع؟,PAIN_DURATION,PS,synthetic,FA-G04-05,صارلك أكتر من يوم هيك بتتوجع؟
+FA-04-06,أول مرة حسّيت بالوجع كانت قبل ما تيجي هون؟,PAIN_DURATION,PS,synthetic,FA-G04-06,أول مرة حسيت بالوجع كانت قبل ما تيجي هون؟
+FA-04-07,كل مرة بوجعك فيها بضل دقايق ولا ساعات؟,PAIN_DURATION,PS,synthetic,FA-G04-07,كل مرة بوجعك فيها بضل دقايق ولا ساعات؟
+FA-04-08,صحيت عالوجع ولا بلّش بعد ما قمت؟,PAIN_DURATION,PS,synthetic,FA-G04-08,صحيت عالوجع ولا بلش بعد ما قمت؟
+FA-04-09,منذ كم يوم تشعر بالألم؟,PAIN_DURATION,MSA,synthetic,FA-G04-09,منذ كم يوم تشعر بالألم؟
+FA-04-10,متى بدأت نوبة الألم الحالية؟,PAIN_DURATION,MSA,synthetic,FA-G04-10,متى بدأت نوبة الألم الحالية؟
+FA-05-01,كيف الوجع مقارنة بالصبح؟,PAIN_CHANGE,PS,synthetic,FA-G05-01,كيف الوجع مقارنة بالصبح؟
+FA-05-02,خفّ عليك الوجع بعد ما غيّرنا القعدة؟,PAIN_CHANGE,PS,synthetic,FA-G05-02,خف عليك الوجع بعد ما غيرنا القعدة؟
+FA-05-03,لسّه الوجع بنفس القوة؟,PAIN_CHANGE,PS,synthetic,FA-G05-03,لسه الوجع بنفس القوة؟
+FA-05-04,عم بزيد الألم مع الوقت؟,PAIN_CHANGE,PS,synthetic,FA-G05-04,عم بزيد الألم مع الوقت؟
+FA-05-05,وجعك اليوم أهون من مبارح؟,PAIN_CHANGE,PS,synthetic,FA-G05-05,وجعك اليوم أهون من مبارح؟
+FA-05-06,من آخر مرة سألتك شو تغيّر بالوجع؟,PAIN_CHANGE,PS,synthetic,FA-G05-06,من آخر مرة سألتك شو تغير بالوجع؟
+FA-05-07,بس تتمدّدي بخف الألم ولا بزيد؟,PAIN_CHANGE,PS,synthetic,FA-G05-07,بس تتمددي بخف الألم ولا بزيد؟
+FA-05-08,رجع الوجع بعد ما راح؟,PAIN_CHANGE,PS,synthetic,FA-G05-08,رجع الوجع بعد ما راح؟
+FA-05-09,هل تحسّن الألم منذ البارحة؟,PAIN_CHANGE,MSA,synthetic,FA-G05-09,هل تحسن الألم منذ البارحة؟
+FA-05-10,هل ازدادت شدة الألم خلال الساعة الماضية؟,PAIN_CHANGE,MSA,synthetic,FA-G05-10,هل ازدادت شدة الألم خلال الساعة الماضية؟
+FA-06-01,حاسس حالك رح تستفرغ؟,NAUSEA_PRESENCE,PS,synthetic,FA-G06-01,حاسس حالك رح تستفرغ؟
+FA-06-02,نفسك قالبة عليك؟,NAUSEA_PRESENCE,PS,synthetic,FA-G06-02,نفسك قالبة عليك؟
+FA-06-03,معدتك مقلوبة هسا؟,NAUSEA_PRESENCE,PS,synthetic,FA-G06-03,معدتك مقلوبة هسا؟
+FA-06-04,لما شمّيتي ريحة الأكل غثّيتي؟,NAUSEA_PRESENCE,PS,synthetic,FA-G06-04,لما شميتي ريحة الأكل غثيتي؟
+FA-06-05,حاسس بلعيان نفس؟,NAUSEA_PRESENCE,PS,synthetic,FA-G06-05,حاسس بلعيان نفس؟
+FA-06-06,بعد ما أكلت حسّيت بدك ترجّع؟,NAUSEA_PRESENCE,PS,synthetic,FA-G06-06,بعد ما أكلت حسيت بدك ترجع؟
+FA-06-07,لسّه في غثيان عندك؟,NAUSEA_PRESENCE,PS,synthetic,FA-G06-07,لسه في غثيان عندك؟
+FA-06-08,بس تقعدي بتحسّي إنك بدك تستفرغي؟,NAUSEA_PRESENCE,PS,synthetic,FA-G06-08,بس تقعدي بتحسي إنك بدك تستفرغي؟
+FA-06-09,هل تشعر برغبة في التقيؤ؟,NAUSEA_PRESENCE,MSA,synthetic,FA-G06-09,هل تشعر برغبة في التقيؤ؟
+FA-06-10,هل لديك غثيان الآن؟,NAUSEA_PRESENCE,MSA,synthetic,FA-G06-10,هل لديك غثيان الآن؟
+FA-07-01,الدنيا بتلف فيك؟,DIZZINESS_PRESENCE,PS,synthetic,FA-G07-01,الدنيا بتلف فيك؟
+FA-07-02,دوّخت بس وقفت؟,DIZZINESS_PRESENCE,PS,synthetic,FA-G07-02,دوخت بس وقفت؟
+FA-07-03,راسك بداور هسا؟,DIZZINESS_PRESENCE,PS,synthetic,FA-G07-03,راسك بداور هسا؟
+FA-07-04,حسّيتي بدوخة لما رفعنا التخت؟,DIZZINESS_PRESENCE,PS,synthetic,FA-G07-04,حسيتي بدوخة لما رفعنا التخت؟
+FA-07-05,وإنت متمدّد كمان بتدوخ؟,DIZZINESS_PRESENCE,PS,synthetic,FA-G07-05,وإنت متمدد كمان بتدوخ؟
+FA-07-06,حاسس الغرفة بتدور حواليك؟,DIZZINESS_PRESENCE,PS,synthetic,FA-G07-06,حاسس الغرفة بتدور حواليك؟
+FA-07-07,بس تلف راسك بتجيك دوخة؟,DIZZINESS_PRESENCE,PS,synthetic,FA-G07-07,بس تلف راسك بتجيك دوخة؟
+FA-07-08,لسّاتك دايخة؟,DIZZINESS_PRESENCE,PS,synthetic,FA-G07-08,لساتك دايخة؟
+FA-07-09,هل تشعر بالدوار وأنت جالس؟,DIZZINESS_PRESENCE,MSA,synthetic,FA-G07-09,هل تشعر بالدوار وأنت جالس؟
+FA-07-10,هل أصابتك دوخة هذا الصباح؟,DIZZINESS_PRESENCE,MSA,synthetic,FA-G07-10,هل أصابتك دوخة هذا الصباح؟
+FA-08-01,عم بتقدر تتنفّس منيح؟,BREATHING_DIFFICULTY,PS,synthetic,FA-G08-01,عم بتقدر تتنفس منيح؟
+FA-08-02,حاسس نفسك ضيّق؟,BREATHING_DIFFICULTY,PS,synthetic,FA-G08-02,حاسس نفسك ضيق؟
+FA-08-03,الهوا بكفّيك وإنت بتتنفّس؟,BREATHING_DIFFICULTY,PS,synthetic,FA-G08-03,الهوا بكفيك وإنت بتتنفس؟
+FA-08-04,بتتعبي عشان تاخدي نفس؟,BREATHING_DIFFICULTY,PS,synthetic,FA-G08-04,بتتعبي عشان تاخدي نفس؟
+FA-08-05,بس تتمدّد بصير صعب عليك تتنفّس؟,BREATHING_DIFFICULTY,PS,synthetic,FA-G08-05,بس تتمدد بصير صعب عليك تتنفس؟
+FA-08-06,بتقدر تاخد نفس كامل؟,BREATHING_DIFFICULTY,PS,synthetic,FA-G08-06,بتقدر تاخد نفس كامل؟
+FA-08-07,نفسك مقطوع وإنت قاعد؟,BREATHING_DIFFICULTY,PS,synthetic,FA-G08-07,نفسك مقطوع وإنت قاعد؟
+FA-08-08,لسّه حاسّة بضيق نفس؟,BREATHING_DIFFICULTY,PS,synthetic,FA-G08-08,لسه حاسة بضيق نفس؟
+FA-08-09,هل تجد صعوبة في التنفس الآن؟,BREATHING_DIFFICULTY,MSA,synthetic,FA-G08-09,هل تجد صعوبة في التنفس الآن؟
+FA-08-10,هل تتنفس بسهولة أثناء الحركة؟,BREATHING_DIFFICULTY,MSA,synthetic,FA-G08-10,هل تتنفس بسهولة أثناء الحركة؟
+FA-09-01,بردان هسا؟,TEMPERATURE_FEELING,PS,synthetic,FA-G09-01,بردان هسا؟
+FA-09-02,حاسّة بالحر تحت الحرام؟,TEMPERATURE_FEELING,PS,synthetic,FA-G09-02,حاسة بالحر تحت الحرام؟
+FA-09-03,الجو هون بارد عليك؟,TEMPERATURE_FEELING,PS,synthetic,FA-G09-03,الجو هون بارد عليك؟
+FA-09-04,كيف حاسس بحرارة الغرفة؟,TEMPERATURE_FEELING,PS,synthetic,FA-G09-04,كيف حاسس بحرارة الغرفة؟
+FA-09-05,حرّان ولا الجو مناسب إلك؟,TEMPERATURE_FEELING,PS,synthetic,FA-G09-05,حران ولا الجو مناسب إلك؟
+FA-09-06,إجريك بردانين؟,TEMPERATURE_FEELING,PS,synthetic,FA-G09-06,إجريك بردانين؟
+FA-09-07,حتى مع الغطا لساتك بتبرد؟,TEMPERATURE_FEELING,PS,synthetic,FA-G09-07,حتى مع الغطا لساتك بتبرد؟
+FA-09-08,حاسّة الدنيا شوب هون؟,TEMPERATURE_FEELING,PS,synthetic,FA-G09-08,حاسة الدنيا شوب هون؟
+FA-09-09,هل تشعر بالبرد أم بالحر؟,TEMPERATURE_FEELING,MSA,synthetic,FA-G09-09,هل تشعر بالبرد أم بالحر؟
+FA-09-10,هل درجة حرارة الغرفة مناسبة لك؟,TEMPERATURE_FEELING,MSA,synthetic,FA-G09-10,هل درجة حرارة الغرفة مناسبة لك؟
+FA-10-01,مرتاح بهالقعدة؟,COMFORT_CHECK,PS,synthetic,FA-G10-01,مرتاح بهالقعدة؟
+FA-10-02,المخدّة مريحتك هيك؟,COMFORT_CHECK,PS,synthetic,FA-G10-02,المخدة مريحتك هيك؟
+FA-10-03,في إشي مضايقك بالتخت؟,COMFORT_CHECK,PS,synthetic,FA-G10-03,في إشي مضايقك بالتخت؟
+FA-10-04,الغطا تقيل عليك؟,COMFORT_CHECK,PS,synthetic,FA-G10-04,الغطا تقيل عليك؟
+FA-10-05,كيف راحتك وإنت ع جنبك؟,COMFORT_CHECK,PS,synthetic,FA-G10-05,كيف راحتك وإنت ع جنبك؟
+FA-10-06,حافّة الكرسي مضايقتك؟,COMFORT_CHECK,PS,synthetic,FA-G10-06,حافة الكرسي مضايقتك؟
+FA-10-07,هيك أريحلك؟,COMFORT_CHECK,PS,synthetic,FA-G10-07,هيك أريحلك؟
+FA-10-08,إيدك مرتاحة ع المخدّة؟,COMFORT_CHECK,PS,synthetic,FA-G10-08,إيدك مرتاحة ع المخدة؟
+FA-10-09,هل وضعك الحالي مريح؟,COMFORT_CHECK,MSA,synthetic,FA-G10-09,هل وضعك الحالي مريح؟
+FA-10-10,هل يزعجك ارتفاع السرير؟,COMFORT_CHECK,MSA,synthetic,FA-G10-10,هل يزعجك ارتفاع السرير؟
+FA-11-01,بدك مي هسا؟,WATER_REQUEST,PS,synthetic,FA-G11-01,بدك مي هسا؟
+FA-11-02,أجيبلك إشي تشربه؟,WATER_REQUEST,PS,synthetic,FA-G11-02,أجيبلك إشي تشربه؟
+FA-11-03,عطشانة؟,WATER_REQUEST,PS,synthetic,FA-G11-03,عطشانة؟
+FA-11-04,أصبّلك كاسة مي؟,WATER_REQUEST,PS,synthetic,FA-G11-04,أصبلك كاسة مي؟
+FA-11-05,حابب تشرب شوي قبل ما نكمّل؟,WATER_REQUEST,PS,synthetic,FA-G11-05,حابب تشرب شوي قبل ما نكمل؟
+FA-11-06,بدّك كمان شوية من المي؟,WATER_REQUEST,PS,synthetic,FA-G11-06,بدك كمان شوية من المي؟
+FA-11-07,أقرّبلك الكاسة عشان تشرب؟,WATER_REQUEST,PS,synthetic,FA-G11-07,أقربلك الكاسة عشان تشرب؟
+FA-11-08,نفسك بشربة مي؟,WATER_REQUEST,PS,synthetic,FA-G11-08,نفسك بشربة مي؟
+FA-11-09,هل ترغب في شرب الماء؟,WATER_REQUEST,MSA,synthetic,FA-G11-09,هل ترغب في شرب الماء؟
+FA-11-10,هل تودّ مشروباً الآن؟,WATER_REQUEST,MSA,synthetic,FA-G11-10,هل تود مشروبا الآن؟
+FA-12-01,جوعان؟,FOOD_REQUEST,PS,synthetic,FA-G12-01,جوعان؟
+FA-12-02,أجيبلك إشي تاكله؟,FOOD_REQUEST,PS,synthetic,FA-G12-02,أجيبلك إشي تاكله؟
+FA-12-03,حابّة تتغدّي هسا؟,FOOD_REQUEST,PS,synthetic,FA-G12-03,حابة تتغدي هسا؟
+FA-12-04,إلك نفس عالأكل؟,FOOD_REQUEST,PS,synthetic,FA-G12-04,إلك نفس عالأكل؟
+FA-12-05,نبلّش بالفطور؟,FOOD_REQUEST,PS,synthetic,FA-G12-05,نبلش بالفطور؟
+FA-12-06,بدّك كمان لقمة؟,FOOD_REQUEST,PS,synthetic,FA-G12-06,بدك كمان لقمة؟
+FA-12-07,بتحب تاكل إشي خفيف؟,FOOD_REQUEST,PS,synthetic,FA-G12-07,بتحب تاكل إشي خفيف؟
+FA-12-08,أقرّبلك صينية الأكل عشان تاكل؟,FOOD_REQUEST,PS,synthetic,FA-G12-08,أقربلك صينية الأكل عشان تاكل؟
+FA-12-09,هل ترغب في تناول العشاء؟,FOOD_REQUEST,MSA,synthetic,FA-G12-09,هل ترغب في تناول العشاء؟
+FA-12-10,هل تشعر بالجوع الآن؟,FOOD_REQUEST,MSA,synthetic,FA-G12-10,هل تشعر بالجوع الآن؟
+FA-13-01,بدك تروح عالحمّام؟,TOILET_REQUEST,PS,synthetic,FA-G13-01,بدك تروح عالحمام؟
+FA-13-02,أساعدك توصل للحمام؟,TOILET_REQUEST,PS,synthetic,FA-G13-02,أساعدك توصل للحمام؟
+FA-13-03,محتاج تتبوّل هسا؟,TOILET_REQUEST,PS,synthetic,FA-G13-03,محتاج تتبول هسا؟
+FA-13-04,أجيبلك المبولة؟,TOILET_REQUEST,PS,synthetic,FA-G13-04,أجيبلك المبولة؟
+FA-13-05,بدّك كرسي الحمّام جنب التخت؟,TOILET_REQUEST,PS,synthetic,FA-G13-05,بدك كرسي الحمام جنب التخت؟
+FA-13-06,حاسّة إنك محتاجة تدخلي الحمّام؟,TOILET_REQUEST,PS,synthetic,FA-G13-06,حاسة إنك محتاجة تدخلي الحمام؟
+FA-13-07,بدك تقضي حاجتك قبل ما تنام؟,TOILET_REQUEST,PS,synthetic,FA-G13-07,بدك تقضي حاجتك قبل ما تنام؟
+FA-13-08,أودّيك عالحمّام قبل ما نطلع؟,TOILET_REQUEST,PS,synthetic,FA-G13-08,أوديك عالحمام قبل ما نطلع؟
+FA-13-09,هل تحتاج إلى استخدام دورة المياه؟,TOILET_REQUEST,MSA,synthetic,FA-G13-09,هل تحتاج إلى استخدام دورة المياه؟
+FA-13-10,هل تريد المساعدة في قضاء حاجتك؟,TOILET_REQUEST,MSA,synthetic,FA-G13-10,هل تريد المساعدة في قضاء حاجتك؟
+FA-14-01,نعسان وحابب تنام؟,SLEEP_REQUEST,PS,synthetic,FA-G14-01,نعسان وحابب تنام؟
+FA-14-02,بدّك تغفي شوي؟,SLEEP_REQUEST,PS,synthetic,FA-G14-02,بدك تغفي شوي؟
+FA-14-03,أتركك تنامي هسا؟,SLEEP_REQUEST,PS,synthetic,FA-G14-03,أتركك تنامي هسا؟
+FA-14-04,ناوي ترجع تنام؟,SLEEP_REQUEST,PS,synthetic,FA-G14-04,ناوي ترجع تنام؟
+FA-14-05,بدّك تاخد غفوة قبل الزيارة؟,SLEEP_REQUEST,PS,synthetic,FA-G14-05,بدك تاخد غفوة قبل الزيارة؟
+FA-14-06,حابّة تنامي لبين ما يرجعوا؟,SLEEP_REQUEST,PS,synthetic,FA-G14-06,حابة تنامي لبين ما يرجعوا؟
+FA-14-07,أعطيك وقت تنام فيه؟,SLEEP_REQUEST,PS,synthetic,FA-G14-07,أعطيك وقت تنام فيه؟
+FA-14-08,إلك نفس تنام شوي بعد الغدا؟,SLEEP_REQUEST,PS,synthetic,FA-G14-08,إلك نفس تنام شوي بعد الغدا؟
+FA-14-09,هل ترغب في النوم الآن؟,SLEEP_REQUEST,MSA,synthetic,FA-G14-09,هل ترغب في النوم الآن؟
+FA-14-10,هل تود أخذ قيلولة قصيرة؟,SLEEP_REQUEST,MSA,synthetic,FA-G14-10,هل تود أخذ قيلولة قصيرة؟
+FA-15-01,أرفعلك راس التخت؟,POSITION_CHANGE,PS,synthetic,FA-G15-01,أرفعلك راس التخت؟
+FA-15-02,بدّك تتقلّب ع جنبك؟,POSITION_CHANGE,PS,synthetic,FA-G15-02,بدك تتقلب ع جنبك؟
+FA-15-03,أساعدك تقعد بدل ما تضل متمدّد؟,POSITION_CHANGE,PS,synthetic,FA-G15-03,أساعدك تقعد بدل ما تضل متمدد؟
+FA-15-04,بدّك نمدّدك شوي؟,POSITION_CHANGE,PS,synthetic,FA-G15-04,بدك نمددك شوي؟
+FA-15-05,نغيّر قعدتك؟,POSITION_CHANGE,PS,synthetic,FA-G15-05,نغير قعدتك؟
+FA-15-06,أرفعلك رجليك ع المخدّة؟,POSITION_CHANGE,PS,synthetic,FA-G15-06,أرفعلك رجليك ع المخدة؟
+FA-15-07,بتحب نرجّعك ع ضهرك؟,POSITION_CHANGE,PS,synthetic,FA-G15-07,بتحب نرجعك ع ضهرك؟
+FA-15-08,بدّك نعدّل وضع إيدك؟,POSITION_CHANGE,PS,synthetic,FA-G15-08,بدك نعدل وضع إيدك؟
+FA-15-09,هل ترغب في تغيير وضعية جسمك؟,POSITION_CHANGE,MSA,synthetic,FA-G15-09,هل ترغب في تغيير وضعية جسمك؟
+FA-15-10,هل أساعدك على الاستلقاء على جانبك الأيسر؟,POSITION_CHANGE,MSA,synthetic,FA-G15-10,هل أساعدك على الاستلقاء على جانبك الأيسر؟
+FA-16-01,بدّك أرنّ ع أهلك؟,CONTACT_FAMILY,PS,synthetic,FA-G16-01,بدك أرن ع أهلك؟
+FA-16-02,أناديلك حدا من العيلة؟,CONTACT_FAMILY,PS,synthetic,FA-G16-02,أناديلك حدا من العيلة؟
+FA-16-03,حابّة تحكي مع بنتك؟,CONTACT_FAMILY,PS,synthetic,FA-G16-03,حابة تحكي مع بنتك؟
+FA-16-04,بدك نطمن أهلك عنك؟,CONTACT_FAMILY,PS,synthetic,FA-G16-04,بدك نطمن أهلك عنك؟
+FA-16-05,أطلب من أخوك ييجي لعندك؟,CONTACT_FAMILY,PS,synthetic,FA-G16-05,أطلب من أخوك ييجي لعندك؟
+FA-16-06,نفتحلك مكالمة فيديو مع ولادك؟,CONTACT_FAMILY,PS,synthetic,FA-G16-06,نفتحلك مكالمة فيديو مع ولادك؟
+FA-16-07,في حدا من قرايبك بدك نحكيله يزورك؟,CONTACT_FAMILY,PS,synthetic,FA-G16-07,في حدا من قرايبك بدك نحكيله يزورك؟
+FA-16-08,أوصّل رسالة منك لأهلك؟,CONTACT_FAMILY,PS,synthetic,FA-G16-08,أوصل رسالة منك لأهلك؟
+FA-16-09,هل ترغب في الاتصال بأحد أفراد أسرتك؟,CONTACT_FAMILY,MSA,synthetic,FA-G16-09,هل ترغب في الاتصال بأحد أفراد أسرتك؟
+FA-16-10,هل تريد أن أطلب من والدتك الحضور؟,CONTACT_FAMILY,MSA,synthetic,FA-G16-10,هل تريد أن أطلب من والدتك الحضور؟
+FA-17-01,كيف نفسيتك اليوم؟,EMOTIONAL_STATE,PS,synthetic,FA-G17-01,كيف نفسيتك اليوم؟
+FA-17-02,في إشي مخوّفك؟,EMOTIONAL_STATE,PS,synthetic,FA-G17-02,في إشي مخوفك؟
+FA-17-03,حاسّة بتوتّر هسا؟,EMOTIONAL_STATE,PS,synthetic,FA-G17-03,حاسة بتوتر هسا؟
+FA-17-04,زعلان من إشي؟,EMOTIONAL_STATE,PS,synthetic,FA-G17-04,زعلان من إشي؟
+FA-17-05,بالك مشغول بإشي مقلقك؟,EMOTIONAL_STATE,PS,synthetic,FA-G17-05,بالك مشغول بإشي مقلقك؟
+FA-17-06,حاسس حالك وحيد هون؟,EMOTIONAL_STATE,PS,synthetic,FA-G17-06,حاسس حالك وحيد هون؟
+FA-17-07,مطمنّة بعد ما حكينا؟,EMOTIONAL_STATE,PS,synthetic,FA-G17-07,مطمنة بعد ما حكينا؟
+FA-17-08,شو الشعور اللي بغلب عليك هالفترة؟,EMOTIONAL_STATE,PS,synthetic,FA-G17-08,شو الشعور اللي بغلب عليك هالفترة؟
+FA-17-09,هل تشعر بالحزن؟,EMOTIONAL_STATE,MSA,synthetic,FA-G17-09,هل تشعر بالحزن؟
+FA-17-10,كيف تصف حالتك النفسية الآن؟,EMOTIONAL_STATE,MSA,synthetic,FA-G17-10,كيف تصف حالتك النفسية الآن؟
+FA-18-01,واضح اللي حكيته؟,UNDERSTANDING,PS,synthetic,FA-G18-01,واضح اللي حكيته؟
+FA-18-02,فهمتي عليّ؟,UNDERSTANDING,PS,synthetic,FA-G18-02,فهمتي علي؟
+FA-18-03,أعيد الشرح عشان توضح الفكرة؟,UNDERSTANDING,PS,synthetic,FA-G18-03,أعيد الشرح عشان توضح الفكرة؟
+FA-18-04,عرفت شو قصدي بالسؤال؟,UNDERSTANDING,PS,synthetic,FA-G18-04,عرفت شو قصدي بالسؤال؟
+FA-18-05,في كلمة مش مفهومة إلك؟,UNDERSTANDING,PS,synthetic,FA-G18-05,في كلمة مش مفهومة إلك؟
+FA-18-06,وصلتك الفكرة من الصور؟,UNDERSTANDING,PS,synthetic,FA-G18-06,وصلتك الفكرة من الصور؟
+FA-18-07,فهمت كيف تختار الجواب؟,UNDERSTANDING,PS,synthetic,FA-G18-07,فهمت كيف تختار الجواب؟
+FA-18-08,بدّك أوضّحلك آخر نقطة؟,UNDERSTANDING,PS,synthetic,FA-G18-08,بدك أوضحلك آخر نقطة؟
+FA-18-09,هل فهمت ما شرحته لك؟,UNDERSTANDING,MSA,synthetic,FA-G18-09,هل فهمت ما شرحته لك؟
+FA-18-10,هل هناك جزء من السؤال يحتاج إلى توضيح؟,UNDERSTANDING,MSA,synthetic,FA-G18-10,هل هناك جزء من السؤال يحتاج إلى توضيح؟
+FA-19-01,شو بدّك هسا؟,GENERAL_NEEDS,PS,synthetic,FA-G19-01,شو بدك هسا؟
+FA-19-02,كيف بقدر أساعدك؟,GENERAL_NEEDS,PS,synthetic,FA-G19-02,كيف بقدر أساعدك؟
+FA-19-03,في إشي ناقصك؟,GENERAL_NEEDS,PS,synthetic,FA-G19-03,في إشي ناقصك؟
+FA-19-04,شو أجيبلك معي لما أرجع؟,GENERAL_NEEDS,PS,synthetic,FA-G19-04,شو أجيبلك معي لما أرجع؟
+FA-19-05,في طلب تاني إلك؟,GENERAL_NEEDS,PS,synthetic,FA-G19-05,في طلب تاني إلك؟
+FA-19-06,شو أهم إشي محتاجه منّي؟,GENERAL_NEEDS,PS,synthetic,FA-G19-06,شو أهم إشي محتاجه مني؟
+FA-19-07,قبل ما أطلع بتلزَمك شغلة؟,GENERAL_NEEDS,PS,synthetic,FA-G19-07,قبل ما أطلع بتلزمك شغلة؟
+FA-19-08,شو بتحب نعمل عشان نساعدك؟,GENERAL_NEEDS,PS,synthetic,FA-G19-08,شو بتحب نعمل عشان نساعدك؟
+FA-19-09,ما الذي تحتاج إليه الآن؟,GENERAL_NEEDS,MSA,synthetic,FA-G19-09,ما الذي تحتاج إليه الآن؟
+FA-19-10,هل هناك أي شيء آخر يمكنني فعله لك؟,GENERAL_NEEDS,MSA,synthetic,FA-G19-10,هل هناك أي شيء آخر يمكنني فعله لك؟
+FA-20-01,أسكّرلك الباب؟,OTHER,PS,synthetic,FA-G20-01,أسكرلك الباب؟
+FA-20-02,بتحب نخفّف الضو؟,OTHER,PS,synthetic,FA-G20-02,بتحب نخفف الضو؟
+FA-20-03,وين حاطط نظّارتك؟,OTHER,PS,synthetic,FA-G20-03,وين حاطط نظارتك؟
+FA-20-04,أجيبلك شاحن التلفون؟,OTHER,PS,synthetic,FA-G20-04,أجيبلك شاحن التلفون؟
+FA-20-05,صوت التلفزيون عالي عليك؟,OTHER,PS,synthetic,FA-G20-05,صوت التلفزيون عالي عليك؟
+FA-20-06,بدّك نسحب الستارة؟,OTHER,PS,synthetic,FA-G20-06,بدك نسحب الستارة؟
+FA-20-07,بتفضّلي نكتبلك بخط أكبر؟,OTHER,PS,synthetic,FA-G20-07,بتفضلي نكتبلك بخط أكبر؟
+FA-20-08,وين بتحب أحط أغراضك؟,OTHER,PS,synthetic,FA-G20-08,وين بتحب أحط أغراضك؟
+FA-20-09,هل تريد معرفة الوقت؟,OTHER,MSA,synthetic,FA-G20-09,هل تريد معرفة الوقت؟
+FA-20-10,هل تفضّل أن أقرأ لك الرسالة بصوت مرتفع؟,OTHER,MSA,synthetic,FA-G20-10,هل تفضل أن أقرأ لك الرسالة بصوت مرتفع؟

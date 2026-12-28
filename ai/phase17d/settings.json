@@ -1,0 +1,19 @@
+{
+  "seed": 1717,
+  "medium": 0.55,
+  "high": 0.85,
+  "margin": 0.09,
+  "models": [
+    ["baseline", "e", "v1", 1, true, 1],
+    ["word", "w", "fold", 1, true, 1],
+    ["char", "c", "fold", 1, true, 1],
+    ["both", "wc", "fold", 1, true, 1],
+    ["logistic", "wc", "fold", 4, false, 1],
+    ["raw", "wc", "raw", 1, true, 1],
+    ["augmented", "wc", "raw", 1, true, 1],
+    ["semantic-word", "ew", "v1", 1, true, 0.4],
+    ["semantic-char", "ec", "v1", 1, true, 0.4],
+    ["hybrid", "ewc", "v1", 1, true, 0.3],
+    ["folded-e5", "e", "fold", 2, false, 1]
+  ]
+}

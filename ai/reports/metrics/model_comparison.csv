@@ -1,0 +1,4 @@
+﻿Model,Training Samples,Accuracy,Macro F1
+Original E5 + SVM,140,0.6,0.5533
+Expanded E5 + SVM,485,0.8,0.8016666666666665
+Expanded E5 + Balanced SVM,485,0.8333333333333334,0.8266666666666665
