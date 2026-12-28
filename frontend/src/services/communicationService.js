@@ -19,6 +19,10 @@ export const localHistory = {
 const base = (import.meta.env?.VITE_API_BASE_URL?.trim() ||
   "http://127.0.0.1:8001/api/v1").replace(/\/$/, "");
 
+export function backendHealth(signal) {
+  return requestJson("/health", { signal }, 5000);
+}
+
 export async function requestJson(path, options = {}, timeout = 90000) {
   if (base !== "http://127.0.0.1:8001/api/v1")
     throw new Error("عنوان خادم فاهمك غير معتمد في هذا العرض المحلي.");
@@ -28,19 +32,22 @@ export async function requestJson(path, options = {}, timeout = 90000) {
   options.signal?.addEventListener("abort", abort, { once: true });
   const timer = setTimeout(abort, timeout);
   try {
-    const response = await fetch(base + path, {
+    const response = await fetch(path === "/health" ? new URL(path, base) : base + path, {
       ...options, signal: controller.signal, credentials: "include",
       cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
     });
     if (!response.ok) {
+      const detail = response.status === 503 ? await response.json().catch(() => null) : null;
       const failure = new Error(({
         403: "تحقّق من صلاحية المراجع واستخدم جلسة منفصلة عن المريض.",
         404: "انتهت المراجعة أو تغيّرت جلسة المتصفح.",
         409: "انتهت صلاحية المسودة أو استُخدمت. ابدأ من جديد.",
         413: "حجم التسجيل أكبر من المسموح.",
         422: "تعذّر قبول البيانات. تأكد من النص أو من وضوح التسجيل ومدته.",
-        429: "بلغت الخدمة حدّ Azure المؤقت. احتُسبت المحاولة من الميزانية المحلية. لم نُعِد الإرسال تلقائيًا.",
-        503: "إحدى خدمات المعالجة غير متاحة حاليًا.",
+        429: "بلغت الخدمة حدّ الطلبات المؤقت. احتُسبت المحاولة من الميزانية المحلية. لم نُعِد الإرسال تلقائيًا.",
+        503: detail?.reason === "classifier_unavailable"
+          ? "تعذّر تشغيل مصنّف الأسئلة. لم تُعتمد أي خيارات."
+          : "إحدى خدمات المعالجة غير متاحة حاليًا.",
         504: "انتهت مهلة المعالجة. لم تُعتمد إجابة.",
       })[response.status] || "تعذّر إكمال الطلب.");
       failure.status = response.status;

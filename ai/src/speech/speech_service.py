@@ -104,10 +104,26 @@ class SpeechService:
 
     def transcribe_raw(self, audio_path):
         path = Path(audio_path).resolve()
-        pcm = decode_audio(path)
+        # Browser recordings are already mono PCM16. Preserve the general decoder
+        # for other rates, containers and channel layouts.
+        import wave
+        if path.suffix.lower() == ".wav":
+            with wave.open(str(path), "rb") as f:
+                if (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (1, 2, 16000):
+                    n = f.getnframes()
+                    if not 0 < n <= 480000:
+                        raise ValueError("Invalid recording length.")
+                    frames = f.readframes(n)
+                    if len(frames) != n * 2:
+                        raise ValueError("Incomplete recording.")
+                    import numpy as np
+                    return self._decode(np.frombuffer(frames, "<i2").astype("float32") / 32768)
+        import numpy as np
+        return self._decode(np.frombuffer(decode_audio(path), "<f4").copy())
+
+    def _decode(self, waveform):
         with self._lock:
             self._load()
-            waveform = self._np.frombuffer(pcm, dtype="<f4").copy()
             if not self._np.isfinite(waveform).all() or not waveform.any():
                 raise ValueError("Silent or invalid recording.")
             inputs = self._processor(waveform, sampling_rate=16000,

@@ -1,5 +1,7 @@
 # فاهمك | نسخة العرض المحلية
 
+[تشغيل النسخة المدمجة مع التفريغ المباشر وNabra على GPU أو CPU](frontend/README.md)
+
 [نتائج القبول وحدود العرض وخطوات إعادة الفحص](RELEASE_ACCEPTANCE.md)
 
 للتواصل ببيانات اصطناعية فقط. يراجع السائل التفريغ ويختار المريض إجابته بنفسه. تتطلب خيارات GPT موافقة مراجع مستقل قبل عرضها. هذه النسخة غير معتمدة سريريًا.
@@ -29,7 +31,8 @@ if (!(Test-Path "$base\runtime\backend.env")) { Copy-Item backend/.env.example "
 ```powershell
 $base = "$env:LOCALAPPDATA\Fahmak"
 $env:FAHMAK_SCRIPTED_DEMO="0"
-$env:FAHMAK_LOW_MEMORY="1"
+$env:FAHMAK_LOW_MEMORY="0"
+$env:FAHMAK_PRELOAD_SPEECH="1"
 $env:HF_HUB_OFFLINE="1"
 $env:FAHMAK_PROMPT="V2"
 $env:FAHMAK_LLM_REVIEW="0"

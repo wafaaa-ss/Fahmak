@@ -142,7 +142,14 @@ export function CommunicationProvider({ children }) {
         text: message.text,
         options: message.items,
         urgent: Boolean(message.urgent),
-        ...(session && { sessionId: session.id, question: session.question, originalText: session.originalText }),
+        ...(session && {
+          sessionId: session.id,
+          question: session.question,
+          originalText: session.originalText,
+          answerSource: message.items.some(({ id }) => id === "none" || id === "clarify")
+            ? "patient_action"
+            : session.answerSource,
+        }),
       });
       if (session) {
         updateSession(session.id, { status: "confirmed", answer: record });

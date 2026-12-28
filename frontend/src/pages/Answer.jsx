@@ -1,5 +1,6 @@
 import { useChoiceLimit } from "../context/useChoiceLimit.js";
 import { useArabicPresentation } from "../context/useArabicPresentation.js";
+import { needsById } from "../data/communication.js";
 import { answers } from "../data/guidance.js";
 import * as React from "react";
 import { Navigate, useNavigate, useLocation } from "react-router";
@@ -64,23 +65,52 @@ function AnswerChoices({ session, onRevise }) {
   const [selected, setSelected] = React.useState(restored?.items ?? []);
   const [selectionRevision, setSelectionRevision] = React.useState(0);
   const [requestedPage, setPage] = React.useState(restored?.restoreDetails?.page ?? 0);
-  const choices = session.options;
-  const present = useArabicPresentation([session.question, ...choices.map(item => item.label)]);
+  const isFallback = ({ id }) => id === "none" || id === "clarify";
+  // Local communication actions are mutually exclusive with authorized answers.
+  const fallbacks = [needsById.none, needsById.clarify];
+  const ordinaryOptions = session.options;
+  const bothOption = session.both && {
+    id: "__both",
+    label: "الثِّنَيْن مَع بَعْضْ",
+    request: ordinaryOptions
+      .map(({ request, label }) => request || label)
+      .join("، و"),
+    icon: "Plus",
+    combinedItems: ordinaryOptions,
+  };
+  const choices = bothOption
+    ? [...ordinaryOptions, bothOption]
+    : ordinaryOptions;
+  const present = useArabicPresentation([
+    session.question,
+    ...[...choices, ...fallbacks].flatMap(({ label, request }) => [
+      label,
+      request,
+    ]),
+  ]);
   const question = present(session.question);
   const pageSize = useChoiceLimit(prefs);
   const pageCount = Math.ceil(choices.length / pageSize);
   const page = Math.min(requestedPage, Math.max(0, pageCount - 1));
   const pageOptions = choices.slice(page * pageSize, (page + 1) * pageSize);
-  const isSelected = (option) => selected.some(({ id }) => id === option.id);
+  const scanOptions = [...choices, ...fallbacks];
+  const hasBoth = (items) =>
+    ordinaryOptions.every((option) => items.some(({ id }) => id === option.id));
+  const isSelected = (option) =>
+    option.id === "__both"
+      ? hasBoth(selected)
+      : selected.some(({ id }) => id === option.id);
 
   function toggleOption(option) {
     setSelectionRevision((revision) => revision + 1);
     setSelected((current) => {
+      if (option.id === "__both")
+        return hasBoth(current) ? [] : ordinaryOptions;
       if (current.some(({ id }) => id === option.id)) {
         return current.filter(({ id }) => id !== option.id);
       }
-      if (!session.multi) return [option];
-      return [...current, option];
+      if (!session.multi || isFallback(option)) return [option];
+      return [...current.filter((item) => !isFallback(item)), option];
     });
   }
   function reviewAnswer() {
@@ -94,13 +124,7 @@ function AnswerChoices({ session, onRevise }) {
       restoreDetails: { page },
     });
   }
-  function requestClarification() {
-    onRevise();
-    updateSession(session.id, { status: "cancelled" });
-    setActiveId(null);
-    setDraft(current => current?.sessionId === session.id ? null : current);
-    navigate("/patient/ask", { replace: true, state: { reviseSessionId: session.id } });
-  }
+  const needsClarification = selected.some((H) => H.id === "clarify");
   return (
     <>
       <ProgressIndicator current={1} total={2} label="جَوابَك عَلى السُّؤال" />
@@ -111,14 +135,31 @@ function AnswerChoices({ session, onRevise }) {
             {" السُّؤال المُوَجَّه لَك"}
           </span>
           <h1>{question.displayText}</h1>
+          <small className="question-demo-label">
+            {session.answerSource === "human_approved"
+              ? "خِيارات مُوَلَّدَة راجَعَها مُراجِع"
+              : "خِيارات مِن المَكْتَبَة"}
+          </small>
         </div>
-        <AudioButton text={session.question} spoken={question} />
+        <AudioButton text={question.originalText} spoken={question} />
       </div>
       <GuidanceBubble
-        mood={selected.length ? "help" : "listen"}
+        mood={
+          needsClarification ? "reassure" : selected.length ? "help" : "listen"
+        }
         revision={selectionRevision}
-        text={selected.length ? answers.confirm : answers.choose}
-        sub={session.multi ? answers.multiple : answers.single}
+        text={
+          needsClarification
+            ? answers.clarify
+            : selected.length
+              ? answers.confirm
+              : answers.choose
+        }
+        sub={
+          session.multi
+            ? answers.multiple
+            : answers.single
+        }
       />
       {prefs.single ? (
         <SingleSwitchScanner
@@ -133,20 +174,20 @@ function AnswerChoices({ session, onRevise }) {
                   },
                 ]
               : []),
-            ...choices,
-            { id: "__clarify", label: "اطلب توضيحًا", icon: "HelpCircle" },
+            ...scanOptions,
             {
               id: "__home",
               label: "الرَّئِيسِيَّة",
               icon: "House",
             },
           ]}
-          onSelect={item => {
-            if (item.id === "__review") return reviewAnswer();
-            if (item.id === "__clarify") return requestClarification();
-            if (item.id === "__home") return navigate("/patient/home");
-            toggleOption(item);
-          }}
+          onSelect={(H) =>
+            H.id === "__review"
+              ? reviewAnswer()
+              : H.id === "__home"
+                ? navigate("/patient/home")
+                : toggleOption(H)
+          }
         />
       ) : (
         <>
@@ -172,7 +213,7 @@ function AnswerChoices({ session, onRevise }) {
                 السّابِق
               </Button>
               <span aria-live="polite">
-                {page + 1} من {pageCount}
+                {page + 1} مِن {pageCount}
               </span>
               <Button
                 icon="ChevronLeft"
@@ -184,20 +225,38 @@ function AnswerChoices({ session, onRevise }) {
               </Button>
             </div>
           )}
-
+          <div className="special-options">
+            {fallbacks.map((H) => (
+              <ChoiceCard
+                item={H}
+                present={present}
+                selected={selected.some((ue) => ue.id === H.id)}
+                onSelect={() => toggleOption(H)}
+                key={H.id}
+              />
+            ))}
+          </div>
         </>
       )}
       <div className="row wrap question-controls">
         <button
           className="text-btn"
-          onClick={requestClarification}
+          onClick={() => {
+            onRevise();
+            updateSession(session.id, { status: "cancelled" });
+            setActiveId(null);
+            setDraft((draft) =>
+              draft?.sessionId === session.id ? null : draft,
+            );
+            navigate("/patient/ask", { replace: true });
+          }}
         >
-          {"لا أريد الإجابة / اطلب توضيحًا"}
+          {"سُؤال جَدِيد"}
         </button>
       </div>
       <MessageComposer
-        present={present}
         items={selected}
+        present={present}
         remove={toggleOption}
         action={reviewAnswer}
         label="راجِع جَوابِي"

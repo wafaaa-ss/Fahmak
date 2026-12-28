@@ -4576,7 +4576,7 @@ body .choice .choice-main:focus-visible {
 .transcript-original p { white-space: pre-wrap; }
 
 /* Fit approved response markers to narrow cards at large zoom. */
-.answer-grid .choice-main .picture {
+.answer-grid .choice-main .picture:has(.response-symbol) {
   max-width: 100%;
   height: auto;
   aspect-ratio: 1;

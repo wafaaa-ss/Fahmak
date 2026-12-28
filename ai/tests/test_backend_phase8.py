@@ -311,3 +311,28 @@ def test_no_unsafe_polar_match(api, text):
     result = client.post(URL, json=dict(question=text, confirmed=True)).json()
     assert not result["allow_response_options"] and not result["options"]
     factory.assert_not_called()
+
+
+def test_preview_has_no_review_authority(api, monkeypatch):
+    client, classify, factory = api
+    monkeypatch.setattr(main, "ADAPTER", MagicMock())
+    monkeypatch.setattr(runtime, "LOW_MEMORY", False)
+    decoder = MagicMock(return_value=WATER)
+    monkeypatch.setattr(main.speech, "transcribe_raw", decoder)
+    for seconds in (2, 11):
+        recording = BytesIO()
+        with wave.open(recording, "wb") as wav:
+            wav.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+            wav.writeframes(b"\x01\x00" * 16000 * seconds)
+        response = client.post("/api/v1/transcribe/preview",
+                               files={"audio": ("window.wav", recording.getvalue())})
+        if seconds == 2:
+            assert response.json() == {"text": WATER}
+            assert response.headers["cache-control"] == "no-store"
+        else:
+            assert response.status_code == 422
+        assert "set-cookie" not in response.headers
+        assert not main.pending
+    decoder.assert_called_once()
+    classify.assert_not_called()
+    factory.assert_not_called()

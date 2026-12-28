@@ -25,7 +25,7 @@ function Pictogram({ item, size = "normal" }) {
         ))}
       </div>
     );
-  let r = pictograms[item.id];
+  const r = pictograms[item.pictureId ?? item.id];
   return (
     <div
       className={

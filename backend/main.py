@@ -11,6 +11,7 @@ from typing import Literal
 import time
 import wave
 
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, UploadFile, Cookie, Response, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,7 +33,14 @@ REVIEW = (not FIXTURES and os.getenv("FAHMAK_LLM_REVIEW") == "1"
           and reviews.configured and AZURE_PRESENT and os.getenv("FAHMAK_PROMPT", "V2") in ("V2", "V3"))
 ADAPTER = Path(os.getenv("FAHMAK_WHISPER_ADAPTER", str(DEFAULT_ADAPTER)))
 speech = SpeechService(adapter_path=ADAPTER, local_files_only=True)
-app = FastAPI(title="Fahmak synthetic MVP", version="1.0")
+@asynccontextmanager
+async def lifespan(app):
+    if os.getenv("FAHMAK_PRELOAD_SPEECH") == "1" and not runtime.LOW_MEMORY and not FIXTURES:
+        speech.load()
+    yield
+
+
+app = FastAPI(lifespan=lifespan, title="Fahmak synthetic MVP", version="1.0")
 app.include_router(reviews.router)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_credentials=True, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
@@ -100,7 +108,7 @@ def health():
     capacity = reviews.available()
     return dict(status="ok", mode="scripted" if FIXTURES else "classifier",
                 **runtime.inventory(speech, ADAPTER),
-                process_available=True, azure_config_present=AZURE_PRESENT,
+                speech_device=getattr(speech, "device", None), process_available=True, azure_config_present=AZURE_PRESENT,
                 azure_connectivity="unverified",
                 review_configured=reviews.configured,
                 review_available=capacity,
@@ -115,6 +123,17 @@ def health():
 @app.post("/api/v1/transcribe", response_model=Transcript,
           responses={503: {"model": Reply}, 422: {"model": Reply}})
 def transcribe(audio: UploadFile, response: Response):
+    return decode_upload(audio, response, preview=False)
+
+
+@app.post("/api/v1/transcribe/preview")
+def preview_audio(audio: UploadFile, response: Response):
+    # Hypotheses have no owner cookie, draft ID or path to approval.
+    response.headers["Cache-Control"] = "no-store"
+    return decode_upload(audio, response, preview=True)
+
+
+def decode_upload(audio, response, *, preview):
     if not (ADAPTER / "adapter_model.safetensors").is_file():
         return failure("speech_unavailable")
     try:
@@ -137,6 +156,12 @@ def transcribe(audio: UploadFile, response: Response):
             with wave.open(str(path), "wb") as clean:
                 clean.setparams(params)
                 clean.writeframes(frames)
+            if preview:
+                if params.nframes > 10 * params.framerate:
+                    return failure("invalid_audio", 422)
+                if runtime.LOW_MEMORY:
+                    return failure("speech_unavailable")
+                return {"text": speech.transcribe_raw(path)}
             draft = runtime.transcribe(speech, path)
     except (wave.Error, EOFError):
         return failure("invalid_audio", 422)

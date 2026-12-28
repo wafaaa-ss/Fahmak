@@ -1,13 +1,16 @@
+import { capture } from "../../services/liveAudio.js";
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "../common/Feedback.jsx";
 import { ShamsMascot } from "../common/ShamsMascot.jsx";
 import { Button } from "../common/Buttons.jsx";
 
-export function VoiceRecorder({ onAudio, onClose }) {
+export function VoiceRecorder({ onAudio, onClose, status, children }) {
+  const [live, setLive] = useState({ text: "", stable: "" });
   const [phase, setPhase] = useState("idle");
   const [seconds, setSeconds] = useState(0);
   const [error, setError] = useState("");
   const current = useRef(null);
+  const upload = useRef(null);
   const recording = phase === "recording";
   const starting = phase === "starting";
   const processing = phase === "processing";
@@ -18,6 +21,9 @@ export function VoiceRecorder({ onAudio, onClose }) {
     const session = current.current;
     current.current = null;
     clearInterval(session?.timer);
+    clearTimeout(session?.timeout);
+    session?.cancel?.();
+    session?.context?.close();
     session?.stream?.getTracks().forEach(track => track.stop());
   }
 
@@ -25,6 +31,7 @@ export function VoiceRecorder({ onAudio, onClose }) {
     if (current.current) return;
     setError("");
     setSeconds(0);
+    setLive({ text: "", stable: "" });
     setPhase("starting");
     const session = {};
     current.current = session;
@@ -35,22 +42,32 @@ export function VoiceRecorder({ onAudio, onClose }) {
         return;
       }
       session.stream = stream;
-      const recorder = new MediaRecorder(stream);
-      session.recorder = recorder;
-      const chunks = [];
-      recorder.ondataavailable = event => chunks.push(event.data);
-      recorder.onerror = () => {
+      const context = new AudioContext({ sampleRate: 16000 });
+      session.context = context;
+      await context.resume();
+      await context.audioWorklet.addModule("/voice-capture.js");
+      if (current.current !== session) return;
+      if (context.sampleRate !== 16000) throw new Error("Unsupported sample rate");
+      session.node = new AudioWorkletNode(context, "voice-capture", { channelCount: 1, channelCountMode: "explicit" });
+      const fail = message => {
         if (current.current !== session) return;
         release();
+        setLive({ text: "", stable: "" });
         setPhase("idle");
-        setError("تعذّر تسجيل الصوت. ارفع ملفًا أو اكتب السؤال.");
+        setError(typeof message === "string" ? message : "تعذّر تسجيل الصوت. أعد المحاولة أو اكتب السؤال.");
       };
-      recorder.onstop = () => {
+      session.node.onprocessorerror = fail;
+      stream.getAudioTracks()[0].onended = fail;
+      capture(session, value => {
+        setLive(value);
+        setError("");
+      }, () => setError("تعذّر تحديث النص. راجعه عند الانتهاء."), wav => {
         if (current.current !== session) return;
         release();
-        onAudio(new Blob(chunks, { type: recorder.mimeType }), true);
-      };
-      recorder.start();
+        onAudio(wav, true, session.visible);
+      });
+      session.fail = fail;
+      context.createMediaStreamSource(stream).connect(session.node).connect(context.destination);
       setPhase("recording");
       const started = performance.now();
       session.timer = setInterval(() => {
@@ -67,12 +84,15 @@ export function VoiceRecorder({ onAudio, onClose }) {
     }
   }
 
-  function stop() {
+  function stop(visible = "") {
     const session = current.current;
-    if (session?.recorder?.state !== "recording") return;
+    if (!session?.node || session.stopping) return;
+    session.stopping = true;
+    session.visible = visible;
     clearInterval(session.timer);
     setPhase("processing");
-    session.recorder.stop();
+    session.timeout = setTimeout(session.fail, 2000);
+    session.node.port.postMessage("finish");
   }
 
   function close() {
@@ -82,7 +102,7 @@ export function VoiceRecorder({ onAudio, onClose }) {
 
   return (
     <Dialog title="سَجِّل سُؤالًا لِلْمَرِيض" onClose={close}>
-      <div className="record-stage">
+      {children || <div className="record-stage">
         <ShamsMascot
           mood={recording ? "listen" : processing ? "think" : "wait"}
           className="record-bird"
@@ -91,7 +111,7 @@ export function VoiceRecorder({ onAudio, onClose }) {
           {recording
             ? "أَنا سامِعَك…"
             : processing
-              ? "جارِي تَحْوِيل السُّؤال…"
+              ? status || "جارٍ تجهيز السؤال…"
               : "سَجِّل السُّؤال اللِّي بِدَّك المَرِيض يُجِيب عَلَيْه."}
         </h2>
         {recording && (
@@ -111,9 +131,11 @@ export function VoiceRecorder({ onAudio, onClose }) {
           00:{String(seconds).padStart(2, "0")}
         </div>
         
+        {live.text && <p dir="rtl" aria-live="polite"><strong>{live.stable}</strong>{live.text.slice(live.stable.length)}</p>}
+        {recording && live.text && <Button kind="secondary" onClick={() => stop()}>إيقاف وتعديل النص</Button>}
         {recording ? (
-          <Button kind="danger" icon="Square" onClick={stop}>
-            إِيقاف التَّسْجِيل وَمُراجَعَة النَّصّ
+          <Button kind="danger" icon="Square" onClick={() => stop(error ? "" : live.text)}>
+            {live.text && !error ? "إنهاء وتأكيد النص الظاهر وإرساله" : "إيقاف التسجيل"}
           </Button>
         ) : (
           !processing && (
@@ -129,12 +151,23 @@ export function VoiceRecorder({ onAudio, onClose }) {
             <i />
           </div>
         )}
-      </div>
-      {error && (
+      </div>}
+      {!children && error && (
         <p className="error-box" role="alert">
           {error}
         </p>
       )}
+      {!children && !recording && !processing && !starting && <>
+        <input type="file" hidden accept="audio/*" ref={upload} onChange={event => {
+          const file = event.target.files[0];
+          event.target.value = "";
+          if (file) { setPhase("processing"); onAudio(file); }
+        }} />
+        <Button className="full" kind="secondary" onClick={() => upload.current.click()}>
+          رفع تسجيل صوتي
+        </Button>
+        <p className="sub small">حتى ٣٠ ثانية.</p>
+      </>}
       <Button className="full" kind="secondary" onClick={close}>
         إِلْغاء / كِتابَة السُّؤال
       </Button>

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
 import { guidance } from "../data/guidance.js";
 import { transcribe, reviewTranscript, clarifiedDraft, generate, checkReview, authorizedSession } from "../services/questionService.js";
+import { backendHealth } from "../services/communicationService.js";
 import { toWav } from "../services/audio.js";
 import { PageHeading, Panel } from "../components/common/Feedback.jsx";
 import {
@@ -11,8 +12,9 @@ import {
 } from "../components/common/ShamsMascot.jsx";
 import { Button, AudioButton } from "../components/common/Buttons.jsx";
 import { Icon } from "../components/ui/Icon.jsx";
+import { SingleSwitchScanner } from "../components/accessibility/SingleSwitchScanner.jsx";
 import { VoiceRecorder } from "../components/communication/VoiceRecorder.jsx";
-const examples = ["بدك تشرب مي؟", "وين بتحس بوجع؟", "بدك مي باردة ولا عادية؟"];
+import { exampleQuestions } from "../data/communication.js";
 
 function pause(signal) {
   return new Promise((resolve, reject) => {
@@ -26,18 +28,15 @@ function pause(signal) {
 }
 
 function RequestBudget({ phase }) {
-  const [remaining, setRemaining] = React.useState(null);
+  const [health, setHealth] = React.useState(null);
   React.useEffect(() => {
     const controller = new AbortController();
     const refresh = async () => {
       try {
-        const response = await fetch("http://127.0.0.1:8001/health", {
-          cache: "no-store", redirect: "error", signal: controller.signal,
-        });
-        const count = response.ok ? (await response.json()).azure_requests_remaining : null;
-        if (!controller.signal.aborted) setRemaining(Number.isInteger(count) ? count : null);
+        const status = await backendHealth(controller.signal);
+        if (!controller.signal.aborted) setHealth(status);
       } catch {
-        if (!controller.signal.aborted) setRemaining(null);
+        if (!controller.signal.aborted) setHealth(null);
       }
     };
     refresh();
@@ -48,9 +47,47 @@ function RequestBudget({ phase }) {
     };
   }, [phase]);
   return <p className="sub" role="status">
-    طلبات GPT المتبقية على الخادم: <strong>{remaining ?? "غير متاح"}</strong>
+    {!health ? "حالة الخادم غير متاحة" : health.mode !== "classifier"
+      ? "الخادم في وضع تجريبي"
+      : health.dynamic_generation === "disabled"
+        ? "توليد الخيارات غير مفعّل"
+        : <>طلبات التوليد المتبقية على الخادم: <strong>{health.azure_requests_remaining}</strong></>}
     {" · "}الردود الجاهزة لا تستهلك طلبات.
   </p>;
+}
+
+// The API also returns clarification_required when it cannot authorize answers.
+const clarificationReasons = new Set([
+  "invalid_input", "invalid_question", "asr_uncertain", "ambiguous_fragment",
+  "multiple_questions", "multiple_topic_cues", "verifier_compound", "verifier_ambiguous",
+  "transcript_review_required", "confirm_or_correct_transcript",
+]);
+
+function NoOptions({ question, onNew }) {
+  const { prefs } = useCommunication();
+  const navigate = useNavigate();
+  const actions = [
+    { id: "home", label: "الرَّئِيسِيَّة", icon: "House", select: () => navigate("/patient/home") },
+    { id: "new", label: "سُؤال آخَرْ", icon: "Plus", select: onNew },
+  ];
+  return <Panel className="center-state">
+    <ShamsMascot mood="clarify" className="center-bird" />
+    <div role="status">
+      <h2>ما فِي خِيارات مُتاحَة حَالِيًّا</h2>
+      <p>تَعَذَّر تَجْهِيز خِيارات مُناسِبَة لِهَذا السُّؤالْ.</p>
+      <p className="sub" dir="auto">{question}</p>
+    </div>
+    {prefs.single ? (
+      <SingleSwitchScanner items={actions} onSelect={action => action.select()} />
+    ) : (
+      <div className="row wrap">
+        {actions.map(action => <Button key={action.id} icon={action.icon} aria-label={action.label}
+          kind={action.id === "home" ? "secondary" : "primary"} onClick={action.select}>
+          {action.id === "new" && action.label}
+        </Button>)}
+      </div>
+    )}
+  </Panel>;
 }
 
 export function Ask() {
@@ -70,10 +107,10 @@ export function Ask() {
   const [reason, setReason] = React.useState("");
   const [pending, setPending] = React.useState(null);
   const request = React.useRef(null);
-  const upload = React.useRef(null);
   React.useEffect(() => () => request.current?.abort(), []);
 
   function abandon() {
+    setShowRecorder(false);
     request.current?.abort();
     request.current = null;
     setPending(null);
@@ -96,6 +133,7 @@ export function Ask() {
       await task(controller.signal);
     } catch (e) {
       if (!controller.signal.aborted) {
+        setShowRecorder(false);
         if (e.status === 404 || e.status === 409) setPending(null);
         if (e.status === 404) {
           setError("انتهت المراجعة أو لم تعد متاحة. ابدأ سؤالًا جديدًا.");
@@ -110,30 +148,41 @@ export function Ask() {
     }
   }
 
-  function receiveAudio(file, recorded = false) {
-    setShowRecorder(false);
+  function receiveAudio(file, recorded = false, visible = "") {
     run(async signal => {
       setPhase("transcribing");
-      const wav = await toWav(file, recorded);
+      const wav = recorded ? file : await toWav(file, false);
       signal.throwIfAborted();
       const result = await transcribe(wav, signal);
       signal.throwIfAborted();
       setDraft(result);
       setRevision(null);
       setQuestion(result.text);
+      if (visible.trim() && visible.length <= 500 && visible === result.raw_text &&
+          visible === result.text && result.decision === "NO_KNOWN_CORRECTION") {
+        await confirmVoice(result, visible, "confirm", signal);
+        return;
+      }
       setPhase("compose");
     });
   }
 
   function reviewAudio(action) {
-    run(async signal => {
-      setPhase("reviewing");
-      const receipt = await reviewTranscript(draft, question, action, signal);
-      signal.throwIfAborted();
-      setDraft(receipt);
+    run(signal => confirmVoice(draft, question, action, signal));
+  }
+
+  async function confirmVoice(source, text, action, signal) {
+    setPhase("reviewing");
+    const receipt = await reviewTranscript(source, text, action, signal);
+    signal.throwIfAborted();
+    setDraft(receipt);
+    if (receipt.review_status === "correction_required") {
+      setRevision(text);
       setPhase("compose");
-      setRevision(receipt.review_status === "correction_required" ? question : null);
-    });
+      return;
+    }
+    setRevision(null);
+    await sendQuestion(text, receipt, null, signal);
   }
 
   function edit(text) {
@@ -145,51 +194,78 @@ export function Ask() {
   function submit(resume = null) {
     const text = draft ? draft.reviewed_text : question;
     if (!text?.trim() || text !== question) return;
-    run(async signal => {
-      let result;
-      let review = resume;
-      if (!review) {
-        setPhase("processing");
+    run(signal => sendQuestion(text, draft, resume, signal));
+  }
+
+  function noOptions() {
+    // Keep the confirmed question for display, never reuse a consumed voice draft.
+    setShowRecorder(false);
+    setDraft(null);
+    setRevision(null);
+    setReason("");
+    setError("");
+    setPending(null);
+    setPhase("noOptions");
+  }
+
+  async function sendQuestion(text, draft, resume, signal) {
+    let result;
+    let review = resume;
+    if (!review) {
+      setPhase("processing");
+      try {
         result = await generate(text, draft, signal);
+      } catch (error) {
+        // Keep invalid requests and expired draft errors separate from generation failures.
+        if (signal.aborted || error.status === 409 || error.status === 422) throw error;
+        return noOptions();
+      }
+      signal.throwIfAborted();
+      if (result?.status === "review_required" && result.reason === "pending_human_review" && result.review_id) {
+        review = { id: result.review_id, until: Date.now() + 600000 };
+        setPending(review);
+      }
+    }
+    if (review) {
+      setShowRecorder(false);
+      setPhase("waiting");
+      while (true) {
+        if (Date.now() >= review.until) {
+          setPending(null);
+          throw new Error("انتهت مدة المراجعة. ابدأ سؤالًا جديدًا.");
+        }
+        await pause(signal);
+        result = await checkReview(review.id, signal);
         signal.throwIfAborted();
-        if (result.status === "review_required" && result.review_id) {
-          review = { id: result.review_id, until: Date.now() + 600000 };
-          setPending(review);
-        }
+        if (result.status !== "review_required") break;
+        if (result.reason !== "pending_human_review" || result.review_id !== review.id) throw new Error("تعذّر مطابقة المراجعة.");
       }
-      if (review) {
-        setPhase("waiting");
-        while (true) {
-          if (Date.now() >= review.until) {
-            setPending(null);
-            throw new Error("انتهت مدة المراجعة. ابدأ سؤالًا جديدًا.");
-          }
-          await pause(signal);
-          result = await checkReview(review.id, signal);
-          signal.throwIfAborted();
-          if (result.status !== "review_required") break;
-          if (result.review_id !== review.id) throw new Error("تعذّر مطابقة المراجعة.");
-        }
-        setPending(null);
-      }
+      setPending(null);
+    }
+    // ScopeVerifier also abstains on wording outside its answer grammar.
+    // An eligibility refusal after exact voice review cannot invalidate that review.
+    if (draft?.reviewed_text === text && result?.status === "clarification_required" &&
+        result.reason === "verifier_ambiguous" && result.failure_stage === "eligibility" &&
+        result.allow_response_options === false) {
+      return noOptions();
+    }
+    if (result?.status === "clarification_required" && clarificationReasons.has(result.reason)) {
       setReason(result.reason);
-      if (result.status === "clarification_required") {
-        setOriginal(first => first || result.original_question || text);
-        setRevision(text);
-        if (draft) {
-          // Option review rejection consumes the voice draft. Start a new text revision.
-          setDraft(result.reason === "review_rejected" ? null : clarifiedDraft(draft, result));
-        }
-        setPhase("clarify");
-        return;
-      }
-      if (result.status === "unsupported" || result.status === "review_required") {
-        setPhase(result.status);
-        return;
-      }
-      const session = createSession({ ...authorizedSession(result, text), originalText: original || text });
-      navigate("/patient/question", { replace: Boolean(previous), state: { sessionId: session.id } });
-    });
+      setOriginal(first => first || result.original_question || text);
+      setRevision(text);
+      if (draft) setDraft(clarifiedDraft(draft, result));
+      setPhase(showRecorder && !review ? "compose" : "clarify");
+      return;
+    }
+    if (result?.status !== "success") return noOptions();
+    let authorized;
+    try {
+      authorized = authorizedSession(result, text, Boolean(review));
+    } catch {
+      return noOptions();
+    }
+    const session = createSession({ ...authorized, originalText: original || text });
+    navigate("/patient/question", { replace: Boolean(previous), state: { sessionId: session.id } });
   }
 
   const reviewed = Boolean(draft && draft.reviewed_text === question);
@@ -197,26 +273,23 @@ export function Ask() {
     if (phase === "compose" && (draft || original)) editor.current?.focus();
   }, [phase, draft, original]);
 
+  if (phase === "noOptions") return <NoOptions question={question} onNew={() => {
+    abandon();
+    navigate("/patient/ask", { replace: true, state: null });
+  }} />;
+
   const busy = {
     reviewing: "جارٍ تسجيل قرارك بشأن النص…",
-    transcribing: "جارٍ تحويل الصوت إلى نص. قد يستغرق تحميل النموذج على الجهاز عدة دقائق.",
-    processing: "جارٍ فهم السؤال وتجهيز الإجابات أو توليدها باستخدام GPT…",
+    transcribing: "جارٍ تجهيز النص…",
+    processing: "جارٍ التحقّق من السؤال والخيارات المتاحة…",
     waiting: "بانتظار مراجعة بشرية. ستظهر الخيارات هنا بعد الموافقة فقط.",
   };
   const messages = {
     clarify: ({
-      verifier_disagreement: "اختلف تحديد معنى السؤال. وضّح المقصود بكلمات أخرى.",
       verifier_ambiguous: "لم نتمكّن من التحقق من هذه الصياغة. وضّح المقصود بسؤال واحد.",
       multiple_questions: "اسأل سؤالًا واحدًا في كل مرة.",
       multiple_topic_cues: "افصل المواضيع واسأل عن كل موضوع لوحده.",
-      review_rejected: "رفض المراجع الخيارات. عدّل السؤال قبل إرساله.",
     })[reason] || "السؤال غير واضح. حدّد المقصود وأعد المحاولة.",
-    unsupported: "لا تتوفر خيارات معتمدة لهذا النوع من الأسئلة. استخدم شاشة احتياجاتي أو تواصل مع الطاقم.",
-    review_required: reason === "budget_exhausted"
-      ? "لم يتبقّ طلب توليد مصرح به. لم يُرسَل السؤال إلى الخدمة."
-      : reason === "generation_disabled"
-      ? "توليد الخيارات غير مفعّل حاليًا. لم يُرسل السؤال للمراجعة."
-      : "المراجعة غير متاحة حاليًا.",
     error,
   };
   const needsEdit = (revision !== null && question.trim() === revision.trim()) ||
@@ -225,42 +298,36 @@ export function Ask() {
 
   return <>
     <PageHeading title="وَجِّه سُؤالًا لِلْمَرِيض"
-      sub="للطاقم أو المرافق • راجع السؤال أولًا، والمريض يختار إجابته بنفسه." back="/patient/home" />
-    <RequestBudget phase={phase} />
-    {(phase === "compose" || phase === "waiting") && <div className="row wrap">
+      sub="لِلطّاقِم أَو المُرافِق: سَجِّل سُؤالًا أَو اُكْتُبُه، وَالمَرِيض بِجاوِب مِن الخِيارات." back="/patient/home" />
+    {phase === "waiting" && <div className="row wrap">
+      <RequestBudget phase={phase} />
       <a className="btn secondary" href="#/staff/reviews" target="_blank" rel="noopener noreferrer">
         فتح شاشة المراجع المخوّل
       </a>
       <span className="sub small">للمراجعة، افتح الرابط في نافذة خاصة منفصلة عن جلسة المريض.</span>
     </div>}
-    {phase === "compose" ? <>
+    {showRecorder ? null : phase === "compose" ? <>
       <GuidanceBubble mood="listen" text={draft ? "هيك كان سؤالك؟" : guidance.ask.text}
         sub={draft ? "اقرأ النص. إذا كان صحيحًا أكّده كما هو، أو صحّحه أولًا." : guidance.ask.sub} />
       <div className="ask-grid">
         <Panel>
-          {!draft && <>
+          {!draft && (
             <Button className="full record-primary" icon="Mic"
               onClick={() => { stopAudio(); setShowRecorder(true); }}>سَجِّل سُؤالًا بِصَوْتِك</Button>
-            <input type="file" hidden accept="audio/*" ref={upload} onChange={event => {
-              const file = event.target.files[0];
-              event.target.value = "";
-              if (file) receiveAudio(file);
-            }} />
-            <Button className="full mt" kind="secondary" onClick={() => upload.current.click()}>رفع تسجيل صوتي</Button>
-            <p className="sub small">حتى ٣٠ ثانية • يُحوَّل الصوت إلى WAV على جهازك.</p>
-          </>}
+          )}
           {original && <div className="transcript-original">
             <strong>السؤال الأصلي قبل التوضيح</strong><p>{original}</p>
           </div>}
           {draft && <div className="transcript-original">
-            <strong>النص الأصلي من Whisper</strong>
+            <strong>النص الأصلي</strong>
             <p>{draft.raw_text || "لم يُلتقط كلام واضح."}</p>
             {draft.decision === "CORRECTION_SUGGESTED" && <p>النص أدناه يتضمّن تصحيحًا مقترحًا. تحقّق منه.</p>}
           </div>}
           <label className="field mt">
             {draft ? "النص بعد المراجعة" : "أَو اُكْتُب السُّؤال"}
             <textarea ref={editor} className="large-input" value={question} maxLength={500}
-              onChange={event => edit(event.target.value)} placeholder="اكتب سؤالًا واضحًا واحدًا…" />
+              onChange={event => edit(event.target.value)} placeholder="مِثال: شُو اللِّي مُضايِقَك هَسَّا؟"
+              aria-label={draft ? "النص بعد المراجعة" : "السُّؤال لِلْمَرِيض"} />
           </label>
           {needsEdit && <p role="alert">عدّل السؤال للتوضيح{draft ? " أو أعد التسجيل" : ""}.</p>}
           {reviewed && <p role="status">راجعت النص. أي تعديل يتطلّب مراجعة جديدة.</p>}
@@ -271,13 +338,13 @@ export function Ask() {
             <Button kind="secondary" onClick={() => reviewAudio("uncertain")}>مش متأكّد</Button>
             <Button kind="danger" onClick={() => reviewAudio("reject")}>أرفض النص</Button>
           </div>}
-          <div className="row wrap mt">
-            {(!draft || reviewed) && <Button className="grow" icon="Check" disabled={invalid}
-              onClick={() => submit()}>{draft ? "أرسل النص المُراجَع وأطلب الخيارات" : "أؤكّد السؤال وأطلب الخيارات"}</Button>}
+          <div className="row wrap">
+            {(!draft || reviewed) && <Button className="grow" icon={draft ? "Check" : "Sparkles"} disabled={invalid}
+              onClick={() => submit()}>{draft ? "أرسل النص المُراجَع وأطلب الخيارات" : "اِعْرِض خِيارات الإِجابَة"}</Button>}
             {question.trim() && <AudioButton text={question} />}
           </div>
           {draft && <Button kind="secondary" className="full mt" onClick={abandon}>تجاهل التسجيل والبدء من جديد</Button>}
-          <p className="sub small"><Icon name="ShieldCheck" size={17} /> للعرض ببيانات اصطناعية فقط. قد يُرسل السؤال المؤهل إلى خدمة خارجية.</p>
+          <p className="sub small"><Icon name="ShieldCheck" size={17} /> بيانات اصطناعية فقط. قد يُرسَل السؤال خارجيًا.</p>
         </Panel>
         <Panel>
           {draft ? <>
@@ -285,11 +352,10 @@ export function Ask() {
             <p>تحقّق من النفي والأسماء ومن يقوم بالفعل. أكّد النص خلال خمس دقائق من التفريغ.</p>
           </> : <>
             <h3>أَمْثِلَة جاهِزَة</h3>
-            <p className="sub">اختر سؤالًا لتعديله قبل تأكيده.</p>
+            <p className="sub">اِخْتَر سُؤالًا لِمُراجَعَتِه قَبْل الإِرْسال.</p>
             <div className="sample-list">
-              {examples.map(q => <button key={q} onClick={() => setQuestion(q)}>{q}<Icon name="MessageCircle" size={17} /></button>)}
+              {exampleQuestions.map(q => <button key={q} onClick={() => { edit(q); editor.current?.focus(); }}>{q}<Icon name="MessageCircle" size={17} /></button>)}
             </div>
-            <p className="sub small">قد يطلب النظام توضيحًا. الخيارات المولّدة تحتاج موافقة المراجع.</p>
           </>}
         </Panel>
       </div>
@@ -314,6 +380,20 @@ export function Ask() {
         <Button kind="secondary" onClick={abandon}>سؤال جديد</Button>
       </Panel>
     )}
-    {showRecorder && <VoiceRecorder onAudio={receiveAudio} onClose={() => setShowRecorder(false)} />}
+    {showRecorder && <VoiceRecorder onAudio={receiveAudio} status={busy[phase]}
+      onClose={() => phase === "compose" && !draft ? setShowRecorder(false) : abandon()}>
+      {phase === "compose" && draft && <>
+        <p role="status">{needsEdit ? "وضّح السؤال بكلمات أخرى قبل الإرسال." :
+          draft.decision === "CORRECTION_SUGGESTED" ? "تحقّق من التصحيح المقترح." : "راجع النص النهائي قبل إرساله."}</p>
+        {draft.raw_text !== question && <p>النص الأصلي: {draft.raw_text}</p>}
+        <textarea ref={editor} className="large-input" value={question} maxLength={500}
+          aria-label="نص السؤال" onChange={event => edit(event.target.value)} />
+        <div className="row wrap">
+          <Button icon="Check" disabled={invalid} onClick={() => reviewAudio("confirm")}>تأكيد وإرسال السؤال</Button>
+          <Button kind="secondary" onClick={() => reviewAudio("uncertain")}>مش متأكّد</Button>
+          <Button kind="danger" onClick={() => reviewAudio("reject")}>أرفض النص</Button>
+        </div>
+      </>}
+    </VoiceRecorder>}
   </>;
 }
