@@ -1,10 +1,13 @@
 """Local, single-worker synthetic demo."""
+from dataclasses import dataclass, replace
 import hashlib
 import os
+import re
 from pathlib import Path
 import secrets
 from tempfile import TemporaryDirectory
 from threading import Lock
+from typing import Literal
 import time
 import wave
 
@@ -12,8 +15,9 @@ from fastapi import FastAPI, UploadFile, Cookie, Response, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
+from ai.src.preprocessing.text_normalizer import normalize_arabic
 from ai.src.speech.semantic_validation import confirm_question
 from ai.src.speech.speech_service import SpeechService, DEFAULT_ADAPTER
 from .policy import Question, Reply, respond, technical
@@ -32,7 +36,19 @@ app = FastAPI(title="Fahmak synthetic MVP", version="1.0")
 app.include_router(reviews.router)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_credentials=True, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
-pending = {}
+
+
+@dataclass(frozen=True)
+class PendingTranscript:
+    expires: float
+    owner: bytes
+    draft: dict
+    reviewed_text: str | None = None
+    revision_required: str | None = None
+    rejected_text: str | None = None
+
+
+pending: dict[str, PendingTranscript] = {}
 lock = Lock()
 
 
@@ -42,6 +58,32 @@ class Transcript(BaseModel):
     text: str
     decision: str
     requires_confirmation: bool = True
+    review_status: Literal["unreviewed"] = "unreviewed"
+
+
+class TranscriptReview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    draft_id: str = Field(pattern=r"^[a-f0-9]{32}$", strict=True)
+    action: Literal["confirm", "uncertain", "reject"]
+    text: str = Field(max_length=500, strict=True)
+
+
+class ReviewReceipt(BaseModel):
+    draft_id: str
+    review_status: Literal["confirmed_unchanged", "confirmed_corrected", "correction_required"]
+    reviewed_text: str | None = None
+
+
+def owned_draft(ident, cookie):
+    # Called under lock, including consumption or rotation.
+    entry = pending.get(ident)
+    if (entry and entry.expires > time.monotonic() and cookie
+            and secrets.compare_digest(entry.owner, hashlib.sha256(cookie.encode()).digest())):
+        return entry
+
+
+def same_words(left, right):
+    return re.findall(r"\w+", normalize_arabic(left)) == re.findall(r"\w+", normalize_arabic(right))
 
 
 def failure(code, status=503):
@@ -103,15 +145,48 @@ def transcribe(audio: UploadFile, response: Response):
     with lock:
         now = time.monotonic()
         for key in list(pending):
-            if pending[key][0] <= now:
+            if pending[key].expires <= now:
                 del pending[key]
         if len(pending) >= 64:
             return failure("busy")
-        pending[ident] = (now + 300, hashlib.sha256(token.encode()).digest(), draft)
+        pending[ident] = PendingTranscript(now + 300, hashlib.sha256(token.encode()).digest(), draft)
     response.set_cookie("fahmak_review", token, httponly=True, samesite="strict", max_age=300)
     response.headers["Cache-Control"] = "no-store"
     return Transcript(draft_id=ident, raw_text=draft["raw_text"], text=draft["text"],
                       decision=draft["decision"])
+
+
+@app.post("/api/v1/transcripts/review", response_model=ReviewReceipt,
+          responses={409: {"model": Reply}, 422: {"model": Reply}})
+def review_transcript(data: TranscriptReview, response: Response,
+                      fahmak_review: str | None = Cookie(default=None)):
+    response.headers["Cache-Control"] = "no-store"
+    with lock:
+        saved = owned_draft(data.draft_id, fahmak_review)
+        if not saved:
+            return failure("invalid_or_expired_draft", 409)
+        draft = saved.draft
+        raw = draft["raw_text"]
+        uncertain = (draft.get("decision") == "CLARIFY" or draft.get("ambiguous")
+                     or draft.get("asr_certain") is False)
+        blocked = [saved.revision_required, saved.rejected_text]
+        if uncertain:
+            blocked.extend([raw, draft.get("text", raw)])
+        if data.action != "confirm":
+            status = "correction_required"
+            updated = replace(saved, reviewed_text=None, rejected_text=data.text)
+        elif not data.text.strip() or any(same_words(data.text, t) for t in blocked if t is not None):
+            status = "correction_required"
+            updated = replace(saved, reviewed_text=None)
+        else:
+            status = "confirmed_unchanged" if data.text == raw else "confirmed_corrected"
+            updated = replace(saved, reviewed_text=data.text)
+
+        # Never extend the recording's lifetime or reuse a previous review ID.
+        del pending[data.draft_id]
+        ident = secrets.token_hex(16)
+        pending[ident] = updated
+        return ReviewReceipt(draft_id=ident, review_status=status, reviewed_text=updated.reviewed_text)
 
 
 @app.post("/api/v1/responses/generate", response_model=Reply,
@@ -121,22 +196,23 @@ def generate(data: Question, response: Response, fahmak_review: str | None = Coo
     response.headers["Cache-Control"] = "no-store"
     if data.draft_id:
         with lock:
-            saved = pending.get(data.draft_id)
-            if (not saved or saved[0] <= time.monotonic() or not fahmak_review
-                    or not secrets.compare_digest(saved[1], hashlib.sha256(fahmak_review.encode()).digest())):
+            saved = owned_draft(data.draft_id, fahmak_review)
+            if not saved:
                 return failure("invalid_or_expired_draft", 409)
-            if len(saved) > 3 and data.question.strip() == saved[3].strip():
-                return Reply(status="clarification_required", reason="revise_question",
-                             original_question=saved[3], draft_id=data.draft_id)
+            if saved.reviewed_text != data.question:
+                pending[data.draft_id] = replace(saved, reviewed_text=None)
+                return Reply(status="clarification_required", reason="transcript_review_required",
+                             original_question=saved.revision_required or saved.draft["raw_text"],
+                             draft_id=data.draft_id)
             try:
-                confirm_question(data.question, data.confirmed, draft=saved[2])
+                confirm_question(data.question, data.confirmed, draft=saved.draft)
             except ValueError:
                 return Reply(status="clarification_required", reason="confirm_or_correct_transcript",
-                             original_question=saved[3] if len(saved) > 3 else saved[2]["raw_text"], draft_id=data.draft_id)
+                             original_question=saved.reviewed_text, draft_id=data.draft_id)
             del pending[data.draft_id]
     try:
         result = respond(data, fixtures=FIXTURES, review_enabled=REVIEW and reviews.available(),
-                         transcript=saved[2] if data.draft_id else None,
+                         reviewed_text=saved.reviewed_text if data.draft_id else None,
                          submit_review=lambda q, d: reviews.submit(q, d, response, fahmak_owner))
     except HTTPException:
         raise
@@ -149,8 +225,8 @@ def generate(data: Question, response: Response, fahmak_review: str | None = Coo
         if data.draft_id:
             # Rotate the consumed identifier without renewing its owner or TTL.
             with lock:
-                if saved[0] <= time.monotonic() or len(pending) >= 64:
+                if saved.expires <= time.monotonic() or len(pending) >= 64:
                     return failure("draft_unavailable", 409)
                 result.draft_id = secrets.token_hex(16)
-                pending[result.draft_id] = (*saved[:3], data.question)
+                pending[result.draft_id] = replace(saved, reviewed_text=None, revision_required=data.question)
     return result

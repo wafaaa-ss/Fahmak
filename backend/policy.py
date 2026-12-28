@@ -78,31 +78,18 @@ def technical(code, stage="validation"):
     return Reply(status="technical_error", reason=code, failure_stage=stage)
 
 
-def transcript_source(question, draft):
-    """Only a substantive edit to both raw and suggested text is user-authored."""
-    def words(text):
-        return re.findall(r"\w+", normalize_arabic(text))
-
-    if draft and draft.get("raw_text") and all(
-        words(question) != words(original)
-        for original in (draft["raw_text"], draft.get("text", draft["raw_text"]))
-    ):
-        return "text", None
-    if not draft or draft.get("decision") == "CLARIFY" or draft.get("ambiguous"):
-        return "asr", False
-    return "asr", draft.get("asr_certain") is True
-
-
-def respond(data, *, fixtures, review_enabled, submit_review=None, transcript=None):
+def respond(data, *, fixtures, review_enabled, submit_review=None, reviewed_text=None):
     if not data.confirmed:
         return Reply(status="review_required", reason="confirm_question")
+    if data.draft_id and reviewed_text != data.question:
+        return Reply(status="clarification_required", reason="transcript_review_required")
     q = normalize_arabic(data.question)
     if not any(c.isalpha() for c in q):
         return Reply(status="clarification_required", reason="invalid_question")
-    source, certainty = transcript_source(data.question, transcript) if data.draft_id else ("text", None)
+    # The owner has explicitly reviewed these words. No ASR quality claim.
     with model_slot():
         decision = route_question(
-            data.question, source=source, asr_certain=certainty,
+            data.question, source="text",
             verifier=ScopeVerifier(), classifier=scripted_candidate if fixtures else None,
         )
     route = decision["route"]
