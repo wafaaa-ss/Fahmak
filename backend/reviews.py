@@ -56,6 +56,12 @@ def purge():
             del queue[ident]
 
 
+def available():
+    with lock:
+        now = time.monotonic()
+        return configured and sum(item.expires > now for item in queue.values()) < 64
+
+
 def submit(question, draft, response, owner):
     if not configured:
         raise HTTPException(503, "review_unavailable")
@@ -107,5 +113,5 @@ def result(review_id: str, response: Response, fahmak_owner: str | None = Cookie
             return Reply(status="success", reason="human_approved", response_type=item.kind,
                          options=list(item.options), allow_response_options=True)
         if item.decision == "reject":
-            return Reply(status="clarification_required", reason="review_rejected")
+            return Reply(status="clarification_required", reason="review_rejected", original_question=item.question)
         return Reply(status="review_required", reason="pending_human_review", review_id=review_id)

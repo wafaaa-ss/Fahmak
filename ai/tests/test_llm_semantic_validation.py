@@ -61,7 +61,7 @@ def offline(monkeypatch):
     monkeypatch.setattr(reviews, "queue", {})
     token = secrets.token_hex(32)
     monkeypatch.setattr(reviews, "key", token)
-    approved_question, intent = next(iter(policy.DYNAMIC.items()))
+    approved_question, intent = "بتحب مي فاترة ولا باردة؟", "WATER_REQUEST"
     question = "  " + approved_question + "  "
     prediction = dict(intent=intent, margin=0.25, route="classifier_candidate")
     monkeypatch.setattr(intent_router, "classify_question", lambda _: prediction)
