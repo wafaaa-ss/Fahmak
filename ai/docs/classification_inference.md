@@ -311,3 +311,56 @@ is supplied explicitly and does not measure transcription quality.
 Verify timeouts, malformed payloads, disagreement, privacy controls, replay
 and stale confirmations in backend integration tests before any rollout.
 Use new independently reviewed data for future validation after changes.
+
+## Phase 17C • Provisional review processing
+
+From ai, use the isolated interpreter and cached weights. Keep both original
+workbooks in outputs/phase17b at the repository root.
+
+```powershell
+$p = "$env:LOCALAPPDATA\Fahmak\venvs\intent-312\Scripts\python.exe"
+$env:HF_HUB_OFFLINE = "1"
+& $p -m scripts.process_routing_review
+& $p -m pytest -p no:cacheprovider tests
+```
+
+The processor checks the original and AI-assisted Review sheets against v0.1
+by ID. It refuses inconsistent source values or authorization and refuses to
+overwrite differing v0.2 or audit files. It writes routing_evaluation_v0.2.csv
+beside v0.1. The review status human_confirmed applies only to the B-060
+annotation. It does not represent runtime patient confirmation. The other
+99 remain pending, including 97 AI approval recommendations. Keep B-030's
+proposed compound label ordering and B-074's wording change separate until
+adjudication. Wording changes require a new version and fresh overlap checks.
+
+Reports under reports/metrics use the routing_17c_ prefix. review_audit.csv
+records all original and proposed values with sources and rationale.
+proposals.csv contains only the two unapplied suggestions. Each version has
+its own results CSV and metrics JSON. comparison.json records both overall
+summaries. Reruns refresh these Phase 17C evaluation outputs. The overlap
+screen excludes both versions of the same cohort and their prediction
+exports. All 100 IDs, texts, groups and input metadata are identical across
+versions. No exact or near-duplicate flags occurred against outside data
+or within the cohort.
+
+B-060 changed from unsupported / OTHER / unsupported to clear /
+GENERAL_NEEDS / confirmed_single per the recorded human decision.
+The new distribution is 18 clear, 17 compound, 17 ambiguous, 16 unsupported,
+16 negated and 16 simulated ASR. The Phase 17B definitions still apply with
+34 expected single routes and 66 other routes. Raw intent scoring still
+covers 66 singly annotated questions.
+
+| Provisional metric | v0.1 | v0.2 |
+| --- | ---: | ---: |
+| Exact routes without verifier | 36/100 | 35/100 |
+| Annotation-informed mock | 84/100 | 83/100 |
+| Always-agree mock | 63/100 | 62/100 |
+| Raw intent accuracy | 50/66 | 49/66 |
+
+The classifier returned OTHER for B-060. The router deferred it before
+invoking any verifier. All 300 paired predictions and routes stayed the
+same. Neither mock measures LLM quality. All 600 outputs required confirmation
+and blocked response options. Before real integration, adjudicate the remaining
+labels independently, clarify the GENERAL_NEEDS boundary, agree on the adapter
+contract and test the actual team verifier on fresh reviewed data. Verify
+timeouts, malformed replies and authenticated confirmation in backend tests.

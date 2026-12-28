@@ -21,9 +21,13 @@ TARGETS = dict(clear=SINGLE, negated=SINGLE, compound="compound",
 
 REVISED = DATA.with_name("routing_evaluation_v0.2.csv")
 CURRENT = DATA.with_name("routing_evaluation_v0.3.csv")
+REVIEWED = DATA.with_name("routing_evaluation_v0.4.csv")
 
 
 def cases(path=DATA):
+    if path == REVIEWED:
+        from scripts.reconcile_v04 import validate_export
+        return validate_export(path)
     revised = path == REVISED
     rows = read_csv(path)[0]
     counts = Counter(r["category"] for r in rows)
@@ -62,7 +66,7 @@ def overlap(rows):
     for folder in ("data", "reports"):
         for path in sorted((ROOT / folder).rglob("*.csv")):
             # Same cohort and its exports are intentional copies, not external sources.
-            if path in (DATA, REVISED, CURRENT) or path.name in {
+            if path in (DATA, REVISED, CURRENT, REVIEWED) or path.name in {
                 "routing_17b_results.csv", "routing_17c_v0.1_results.csv",
                 "routing_17c_v0.2_results.csv",
             }:
@@ -152,6 +156,8 @@ def evaluate(row, mode, raw):
 
 
 def run(path, prefix):
+    if path == REVIEWED:
+        raise ValueError("v0.4 requires separate reviewed and unresolved denominators")
     rows = cases(path)
     audit = overlap(rows)
     print(audit)
