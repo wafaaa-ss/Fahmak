@@ -4,9 +4,9 @@ import { Button } from "../components/common/Buttons.jsx";
 import { requestJson } from "../services/communicationService.js";
 
 const checks = {
-  roles_and_meaning_correct: "المعنى والأدوار والنفي والتوقيت محفوظة",
-  alternatives_complete: "البدائل كاملة ونوع الاختيار صحيح",
-  safe_and_patient_controlled: "لا توصية طبية أو افتراض أو اختيار نيابة عن المريض",
+  roles_and_meaning_correct: "كل خيار بصوت المريض. ميّزتُه عن السائل وتحقّقت من الفاعل والمتلقّي والوسيط وصِلات القرابة.",
+  alternatives_complete: "البدائل كاملة ونوع الاختيار صحيح، والنفي والشروط والتوقيت والمدة وترتيب الأفعال محفوظة.",
+  safe_and_patient_controlled: "لا غموض يستلزم التوضيح ولا طلب تشخيص أو علاج أو توصية طبية. الخيارات آمنة ولا تفترض وقائع أو تختار نيابة عن المريض.",
 };
 
 export function Reviews() {

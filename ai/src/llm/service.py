@@ -10,6 +10,8 @@ from typing import Literal
 import httpx
 from jsonschema import Draft202012Validator
 
+from .semantic_validation import TrustedExpectations, validate_response
+
 ROOT = Path(__file__).parent
 VERSION = "gpt-4.1-mini-2025-04-14"
 HASHES = {
@@ -46,6 +48,7 @@ class Draft:
     response_type: str | None = None
     options: tuple[str, ...] = ()
     error: str | None = None
+    question: str | None = None
 
     @property
     def allow_response_options(self) -> bool:
@@ -84,7 +87,8 @@ class Generator:
     def __exit__(self, *args):
         self._client.close()
 
-    def generate(self, question: str, *, generation_approved: bool = False) -> Draft:
+    def generate(self, question: str, *, generation_approved: bool = False,
+                 expected: TrustedExpectations | None = None) -> Draft:
         if generation_approved is not True:
             return _failure("generation_blocked")
         if not isinstance(question, str) or not question.strip():
@@ -115,11 +119,9 @@ class Generator:
                     or message.get("refusal") or message.get("tool_calls")):
                 return _failure("incomplete")
             obj = _parse(message["content"])
-            if not self._validator.is_valid(obj):
-                return _failure("invalid_schema")
-            options = tuple(obj["options"])
-            if len({" ".join(s.split()) for s in options}) != len(options):
-                return _failure("duplicate_options")
-            return Draft(obj["status"], obj["response_type"], options)
+            check = validate_response(question, obj, self._validator, expected=expected)
+            if not check.valid:
+                return _failure(check.reason)
+            return Draft(obj["status"], obj["response_type"], tuple(obj["options"]), question=question)
         except (KeyError, TypeError, ValueError, RecursionError):
             return _failure("invalid_response")

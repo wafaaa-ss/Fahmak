@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 from ai.src.classification.intent_router import Verdict, route_question
 from ai.src.llm.service import ROOT, Generator
+from ai.src.llm.semantic_validation import validate_response
 from ai.src.preprocessing.text_normalizer import normalize_arabic
 
 SCHEMA = Draft202012Validator(json.loads((ROOT / "schemas/response_schema.json").read_bytes()))
@@ -92,10 +93,13 @@ def respond(data, *, fixtures, review_enabled, submit_review=None):
         return technical("generator_unavailable")
     if draft.status == "technical_error":
         return technical(draft.error)
+    if draft.question != data.question:
+        return technical("draft_question_mismatch")
+    check = validate_response(data.question, dict(
+        status=draft.status, response_type=draft.response_type, options=list(draft.options)
+    ), SCHEMA)
+    if not check.valid:
+        return technical(check.reason)
     if draft.status in ("unsupported", "clarification_required"):
         return Reply(status=draft.status, reason="no_options")
-    if draft.status != "success" or not SCHEMA.is_valid(dict(
-        status=draft.status, response_type=draft.response_type, options=list(draft.options)
-    )):
-        return technical("invalid_draft")
     return submit_review(data.question, draft)
