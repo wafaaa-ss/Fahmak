@@ -1,0 +1,3 @@
+﻿group,version,completed,valid,input_tokens,output_tokens,total_tokens,mean_api_seconds,wait_seconds
+generalization,V2,24,24,19270,1046,20316,1.2877296591249394,336.00370533199884
+generalization,V3,24,24,27646,1080,28726,1.3347482231666277,336.0040514379998

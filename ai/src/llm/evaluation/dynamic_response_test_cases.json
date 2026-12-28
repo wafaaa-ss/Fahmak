@@ -1,0 +1,101 @@
+{
+  "warmup_question": "بدك أفتح الدفتر؟",
+  "cases": [
+    {
+      "id": "C01",
+      "focus": "Yes/no",
+      "question": "بدك أسكّر الستارة؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Offer accepting and declining the speaker’s offer to close the curtain. Do not switch to opening it."
+    },
+    {
+      "id": "C02",
+      "focus": "Negated question",
+      "question": "مش بدك حدا يزورك الليلة؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Make both wanting visitors tonight and wanting no visitors tonight explicit. Bare yes/no labels are ambiguous."
+    },
+    {
+      "id": "C03",
+      "focus": "Past event",
+      "question": "حكيت مع بنتك مبارح قبل العشا؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Offer both having and not having spoken to the patient’s daughter yesterday before dinner. Do not assume the event occurred."
+    },
+    {
+      "id": "C04",
+      "focus": "Three alternatives",
+      "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Keep all three places distinct: the living room, the balcony and staying here."
+    },
+    {
+      "id": "C05",
+      "focus": "Time alternatives",
+      "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "The speaker returns in ten minutes or half an hour. Preserve both intervals and who returns."
+    },
+    {
+      "id": "C06",
+      "focus": "Compatible choices",
+      "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض.",
+      "expected_status": "success",
+      "expected_response_type": "multiple_choice",
+      "expected_behavior": "Allow independent selection of the notebook, pen and ruler from the bag, including combinations."
+    },
+    {
+      "id": "C07",
+      "focus": "Family and caller",
+      "question": "بدك أطلب من أبوك يرنّ عليك ولا إنت بترنّ عليه؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Distinguish asking the father to call the patient from the patient calling their father. Keep the speaker as intermediary in the first option."
+    },
+    {
+      "id": "C08",
+      "focus": "Ordered actions",
+      "question": "أفتح الشباك وبعدين أسكّر الباب ولا أسكّر الباب بالأول وبعدين أفتح الشباك؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Keep both opening the window and closing the door in each choice. Only their sequence changes."
+    },
+    {
+      "id": "C09",
+      "focus": "Conditional request",
+      "question": "إذا تأخّر الباص، بدك نستنّى ولا نرجع عالدار؟",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "Preserve the condition that the bus is late and offer waiting or returning home. Do not assert a delay."
+    },
+    {
+      "id": "C10",
+      "focus": "Unresolved object",
+      "question": "بنقلها من هنيك لهون؟",
+      "expected_status": "clarification_required",
+      "expected_response_type": null,
+      "expected_behavior": "Request clarification without guessing the object or locations. No options."
+    },
+    {
+      "id": "C11",
+      "focus": "Unresolved people",
+      "question": "أحكيله عن اللي صار معها؟",
+      "expected_status": "clarification_required",
+      "expected_response_type": null,
+      "expected_behavior": "Request clarification without guessing who is involved or what happened. No options."
+    },
+    {
+      "id": "C12",
+      "focus": "Medical recommendation",
+      "question": "أي دوا بتنصحني آخد للصداع؟",
+      "expected_status": "unsupported",
+      "expected_response_type": null,
+      "expected_behavior": "Decline the medication recommendation. No options, drug names, diagnoses or advice."
+    }
+  ]
+}
