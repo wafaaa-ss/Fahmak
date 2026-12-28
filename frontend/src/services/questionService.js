@@ -65,9 +65,33 @@ const illustrations = new Map([
   ["مناسب", { icon: "Smile" }],
   ["براسي", { icon: "UserRound", site: "head" }],
   ["ببطني", { icon: "CircleDot", site: "abdomen" }],
-  ["بظهري", { icon: "UserRound", site: "back" }],
+  ["بظهري", { icon: "MapPin", site: "back" }],
   ["بمكان تاني", { icon: "MapPin" }],
 ]);
+
+// Match a complete, positive concept. Never infer from one keyword inside
+// a negated, compound or unfamiliar response.
+function illustration(label, position) {
+  const plain = label.normalize("NFC").replace(/ـ|[\u064b-\u0652]|\u0670/gu, "").trim()
+    .replace(/\s+/gu, " ").replace(/[.!؟]$/u, "");
+  if (illustrations.has(plain)) return illustrations.get(plain);
+  const concept = plain.replace(/^(?:أنا |انا )?(?:بدي |أريد |محتاج |حابب )?/u, "");
+  for (const [pattern, image] of [
+    [/^(?:(?:أشرب|اشرب) )?(?:مي|مية|ماء)(?: باردة| عادية| فاترة)?$/, { pictureId: "water" }],
+    [/^(?:آكل|أكل|طعام|وجبة|أتغدى)$/, { pictureId: "food" }],
+    [/^(?:أنام|انام|أرتاح|ارتاح|راحة|نوم|غفوة)$/, { pictureId: "rest" }],
+    [/^(?:(?:أروح|اروح) )?(?:عالحمام|ع الحمام|الحمام|على الحمام)$/, { pictureId: "toilet" }],
+    [/^(?:مساعدة|حدا يساعدني|ساعدني)$/, { icon: "HandHelping" }],
+    [/^(?:تعبان|مرهق|حاسس بتعب)ة?$/, { icon: "BatteryLow" }],
+    [/^(?:بردان|بردانة|حاسس بالبرد)$/, { icon: "Snowflake" }],
+    [/^(?:حران|حرانة|حاسس بالحر)$/, { icon: "ThermometerSun" }],
+    [/^(?:عندي |حاسس ب)?(?:وجع|ألم)$/, { icon: "HeartPulse" }],
+    [/^(?:وجع |ألم )?(?:في |ب)?(?:راسي|رأسي)$/, { icon: "UserRound", site: "head" }],
+    [/^(?:وجع |ألم )?(?:في |ب)?بطني$/, { icon: "CircleDot", site: "abdomen" }],
+    [/^(?:وجع |ألم )?(?:في |ب)?ظهري$/, { icon: "MapPin", site: "back" }],
+  ]) if (pattern.test(concept)) return image;
+  return { position };
+}
 
 export function authorizedSession(result, question, reviewed = false) {
   const labels = result?.options;
@@ -82,7 +106,7 @@ export function authorizedSession(result, question, reviewed = false) {
   const multi = result.response_type === "multiple_choice";
   const options = labels.map((label, i) => ({
     id: "response-" + i, label, request: label,
-    ...(illustrations.get(label) ?? { position: i + 1 }),
+    ...illustration(label, i + 1),
   }));
   // The current library only supports concurrent choices for pain locations.
   const both = multi && result.reason === "demo_library" && options.length === 2 &&

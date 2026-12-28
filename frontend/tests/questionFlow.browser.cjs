@@ -5,7 +5,7 @@ const { chromium } = require("playwright-core");
 
 const question = "بدك تشرب مي؟";
 const unavailable = "ما فِي خِيارات مُتاحَة حَالِيًّا";
-const ask = "http://127.0.0.1:5173/#/patient/ask";
+const ask = process.env.FAHMAK_TEST_ASK || "http://127.0.0.1:5173/#/patient/ask";
 const receipt = "b".repeat(32);
 const success = { status: "success", reason: "demo_library", allow_response_options: true,
   response_type: "single_choice", options: ["بدي أشرب مي", "ما بدي أشرب مي"] };
@@ -22,18 +22,19 @@ test("question outcomes in the recording dialog", async t => {
     t.after(() => page.close());
     page.setDefaultTimeout(5000);
     const generated = [];
+    const input = reply?.response_type === "multiple_choice" ? "وين بتحس بوجع؟" : question;
     if (single) await page.addInitScript(() => localStorage.setItem("fahmak-access-v11",
       JSON.stringify({ single: true, auditoryScan: true, scanSpeed: 10 })));
-    await page.route("http://127.0.0.1:8001/**", route => {
+    await page.route(/\/(?:api\/v1\/.*|health)$/, route => {
       const path = new URL(route.request().url()).pathname;
       if (path === "/health") return route.fulfill({ json: { status: "ok", mode: "classifier" } });
       if (path.endsWith("/transcribe")) return route.fulfill({ json: {
-        draft_id: "a".repeat(32), text: question, raw_text: question,
+        draft_id: "a".repeat(32), text: input, raw_text: input,
         decision: ambiguous ? "CLARIFY" : "NO_KNOWN_CORRECTION",
         requires_confirmation: true, review_status: "unreviewed",
       } });
       if (path.endsWith("/transcripts/review")) return route.fulfill({ json: {
-        draft_id: receipt, reviewed_text: question, review_status: "confirmed_unchanged",
+        draft_id: receipt, reviewed_text: input, review_status: "confirmed_unchanged",
       } });
       if (path.endsWith("/responses/generate")) {
         generated.push(route.request().postDataJSON());
@@ -55,7 +56,7 @@ test("question outcomes in the recording dialog", async t => {
         page.waitForResponse(r => r.url().endsWith("/responses/generate")),
         confirm.click(),
       ]);
-      assert.deepEqual(generated, [{ question, confirmed: true, draft_id: receipt }]);
+      assert.deepEqual(generated, [{ question: input, confirmed: true, draft_id: receipt }]);
     }
     return page;
   }
@@ -101,6 +102,38 @@ test("question outcomes in the recording dialog", async t => {
   await t.test("authorized library", async t => {
     const page = await open(t, success);
     await page.locator(".answer-grid").waitFor();
+  });
+  const pain = { ...success, response_type: "multiple_choice",
+    options: ["براسي", "ببطني", "بظهري", "بمكان تاني"] };
+  await t.test("multi selection survives review and reaches history", async t => {
+    const page = await open(t, pain);
+    const cards = page.locator(".answer-grid .choice-main");
+    for (const index of [0, 1, 2, 2]) await cards.nth(index).click();
+    assert.equal(await page.locator(".answer-grid [aria-pressed=true]").count(), 2);
+    await page.locator(".composer button").last().click();
+    await page.locator(".confirm-items").waitFor();
+    assert.equal(await page.locator(".confirm-item").count(), 2);
+    await page.locator(".confirm-actions button").first().click();
+    await page.locator(".confirmed").waitFor();
+    await page.goto(ask.replace("/patient/ask", "/patient/history"));
+    assert.match(await page.locator(".history-row").first().innerText(), /براسي، وببطني/);
+  });
+  await t.test("switch bounce, held key and double activation never submit", async t => {
+    const page = await open(t, pain, { single: true });
+    await page.locator(".scan-select").focus();
+    await page.keyboard.down("Space");
+    await page.keyboard.down("Space");
+    await page.keyboard.up("Space");
+    await page.locator(".selected-count").waitFor();
+    await page.keyboard.press("Space");
+    await page.keyboard.press("Space");
+    await page.locator(".selected-count").filter({ hasText: "2" }).waitFor();
+    await page.keyboard.press("Space");
+    await page.waitForTimeout(200);
+    await page.keyboard.press("Space");
+    await page.locator(".confirm-items").waitFor();
+    assert.equal(await page.locator(".confirm-item").count(), 2);
+    assert.equal(await page.locator(".confirmed").count(), 0);
   });
   await t.test("pending approval waits for reviewed options", async t => {
     const page = await open(t, pending);

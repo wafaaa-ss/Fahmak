@@ -9,6 +9,7 @@ const defaultPreferences = {
   single: !1,
   auditoryScan: false,
   scanSpeed: 4,
+  doubleWindow: 550,
   rate: 1,
   reduced: !1,
   mascot: !0,
