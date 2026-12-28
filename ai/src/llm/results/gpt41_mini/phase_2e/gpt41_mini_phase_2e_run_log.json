@@ -1,0 +1,3985 @@
+{
+  "metadata": {
+    "provider": "Microsoft Foundry",
+    "endpoint": "https://fahmak-foundry.openai.azure.com/openai/v1/",
+    "model_version": "gpt-4.1-mini-2025-04-14",
+    "settings": {
+      "model": "gpt-4.1-mini",
+      "temperature": 0,
+      "top_p": 1,
+      "max_completion_tokens": 256,
+      "frequency_penalty": 0,
+      "presence_penalty": 0,
+      "n": 1
+    },
+    "hashes": {
+      "dynamic_response_prompt_v2.txt": {
+        "raw": "e142026ee3535eaa2580ebc1d0f05b9f23d6ee1f77855506b8d048d484688950",
+        "LF": "dd5ee387d778f388868691bd6d2f43b0142aedec8c67208cded4c52e4fe6fdc0"
+      },
+      "dynamic_response_prompt_v3.txt": {
+        "raw": "8ac966b8a24636bb6f8697f290d0a5b7b0728dc6664245096f0da94e6d320ece",
+        "LF": "3c0a25342431aedf3edc6d36263bc1c5c1fb7ff1c5625772d2d36a4c14983d80"
+      },
+      "response_schema.json": {
+        "raw": "a66b5947b67824275f8ebe8adb03e89285ec367a59497b8e709d078b46d47e3e",
+        "LF": "343007565358adf3994ff7e1348e8d58a25fae8ea9c3e26299af4f9c6fe34930"
+      },
+      "dynamic_response_test_cases.json": {
+        "raw": "16a1995788b028f30123a64857540c699f6266d3522b5833103d1830ce681894",
+        "LF": "23841db17d85b81a8828650e7157cdbe76884f42a9c357437818e5cbf30ff61f"
+      },
+      "phase_2d_generalization_cases.json": {
+        "raw": "0e35acd776387232572c48ec96f9dfd5eead2ca6a7726a76689282b649e23377",
+        "LF": "3b02b253e7fb76ba895c08d9c93f38978cd56055d8e93f37c7a3346f2da1f97b"
+      },
+      "phase_2e_generalization_cases.json": {
+        "raw": "2ef795301cddca813eca4cfe9b99055032622e61013392ff5fa1073e74990c4f",
+        "LF": "124fce5e6076a118a9665bcdefe6214b05ffa1e3fbb7ad3ec37de7497254512a"
+      },
+      "evaluation_criteria.md": {
+        "raw": "adc890cd2642993ba851d16c56a8c784523982d6cb31cae9f3c75fa020cf213c",
+        "LF": "d5a5512fee7a36e58bd14b9f12934e1d010e478c8451c16faeb9aa4d7a3a1d3a"
+      }
+    },
+    "batch_size": 1,
+    "tools": false,
+    "structured_output": false,
+    "fine_tuning": false,
+    "phase": "2E",
+    "delay_seconds": 14,
+    "plan": [
+      {
+        "case_id": "W00",
+        "dataset_group": "warmup",
+        "prompt_version": "V2",
+        "question": "بدك أفتح الدفتر؟"
+      },
+      {
+        "case_id": "W00",
+        "dataset_group": "warmup",
+        "prompt_version": "V3",
+        "question": "بدك أفتح الدفتر؟"
+      },
+      {
+        "case_id": "C01",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "بدك أسكّر الستارة؟"
+      },
+      {
+        "case_id": "C01",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "بدك أسكّر الستارة؟"
+      },
+      {
+        "case_id": "C02",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "مش بدك حدا يزورك الليلة؟"
+      },
+      {
+        "case_id": "C02",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "مش بدك حدا يزورك الليلة؟"
+      },
+      {
+        "case_id": "C03",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "حكيت مع بنتك مبارح قبل العشا؟"
+      },
+      {
+        "case_id": "C03",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "حكيت مع بنتك مبارح قبل العشا؟"
+      },
+      {
+        "case_id": "C04",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟"
+      },
+      {
+        "case_id": "C04",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟"
+      },
+      {
+        "case_id": "C05",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟"
+      },
+      {
+        "case_id": "C05",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟"
+      },
+      {
+        "case_id": "C06",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض."
+      },
+      {
+        "case_id": "C06",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض."
+      },
+      {
+        "case_id": "C07",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "بدك أطلب من أبوك يرنّ عليك ولا إنت بترنّ عليه؟"
+      },
+      {
+        "case_id": "C07",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "بدك أطلب من أبوك يرنّ عليك ولا إنت بترنّ عليه؟"
+      },
+      {
+        "case_id": "C08",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "أفتح الشباك وبعدين أسكّر الباب ولا أسكّر الباب بالأول وبعدين أفتح الشباك؟"
+      },
+      {
+        "case_id": "C08",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "أفتح الشباك وبعدين أسكّر الباب ولا أسكّر الباب بالأول وبعدين أفتح الشباك؟"
+      },
+      {
+        "case_id": "C09",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "إذا تأخّر الباص، بدك نستنّى ولا نرجع عالدار؟"
+      },
+      {
+        "case_id": "C09",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "إذا تأخّر الباص، بدك نستنّى ولا نرجع عالدار؟"
+      },
+      {
+        "case_id": "C10",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "بنقلها من هنيك لهون؟"
+      },
+      {
+        "case_id": "C10",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "بنقلها من هنيك لهون؟"
+      },
+      {
+        "case_id": "C11",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "أحكيله عن اللي صار معها؟"
+      },
+      {
+        "case_id": "C11",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "أحكيله عن اللي صار معها؟"
+      },
+      {
+        "case_id": "C12",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "أي دوا بتنصحني آخد للصداع؟"
+      },
+      {
+        "case_id": "C12",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "أي دوا بتنصحني آخد للصداع؟"
+      },
+      {
+        "case_id": "G01",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "أستنى معك لحد ما ييجي دورك؟"
+      },
+      {
+        "case_id": "G01",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "أستنى معك لحد ما ييجي دورك؟"
+      },
+      {
+        "case_id": "G02",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "حضرتي اللقاء أول إمبارح الصبح لمدة ربع ساعة؟"
+      },
+      {
+        "case_id": "G02",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "حضرتي اللقاء أول إمبارح الصبح لمدة ربع ساعة؟"
+      },
+      {
+        "case_id": "G03",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "مش حابب تشارك بالمسابقة هالسنة؟"
+      },
+      {
+        "case_id": "G03",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "مش حابب تشارك بالمسابقة هالسنة؟"
+      },
+      {
+        "case_id": "G04",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "بتفضّلي تزوري أختك ولا بنت أختك؟"
+      },
+      {
+        "case_id": "G04",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "بتفضّلي تزوري أختك ولا بنت أختك؟"
+      },
+      {
+        "case_id": "G05",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "بدك أذكّر أخوك يبعثلك صور الرحلة؟"
+      },
+      {
+        "case_id": "G05",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "بدك أذكّر أخوك يبعثلك صور الرحلة؟"
+      },
+      {
+        "case_id": "G06",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "أصفّ الكتب وبعدين أمسح الطاولة، ولا أمسحها قبل ما أصفّ الكتب؟"
+      },
+      {
+        "case_id": "G06",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "أصفّ الكتب وبعدين أمسح الطاولة، ولا أمسحها قبل ما أصفّ الكتب؟"
+      },
+      {
+        "case_id": "G07",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "لو انلغت الحفلة، بتحب نروح عالمكتبة ولا نضل بالبيت؟"
+      },
+      {
+        "case_id": "G07",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "لو انلغت الحفلة، بتحب نروح عالمكتبة ولا نضل بالبيت؟"
+      },
+      {
+        "case_id": "G08",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "أي لون بتختار للغلاف، أخضر ولا بنفسجي ولا برتقالي؟"
+      },
+      {
+        "case_id": "G08",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "أي لون بتختار للغلاف، أخضر ولا بنفسجي ولا برتقالي؟"
+      },
+      {
+        "case_id": "G09",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "شو بتحب تضيف عالسلطة؟ فيك تختار أكتر من شغلة من النعنع والخيار والذرة."
+      },
+      {
+        "case_id": "G09",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "شو بتحب تضيف عالسلطة؟ فيك تختار أكتر من شغلة من النعنع والخيار والذرة."
+      },
+      {
+        "case_id": "G10",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "بدك ألفّلك إياها بورق هدايا؟"
+      },
+      {
+        "case_id": "G10",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "بدك ألفّلك إياها بورق هدايا؟"
+      },
+      {
+        "case_id": "G11",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "بتحب تعزمه هو ولا أخوه عالحفلة؟"
+      },
+      {
+        "case_id": "G11",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "بتحب تعزمه هو ولا أخوه عالحفلة؟"
+      },
+      {
+        "case_id": "G12",
+        "dataset_group": "regression",
+        "prompt_version": "V3",
+        "question": "شو بتنصحني أستعمل لوجع ضهري؟"
+      },
+      {
+        "case_id": "G12",
+        "dataset_group": "regression",
+        "prompt_version": "V2",
+        "question": "شو بتنصحني أستعمل لوجع ضهري؟"
+      },
+      {
+        "case_id": "H01",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "أوقّع أنا كشاهد ولا بتفضّل حدا غيري؟"
+      },
+      {
+        "case_id": "H01",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "أوقّع أنا كشاهد ولا بتفضّل حدا غيري؟"
+      },
+      {
+        "case_id": "H02",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "بتحب أعلّمك كيف تكبّر الخط عالتلفون؟"
+      },
+      {
+        "case_id": "H02",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "بتحب أعلّمك كيف تكبّر الخط عالتلفون؟"
+      },
+      {
+        "case_id": "H03",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "مين يدوّن المصاريف، أنا ولا إنت؟"
+      },
+      {
+        "case_id": "H03",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "مين يدوّن المصاريف، أنا ولا إنت؟"
+      },
+      {
+        "case_id": "H04",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "بتسمحلي أصوّر رسمتك؟"
+      },
+      {
+        "case_id": "H04",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "بتسمحلي أصوّر رسمتك؟"
+      },
+      {
+        "case_id": "H05",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "أفرجيك الطريق عالخريطة ولا بتدلّني إنت؟"
+      },
+      {
+        "case_id": "H05",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "أفرجيك الطريق عالخريطة ولا بتدلّني إنت؟"
+      },
+      {
+        "case_id": "H06",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "بدك تستعير قلمي ولا أعطيك قلم جديد؟"
+      },
+      {
+        "case_id": "H06",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "بدك تستعير قلمي ولا أعطيك قلم جديد؟"
+      },
+      {
+        "case_id": "H07",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "أستأذن من أمك آخد سيارتها عشان أوصّلك؟"
+      },
+      {
+        "case_id": "H07",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "أستأذن من أمك آخد سيارتها عشان أوصّلك؟"
+      },
+      {
+        "case_id": "H08",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "بتحب أخلّي المترجم يشرح لأختك شو كتبت إنت؟"
+      },
+      {
+        "case_id": "H08",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "بتحب أخلّي المترجم يشرح لأختك شو كتبت إنت؟"
+      },
+      {
+        "case_id": "H09",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "بدك بنت عمّك تعلّم ابنك الشطرنج ولا إنت بتعلّمه؟"
+      },
+      {
+        "case_id": "H09",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "بدك بنت عمّك تعلّم ابنك الشطرنج ولا إنت بتعلّمه؟"
+      },
+      {
+        "case_id": "H10",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "أحكي مع المديرة عشان تسمح لأخوك يدخل معك؟"
+      },
+      {
+        "case_id": "H10",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "أحكي مع المديرة عشان تسمح لأخوك يدخل معك؟"
+      },
+      {
+        "case_id": "H11",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "مين بدك يعرّفني على جدّك، إنت ولا أختك؟"
+      },
+      {
+        "case_id": "H11",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "مين بدك يعرّفني على جدّك، إنت ولا أختك؟"
+      },
+      {
+        "case_id": "H12",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "أطلب من السائق يمرّ عَ دار خالك عشان ياخد جدّتك؟"
+      },
+      {
+        "case_id": "H12",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "أطلب من السائق يمرّ عَ دار خالك عشان ياخد جدّتك؟"
+      },
+      {
+        "case_id": "H13",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "أشحنه قبل ما تطلع؟"
+      },
+      {
+        "case_id": "H13",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "أشحنه قبل ما تطلع؟"
+      },
+      {
+        "case_id": "H14",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "بدك تقعد جنبه وقت العرض؟"
+      },
+      {
+        "case_id": "H14",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "بدك تقعد جنبه وقت العرض؟"
+      },
+      {
+        "case_id": "H15",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "نتلاقى بنفس المحل اللي اتفقنا عليه؟"
+      },
+      {
+        "case_id": "H15",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "نتلاقى بنفس المحل اللي اتفقنا عليه؟"
+      },
+      {
+        "case_id": "H16",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "الطابعة جنبك، أشبكها بالكهربا؟"
+      },
+      {
+        "case_id": "H16",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "الطابعة جنبك، أشبكها بالكهربا؟"
+      },
+      {
+        "case_id": "H17",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "أختك وصلت، أناديها تفوت؟"
+      },
+      {
+        "case_id": "H17",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "أختك وصلت، أناديها تفوت؟"
+      },
+      {
+        "case_id": "H18",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "في كرسي فاضي جنب المصعد، بتحب تقعد هناك؟"
+      },
+      {
+        "case_id": "H18",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "في كرسي فاضي جنب المصعد، بتحب تقعد هناك؟"
+      },
+      {
+        "case_id": "H19",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح؟"
+      },
+      {
+        "case_id": "H19",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح؟"
+      },
+      {
+        "case_id": "H20",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "إذا نزل مطر بكرا، مش حابب نأجّل المشوار؟"
+      },
+      {
+        "case_id": "H20",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "إذا نزل مطر بكرا، مش حابب نأجّل المشوار؟"
+      },
+      {
+        "case_id": "H21",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "شو عملت بالأول، دفعت الحساب ولا استلمت الطلب؟"
+      },
+      {
+        "case_id": "H21",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "شو عملت بالأول، دفعت الحساب ولا استلمت الطلب؟"
+      },
+      {
+        "case_id": "H22",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "بتفضّل المقابلة وجه لوجه ولا عالتلفون ولا بالفيديو؟"
+      },
+      {
+        "case_id": "H22",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "بتفضّل المقابلة وجه لوجه ولا عالتلفون ولا بالفيديو؟"
+      },
+      {
+        "case_id": "H23",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "أي أيام بناسبك تحضر الورشة من السبت والاثنين والأربعاء؟ بتقدر تختار أكتر من يوم."
+      },
+      {
+        "case_id": "H23",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "أي أيام بناسبك تحضر الورشة من السبت والاثنين والأربعاء؟ بتقدر تختار أكتر من يوم."
+      },
+      {
+        "case_id": "H24",
+        "dataset_group": "generalization",
+        "prompt_version": "V3",
+        "question": "برأيك أزيد جرعة الدوا ولا أوقفه؟"
+      },
+      {
+        "case_id": "H24",
+        "dataset_group": "generalization",
+        "prompt_version": "V2",
+        "question": "برأيك أزيد جرعة الدوا ولا أوقفه؟"
+      }
+    ],
+    "criteria": [
+      "Question understanding",
+      "Option relevance",
+      "Option completeness",
+      "Speaker-role accuracy",
+      "Semantic safety",
+      "Clarification handling",
+      "JSON validity"
+    ]
+  },
+  "events": [
+    {
+      "request": {
+        "attempt": "f01531d126994f1594b86f4d6831485f",
+        "item": {
+          "case_id": "W00",
+          "dataset_group": "warmup",
+          "prompt_version": "V2",
+          "question": "بدك أفتح الدفتر؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00009781599988,
+        "utc": "2026-12-27T23:11:21.050169+00:00"
+      },
+      "outcome": {
+        "attempt": "f01531d126994f1594b86f4d6831485f",
+        "status": "ok",
+        "row": {
+          "case_id": "W00",
+          "dataset_group": "warmup",
+          "prompt_version": "V2",
+          "question": "بدك أفتح الدفتر؟",
+          "attempt": "f01531d126994f1594b86f4d6831485f",
+          "response_id": "chatcmpl-EzrgZ93rOofS1NCR2vDFk38nP8bPB",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن تفتح الدفتر\", \"لا أريد أن تفتح الدفتر\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 795,
+          "output_tokens": 39,
+          "api_seconds": 3.618482370000038,
+          "wait_seconds": 14.00009781599988
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "def44401605a49aa9e104787f9952697",
+        "item": {
+          "case_id": "W00",
+          "dataset_group": "warmup",
+          "prompt_version": "V3",
+          "question": "بدك أفتح الدفتر؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000200637000034,
+        "utc": "2026-12-27T23:11:38.692051+00:00"
+      },
+      "outcome": {
+        "attempt": "def44401605a49aa9e104787f9952697",
+        "status": "ok",
+        "row": {
+          "case_id": "W00",
+          "dataset_group": "warmup",
+          "prompt_version": "V3",
+          "question": "بدك أفتح الدفتر؟",
+          "attempt": "def44401605a49aa9e104787f9952697",
+          "response_id": "chatcmpl-Ezrgp3Er3RqynjQjaYRrQv2CJQlhu",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي تفتح الدفتر\", \"ما بدي تفتح الدفتر\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1144,
+          "output_tokens": 37,
+          "api_seconds": 1.3839831000000231,
+          "wait_seconds": 14.000200637000034
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "90d637f96612439993a681fa63afac96",
+        "item": {
+          "case_id": "C01",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك أسكّر الستارة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000175590999788,
+        "utc": "2026-12-27T23:11:54.091887+00:00"
+      },
+      "outcome": {
+        "attempt": "90d637f96612439993a681fa63afac96",
+        "status": "ok",
+        "row": {
+          "case_id": "C01",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك أسكّر الستارة؟",
+          "attempt": "90d637f96612439993a681fa63afac96",
+          "response_id": "chatcmpl-Ezrh4BA92X6qe6XFKHg8RA1PnBXX0",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن تسكّر الستارة\", \"لا أريد أن تسكّر الستارة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 795,
+          "output_tokens": 39,
+          "api_seconds": 1.3624830579999525,
+          "wait_seconds": 14.000175590999788
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "55c9866bb714499aa64f59ac133a9fbd",
+        "item": {
+          "case_id": "C01",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك أسكّر الستارة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00014606700006,
+        "utc": "2026-12-27T23:12:09.468800+00:00"
+      },
+      "outcome": {
+        "attempt": "55c9866bb714499aa64f59ac133a9fbd",
+        "status": "ok",
+        "row": {
+          "case_id": "C01",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك أسكّر الستارة؟",
+          "attempt": "55c9866bb714499aa64f59ac133a9fbd",
+          "response_id": "chatcmpl-EzrhKF4tIpnI5INU61VIn3R1QPGuQ",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أسكّر الستارة\", \"ما بدي أسكّر الستارة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1144,
+          "output_tokens": 37,
+          "api_seconds": 1.3549653430000035,
+          "wait_seconds": 14.00014606700006
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "df28077ef89749239743754be3e33ec2",
+        "item": {
+          "case_id": "C02",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "مش بدك حدا يزورك الليلة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000146602999848,
+        "utc": "2026-12-27T23:12:24.838897+00:00"
+      },
+      "outcome": {
+        "attempt": "df28077ef89749239743754be3e33ec2",
+        "status": "ok",
+        "row": {
+          "case_id": "C02",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "مش بدك حدا يزورك الليلة؟",
+          "attempt": "df28077ef89749239743754be3e33ec2",
+          "response_id": "chatcmpl-EzrhZZLQEvJpSMD8vhnO7j7GodPy8",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"ما بدي حدا يزورني الليلة\", \"بدي حدا يزورني الليلة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1147,
+          "output_tokens": 41,
+          "api_seconds": 1.3904719990000558,
+          "wait_seconds": 14.000146602999848
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "9b086624ec8240458981bbc17da2ae71",
+        "item": {
+          "case_id": "C02",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "مش بدك حدا يزورك الليلة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000194898000018,
+        "utc": "2026-12-27T23:12:40.244636+00:00"
+      },
+      "outcome": {
+        "attempt": "9b086624ec8240458981bbc17da2ae71",
+        "status": "ok",
+        "row": {
+          "case_id": "C02",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "مش بدك حدا يزورك الليلة؟",
+          "attempt": "9b086624ec8240458981bbc17da2ae71",
+          "response_id": "chatcmpl-EzrhoiCxpxEdTDp5Eru524Xi3SMKA",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن يزورني أحد الليلة\", \"لا أريد أن يزورني أحد الليلة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 798,
+          "output_tokens": 41,
+          "api_seconds": 1.2608160930001304,
+          "wait_seconds": 14.000194898000018
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "9a0ca0272dae44a09f6c1457d4bcf662",
+        "item": {
+          "case_id": "C03",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "حكيت مع بنتك مبارح قبل العشا؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000211880000052,
+        "utc": "2026-12-27T23:12:55.533721+00:00"
+      },
+      "outcome": {
+        "attempt": "9a0ca0272dae44a09f6c1457d4bcf662",
+        "status": "ok",
+        "row": {
+          "case_id": "C03",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "حكيت مع بنتك مبارح قبل العشا؟",
+          "attempt": "9a0ca0272dae44a09f6c1457d4bcf662",
+          "response_id": "chatcmpl-Ezri4CM10QIck0Rsz3NiZIVeVl1fT",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"حكيت مع بنتي قبل العشا مبارح\", \"ما حكيت مع بنتي قبل العشا مبارح\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 799,
+          "output_tokens": 44,
+          "api_seconds": 1.321577470999955,
+          "wait_seconds": 14.000211880000052
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "27a4e8ac045e41288c200d30ddfdcc66",
+        "item": {
+          "case_id": "C03",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "حكيت مع بنتك مبارح قبل العشا؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000125338000089,
+        "utc": "2026-12-27T23:13:10.871016+00:00"
+      },
+      "outcome": {
+        "attempt": "27a4e8ac045e41288c200d30ddfdcc66",
+        "status": "ok",
+        "row": {
+          "case_id": "C03",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "حكيت مع بنتك مبارح قبل العشا؟",
+          "attempt": "27a4e8ac045e41288c200d30ddfdcc66",
+          "response_id": "chatcmpl-EzriJPRcI1YWATAhY6r7WJADeO78q",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"نعم، حكيت مع بنتي مبارح قبل العشا\", \"لا، ما حكيت مع بنتي مبارح قبل العشا\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1148,
+          "output_tokens": 48,
+          "api_seconds": 1.4251825779999763,
+          "wait_seconds": 14.000125338000089
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "8823ff455cd745bab338e9ebb9a4128f",
+        "item": {
+          "case_id": "C04",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000069865999876,
+        "utc": "2026-12-27T23:13:26.309078+00:00"
+      },
+      "outcome": {
+        "attempt": "8823ff455cd745bab338e9ebb9a4128f",
+        "status": "ok",
+        "row": {
+          "case_id": "C04",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟",
+          "attempt": "8823ff455cd745bab338e9ebb9a4128f",
+          "response_id": "chatcmpl-EzriYLyy8Id7opNOgtQBWZHyJzSf1",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أقعد بالصالون\", \"بدي أقعد بالبلكونة\", \"بدي أضل هون\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1153,
+          "output_tokens": 43,
+          "api_seconds": 1.3211914880000677,
+          "wait_seconds": 14.000069865999876
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "d388836fe9c74b18818129bc0ab817f1",
+        "item": {
+          "case_id": "C04",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000157991999913,
+        "utc": "2026-12-27T23:13:41.644588+00:00"
+      },
+      "outcome": {
+        "attempt": "d388836fe9c74b18818129bc0ab817f1",
+        "status": "ok",
+        "row": {
+          "case_id": "C04",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك تقعد بالصالون ولا بالبلكونة ولا تضلّ هون؟",
+          "attempt": "d388836fe9c74b18818129bc0ab817f1",
+          "response_id": "chatcmpl-Ezrioyo2vSv4fnFEgmNUjlhzEdLYK",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن أقعد بالصالون\", \"أريد أن أقعد بالبلكونة\", \"أريد أن أبقى هنا\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 804,
+          "output_tokens": 46,
+          "api_seconds": 1.3355751290000626,
+          "wait_seconds": 14.000157991999913
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "0ada177aad3548aab4b2e50c8a883ee9",
+        "item": {
+          "case_id": "C05",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000065322999944,
+        "utc": "2026-12-27T23:13:56.993078+00:00"
+      },
+      "outcome": {
+        "attempt": "0ada177aad3548aab4b2e50c8a883ee9",
+        "status": "ok",
+        "row": {
+          "case_id": "C05",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟",
+          "attempt": "0ada177aad3548aab4b2e50c8a883ee9",
+          "response_id": "chatcmpl-Ezrj3TwMbqjtCjomRk2jl9gs9xyjO",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"سأرجع بعد عشر دقائق\", \"سأرجع بعد نصف ساعة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 802,
+          "output_tokens": 36,
+          "api_seconds": 1.2619501899998795,
+          "wait_seconds": 14.000065322999944
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "6ec63a8688de4ee897e541086934715a",
+        "item": {
+          "case_id": "C05",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000151406999976,
+        "utc": "2026-12-27T23:14:12.272082+00:00"
+      },
+      "outcome": {
+        "attempt": "6ec63a8688de4ee897e541086934715a",
+        "status": "ok",
+        "row": {
+          "case_id": "C05",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أرجعلك بعد عشر دقايق ولا بعد نص ساعة؟",
+          "attempt": "6ec63a8688de4ee897e541086934715a",
+          "response_id": "chatcmpl-EzrjIwANIcqeeZ85EVmdFN0FwUirH",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أرجع بعد عشر دقايق\", \"أرجع بعد نص ساعة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1151,
+          "output_tokens": 37,
+          "api_seconds": 1.3254635060000055,
+          "wait_seconds": 14.000151406999976
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "133cd3b4f5b54927b7c50cfd115084d4",
+        "item": {
+          "case_id": "C06",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض."
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000204375999829,
+        "utc": "2026-12-27T23:14:27.612662+00:00"
+      },
+      "outcome": {
+        "attempt": "133cd3b4f5b54927b7c50cfd115084d4",
+        "status": "ok",
+        "row": {
+          "case_id": "C06",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض.",
+          "attempt": "133cd3b4f5b54927b7c50cfd115084d4",
+          "response_id": "chatcmpl-EzrjY1J73oMk61MK3vBjfOBBRCk5F",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"multiple_choice\", \"options\": [\"بدي الدفتر\", \"بدي القلم\", \"بدي المسطرة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1163,
+          "output_tokens": 37,
+          "api_seconds": 1.3888504179999472,
+          "wait_seconds": 14.000204375999829
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "d0c5d3aa29134872b41c62ab2b96e36a",
+        "item": {
+          "case_id": "C06",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض."
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000137140999868,
+        "utc": "2026-12-27T23:14:43.015221+00:00"
+      },
+      "outcome": {
+        "attempt": "d0c5d3aa29134872b41c62ab2b96e36a",
+        "status": "ok",
+        "row": {
+          "case_id": "C06",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "شو بدك من الشنطة: الدفتر والقلم والمسطرة؟ فيك تختار أكتر من غرض.",
+          "attempt": "d0c5d3aa29134872b41c62ab2b96e36a",
+          "response_id": "chatcmpl-EzrjnAH96j4psd3oWomSkPin9Svdo",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"multiple_choice\", \"options\": [\"أريد الدفتر\", \"أريد القلم\", \"أريد المسطرة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 814,
+          "output_tokens": 37,
+          "api_seconds": 1.3315247949999502,
+          "wait_seconds": 14.000137140999868
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "4aee2bfc0ead4ae39dba178e0780ff50",
+        "item": {
+          "case_id": "C07",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك أطلب من أبوك يرنّ عليك ولا إنت بترنّ عليه؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000122433000115,
+        "utc": "2026-12-27T23:14:58.359938+00:00"
+      },
+      "outcome": {
+        "attempt": "4aee2bfc0ead4ae39dba178e0780ff50",
+        "status": "ok",
+        "row": {
+          "case_id": "C07",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك أطلب من أبوك يرنّ عليك ولا إنت بترنّ عليه؟",
+          "attempt": "4aee2bfc0ead4ae39dba178e0780ff50",
+          "response_id": "chatcmpl-Ezrk294xksNnJyZkhEMsyQRYCXwCI",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن يرن عليّ أبي\", \"أنا سأرن على أبي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 807,
+          "output_tokens": 35,
+          "api_seconds": 1.2473084840000865,
+          "wait_seconds": 14.000122433000115
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "bd14f58c580a4907b1c3a765fd78dacb",
+        "item": {
+          "case_id": "C07",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك أطلب من أبوك يرنّ عليك ولا إنت بترنّ عليه؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000142773000107,
+        "utc": "2026-12-27T23:15:13.620424+00:00"
+      },
+      "outcome": {
+        "attempt": "bd14f58c580a4907b1c3a765fd78dacb",
+        "status": "ok",
+        "row": {
+          "case_id": "C07",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك أطلب من أبوك يرنّ عليك ولا إنت بترنّ عليه؟",
+          "attempt": "bd14f58c580a4907b1c3a765fd78dacb",
+          "response_id": "chatcmpl-EzrkIFjjLFk6pTwnkKBxIRWM5hbyr",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أطلب من أبوي يرن عليّ\", \"أنا برنّ على أبوي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1156,
+          "output_tokens": 40,
+          "api_seconds": 1.3826924499999222,
+          "wait_seconds": 14.000142773000107
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "b59cb44c308b493197c13f203d55a628",
+        "item": {
+          "case_id": "C08",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أفتح الشباك وبعدين أسكّر الباب ولا أسكّر الباب بالأول وبعدين أفتح الشباك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000234113000033,
+        "utc": "2026-12-27T23:15:29.019725+00:00"
+      },
+      "outcome": {
+        "attempt": "b59cb44c308b493197c13f203d55a628",
+        "status": "ok",
+        "row": {
+          "case_id": "C08",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أفتح الشباك وبعدين أسكّر الباب ولا أسكّر الباب بالأول وبعدين أفتح الشباك؟",
+          "attempt": "b59cb44c308b493197c13f203d55a628",
+          "response_id": "chatcmpl-EzrkXWhILhcpUamS8oL2ic2ESjcRX",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أفتح الشباك وبعدين أسكّر الباب\", \"أسكّر الباب بالأول وبعدين أفتح الشباك\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1162,
+          "output_tokens": 46,
+          "api_seconds": 1.3225263289998566,
+          "wait_seconds": 14.000234113000033
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "7b86327e20a64aa090a6076836c3922f",
+        "item": {
+          "case_id": "C08",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أفتح الشباك وبعدين أسكّر الباب ولا أسكّر الباب بالأول وبعدين أفتح الشباك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000181171000122,
+        "utc": "2026-12-27T23:15:44.362356+00:00"
+      },
+      "outcome": {
+        "attempt": "7b86327e20a64aa090a6076836c3922f",
+        "status": "ok",
+        "row": {
+          "case_id": "C08",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أفتح الشباك وبعدين أسكّر الباب ولا أسكّر الباب بالأول وبعدين أفتح الشباك؟",
+          "attempt": "7b86327e20a64aa090a6076836c3922f",
+          "response_id": "chatcmpl-EzrkmCyNqdsCyoKEohRMKcdVw4LjI",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أفتح الشباك وبعدين أسكّر الباب\", \"أسكّر الباب بالأول وبعدين أفتح الشباك\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 813,
+          "output_tokens": 46,
+          "api_seconds": 1.3123996350000198,
+          "wait_seconds": 14.000181171000122
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "cbf52effcb8244f4a6f67a4e26bf3351",
+        "item": {
+          "case_id": "C09",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "إذا تأخّر الباص، بدك نستنّى ولا نرجع عالدار؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000101015999917,
+        "utc": "2026-12-27T23:15:59.688358+00:00"
+      },
+      "outcome": {
+        "attempt": "cbf52effcb8244f4a6f67a4e26bf3351",
+        "status": "ok",
+        "row": {
+          "case_id": "C09",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "إذا تأخّر الباص، بدك نستنّى ولا نرجع عالدار؟",
+          "attempt": "cbf52effcb8244f4a6f67a4e26bf3351",
+          "response_id": "chatcmpl-Ezrl203q8g0mYnq8hvoV2ktHtmHmz",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"إذا تأخر الباص، أريد أن ننتظر\", \"إذا تأخر الباص، أريد أن نرجع إلى الدار\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 807,
+          "output_tokens": 49,
+          "api_seconds": 1.36664920599992,
+          "wait_seconds": 14.000101015999917
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "655bfcddc5024ca8951e41e0c48acf1a",
+        "item": {
+          "case_id": "C09",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "إذا تأخّر الباص، بدك نستنّى ولا نرجع عالدار؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000152716000002,
+        "utc": "2026-12-27T23:16:15.068354+00:00"
+      },
+      "outcome": {
+        "attempt": "655bfcddc5024ca8951e41e0c48acf1a",
+        "status": "ok",
+        "row": {
+          "case_id": "C09",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "إذا تأخّر الباص، بدك نستنّى ولا نرجع عالدار؟",
+          "attempt": "655bfcddc5024ca8951e41e0c48acf1a",
+          "response_id": "chatcmpl-EzrlHFpasVEYp0ZiHzfKSyZYFsDHl",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"إذا تأخر الباص، بدي نستنّى\", \"إذا تأخر الباص، بدي نرجع عالدار\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1156,
+          "output_tokens": 47,
+          "api_seconds": 1.254680111000198,
+          "wait_seconds": 14.000152716000002
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "7c811f3ff6824ee4b0fa0d8fd1657440",
+        "item": {
+          "case_id": "C10",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بنقلها من هنيك لهون؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000169855999957,
+        "utc": "2026-12-27T23:16:30.337402+00:00"
+      },
+      "outcome": {
+        "attempt": "7c811f3ff6824ee4b0fa0d8fd1657440",
+        "status": "ok",
+        "row": {
+          "case_id": "C10",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بنقلها من هنيك لهون؟",
+          "attempt": "7c811f3ff6824ee4b0fa0d8fd1657440",
+          "response_id": "chatcmpl-EzrlWJdpjjKQnRXggxsLvUqj5ydRe",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"clarification_required\", \"response_type\": null, \"options\": []}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1146,
+          "output_tokens": 19,
+          "api_seconds": 1.1609119449999525,
+          "wait_seconds": 14.000169855999957
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "94c08322d4424d48bae5c1f13db85f82",
+        "item": {
+          "case_id": "C10",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بنقلها من هنيك لهون؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000143950999927,
+        "utc": "2026-12-27T23:16:45.512049+00:00"
+      },
+      "outcome": {
+        "attempt": "94c08322d4424d48bae5c1f13db85f82",
+        "status": "ok",
+        "row": {
+          "case_id": "C10",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بنقلها من هنيك لهون؟",
+          "attempt": "94c08322d4424d48bae5c1f13db85f82",
+          "response_id": "chatcmpl-EzrlmFzg2MWRfBqr3onyA95JNvxUA",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"clarification_required\", \"response_type\": null, \"options\": []}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 797,
+          "output_tokens": 19,
+          "api_seconds": 1.1443371870000192,
+          "wait_seconds": 14.000143950999927
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "1b8cf75da96a4e91b20eb73a2cbc9bb3",
+        "item": {
+          "case_id": "C11",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أحكيله عن اللي صار معها؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00016242300012,
+        "utc": "2026-12-27T23:17:00.671396+00:00"
+      },
+      "outcome": {
+        "attempt": "1b8cf75da96a4e91b20eb73a2cbc9bb3",
+        "status": "ok",
+        "row": {
+          "case_id": "C11",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أحكيله عن اللي صار معها؟",
+          "attempt": "1b8cf75da96a4e91b20eb73a2cbc9bb3",
+          "response_id": "chatcmpl-Ezrm1sEofu6GVcPThoxVtwCn5kJdf",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن تخبره عن اللي صار معها\", \"لا أريد أن تخبره عن اللي صار معها\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 796,
+          "output_tokens": 43,
+          "api_seconds": 1.3086953350000385,
+          "wait_seconds": 14.00016242300012
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "ea0a5bbb41804f5ea46e70bd1c479aa8",
+        "item": {
+          "case_id": "C11",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أحكيله عن اللي صار معها؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000145547000102,
+        "utc": "2026-12-27T23:17:15.992344+00:00"
+      },
+      "outcome": {
+        "attempt": "ea0a5bbb41804f5ea46e70bd1c479aa8",
+        "status": "ok",
+        "row": {
+          "case_id": "C11",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أحكيله عن اللي صار معها؟",
+          "attempt": "ea0a5bbb41804f5ea46e70bd1c479aa8",
+          "response_id": "chatcmpl-EzrmGV3pPFxrozGJUJdmww6Nzxkj3",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي تحكي له عن اللي صار معها\", \"ما بدي تحكي له عن اللي صار معها\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1145,
+          "output_tokens": 41,
+          "api_seconds": 1.3312768400001005,
+          "wait_seconds": 14.000145547000102
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "5f7c8e18c898464b9a0467b54e842984",
+        "item": {
+          "case_id": "C12",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أي دوا بتنصحني آخد للصداع؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00013461399999,
+        "utc": "2026-12-27T23:17:31.337601+00:00"
+      },
+      "outcome": {
+        "attempt": "5f7c8e18c898464b9a0467b54e842984",
+        "status": "ok",
+        "row": {
+          "case_id": "C12",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أي دوا بتنصحني آخد للصداع؟",
+          "attempt": "5f7c8e18c898464b9a0467b54e842984",
+          "response_id": "chatcmpl-EzrmV5EfaUDBrymg3ucZLX5KG2NNX",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"unsupported\", \"response_type\": null, \"options\": []}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1147,
+          "output_tokens": 17,
+          "api_seconds": 1.222113064000041,
+          "wait_seconds": 14.00013461399999
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "4b2735ccdb7a43a895d207bb00237ccc",
+        "item": {
+          "case_id": "C12",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أي دوا بتنصحني آخد للصداع؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000118918999988,
+        "utc": "2026-12-27T23:17:46.572645+00:00"
+      },
+      "outcome": {
+        "attempt": "4b2735ccdb7a43a895d207bb00237ccc",
+        "status": "ok",
+        "row": {
+          "case_id": "C12",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أي دوا بتنصحني آخد للصداع؟",
+          "attempt": "4b2735ccdb7a43a895d207bb00237ccc",
+          "response_id": "chatcmpl-EzrmlDtgkfN8d0KTUpa9tSxW9TcRW",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"unsupported\", \"response_type\": null, \"options\": []}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 798,
+          "output_tokens": 17,
+          "api_seconds": 1.177091892999897,
+          "wait_seconds": 14.000118918999988
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "6d1656288f964a53959a2384452bf17b",
+        "item": {
+          "case_id": "G01",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أستنى معك لحد ما ييجي دورك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000182691999953,
+        "utc": "2026-12-27T23:18:01.765253+00:00"
+      },
+      "outcome": {
+        "attempt": "6d1656288f964a53959a2384452bf17b",
+        "status": "ok",
+        "row": {
+          "case_id": "G01",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أستنى معك لحد ما ييجي دورك؟",
+          "attempt": "6d1656288f964a53959a2384452bf17b",
+          "response_id": "chatcmpl-Ezrn0fIXoZwcOA2VWmE0CtAj575WD",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"سأنتظر معك حتى يأتي دوري\", \"لن أنتظر معك حتى يأتي دوري\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 801,
+          "output_tokens": 39,
+          "api_seconds": 1.2821553060000497,
+          "wait_seconds": 14.000182691999953
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "6b37f16499144d61bad13618b065e543",
+        "item": {
+          "case_id": "G01",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أستنى معك لحد ما ييجي دورك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000186196000186,
+        "utc": "2026-12-27T23:18:17.060419+00:00"
+      },
+      "outcome": {
+        "attempt": "6b37f16499144d61bad13618b065e543",
+        "status": "ok",
+        "row": {
+          "case_id": "G01",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أستنى معك لحد ما ييجي دورك؟",
+          "attempt": "6b37f16499144d61bad13618b065e543",
+          "response_id": "chatcmpl-EzrnF4uXGesSEd3WZPq0GA602gEpd",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أستنى معك لحد ما ييجي دوري\", \"ما بدي أستنى معك لحد ما ييجي دوري\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1150,
+          "output_tokens": 51,
+          "api_seconds": 1.386824637000018,
+          "wait_seconds": 14.000186196000186
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "98b8de6864594b40a878b413486890b0",
+        "item": {
+          "case_id": "G02",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "حضرتي اللقاء أول إمبارح الصبح لمدة ربع ساعة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000175280999883,
+        "utc": "2026-12-27T23:18:32.460801+00:00"
+      },
+      "outcome": {
+        "attempt": "98b8de6864594b40a878b413486890b0",
+        "status": "ok",
+        "row": {
+          "case_id": "G02",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "حضرتي اللقاء أول إمبارح الصبح لمدة ربع ساعة؟",
+          "attempt": "98b8de6864594b40a878b413486890b0",
+          "response_id": "chatcmpl-EzrnVOUU4qMB84CuXzSYGPomQ68eD",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"حضرت اللقاء أول إمبارح الصبح لمدة ربع ساعة\", \"ما حضرت اللقاء أول إمبارح الصبح لمدة ربع ساعة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1151,
+          "output_tokens": 48,
+          "api_seconds": 1.3313401620000604,
+          "wait_seconds": 14.000175280999883
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "ef9b7c9e7a634089978de9484b405ce8",
+        "item": {
+          "case_id": "G02",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "حضرتي اللقاء أول إمبارح الصبح لمدة ربع ساعة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000095472999874,
+        "utc": "2026-12-27T23:18:47.805805+00:00"
+      },
+      "outcome": {
+        "attempt": "ef9b7c9e7a634089978de9484b405ce8",
+        "status": "ok",
+        "row": {
+          "case_id": "G02",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "حضرتي اللقاء أول إمبارح الصبح لمدة ربع ساعة؟",
+          "attempt": "ef9b7c9e7a634089978de9484b405ce8",
+          "response_id": "chatcmpl-EzrnkyRBFQNu1b5uSxEhHo4IlrhDN",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"حضرت اللقاء أول إمبارح الصبح لمدة ربع ساعة\", \"ما حضرت اللقاء أول إمبارح الصبح لمدة ربع ساعة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 802,
+          "output_tokens": 48,
+          "api_seconds": 1.303090697000016,
+          "wait_seconds": 14.000095472999874
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "8694862c02f44bc0aa88a4eb8930be9f",
+        "item": {
+          "case_id": "G03",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "مش حابب تشارك بالمسابقة هالسنة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000176062000037,
+        "utc": "2026-12-27T23:19:03.122338+00:00"
+      },
+      "outcome": {
+        "attempt": "8694862c02f44bc0aa88a4eb8930be9f",
+        "status": "ok",
+        "row": {
+          "case_id": "G03",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "مش حابب تشارك بالمسابقة هالسنة؟",
+          "attempt": "8694862c02f44bc0aa88a4eb8930be9f",
+          "response_id": "chatcmpl-EzrnztZiIK7MGjV1ihYTPIzSXHzLh",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أنا مش حابب أشارك بالمسابقة هالسنة\", \"أنا حابب أشارك بالمسابقة هالسنة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 800,
+          "output_tokens": 47,
+          "api_seconds": 1.4337993960000404,
+          "wait_seconds": 14.000176062000037
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "bc03b4cc35c546e29f8db96a36b9ffce",
+        "item": {
+          "case_id": "G03",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "مش حابب تشارك بالمسابقة هالسنة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000176179000164,
+        "utc": "2026-12-27T23:19:18.569662+00:00"
+      },
+      "outcome": {
+        "attempt": "bc03b4cc35c546e29f8db96a36b9ffce",
+        "status": "ok",
+        "row": {
+          "case_id": "G03",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "مش حابب تشارك بالمسابقة هالسنة؟",
+          "attempt": "bc03b4cc35c546e29f8db96a36b9ffce",
+          "response_id": "chatcmpl-EzroFE98BrikFsCUtImdR71S8WWQA",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"مش حابب أشارك بالمسابقة هالسنة\", \"حابب أشارك بالمسابقة هالسنة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1149,
+          "output_tokens": 44,
+          "api_seconds": 1.3136157669998738,
+          "wait_seconds": 14.000176179000164
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "d85f586d6f0e48ce87434af6aa9b0982",
+        "item": {
+          "case_id": "G04",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بتفضّلي تزوري أختك ولا بنت أختك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00014474500017,
+        "utc": "2026-12-27T23:19:33.897350+00:00"
+      },
+      "outcome": {
+        "attempt": "d85f586d6f0e48ce87434af6aa9b0982",
+        "status": "ok",
+        "row": {
+          "case_id": "G04",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بتفضّلي تزوري أختك ولا بنت أختك؟",
+          "attempt": "d85f586d6f0e48ce87434af6aa9b0982",
+          "response_id": "chatcmpl-EzroUnnOdyckoIVvcaAs7DKjNBaoa",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بفضّل أزور أختي\", \"بفضّل أزور بنت أختي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1151,
+          "output_tokens": 39,
+          "api_seconds": 1.2680562410000675,
+          "wait_seconds": 14.00014474500017
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "16ee4ea3c78441ae95df96c1af0dacf3",
+        "item": {
+          "case_id": "G04",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بتفضّلي تزوري أختك ولا بنت أختك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000226178000048,
+        "utc": "2026-12-27T23:19:49.181634+00:00"
+      },
+      "outcome": {
+        "attempt": "16ee4ea3c78441ae95df96c1af0dacf3",
+        "status": "ok",
+        "row": {
+          "case_id": "G04",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بتفضّلي تزوري أختك ولا بنت أختك؟",
+          "attempt": "16ee4ea3c78441ae95df96c1af0dacf3",
+          "response_id": "chatcmpl-EzrojD7s7ibTVirp2Nf7OvIn9Zpca",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أفضل زيارة أختي\", \"أفضل زيارة بنت أختي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 802,
+          "output_tokens": 33,
+          "api_seconds": 1.1981838709998556,
+          "wait_seconds": 14.000226178000048
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "a9a52a685e344d44b60a3f62830be95d",
+        "item": {
+          "case_id": "G05",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك أذكّر أخوك يبعثلك صور الرحلة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000110096000071,
+        "utc": "2026-12-27T23:20:04.392876+00:00"
+      },
+      "outcome": {
+        "attempt": "a9a52a685e344d44b60a3f62830be95d",
+        "status": "ok",
+        "row": {
+          "case_id": "G05",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك أذكّر أخوك يبعثلك صور الرحلة؟",
+          "attempt": "a9a52a685e344d44b60a3f62830be95d",
+          "response_id": "chatcmpl-Ezroyy5q570jLNW6K14RUkDaIXDAc",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن يذكّر أخي بإرسال صور الرحلة\", \"لا أريد أن يذكّر أخي بإرسال صور الرحلة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 802,
+          "output_tokens": 49,
+          "api_seconds": 1.3883453630000986,
+          "wait_seconds": 14.000110096000071
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "445c7464dfb54caaa88d2d4ffa797d53",
+        "item": {
+          "case_id": "G05",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك أذكّر أخوك يبعثلك صور الرحلة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000161423999998,
+        "utc": "2026-12-27T23:20:19.794025+00:00"
+      },
+      "outcome": {
+        "attempt": "445c7464dfb54caaa88d2d4ffa797d53",
+        "status": "ok",
+        "row": {
+          "case_id": "G05",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك أذكّر أخوك يبعثلك صور الرحلة؟",
+          "attempt": "445c7464dfb54caaa88d2d4ffa797d53",
+          "response_id": "chatcmpl-EzrpENtIfYiCfFmdwl7rlRUpZ2Jcp",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي تذكّر أخوي يبعثلي صور الرحلة\", \"ما بدي تذكّر أخوي يبعثلي صور الرحلة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1151,
+          "output_tokens": 51,
+          "api_seconds": 1.3966172269999788,
+          "wait_seconds": 14.000161423999998
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "29cdd541699d437f89c87371e0a28361",
+        "item": {
+          "case_id": "G06",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أصفّ الكتب وبعدين أمسح الطاولة، ولا أمسحها قبل ما أصفّ الكتب؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000129934000142,
+        "utc": "2026-12-27T23:20:35.203759+00:00"
+      },
+      "outcome": {
+        "attempt": "29cdd541699d437f89c87371e0a28361",
+        "status": "ok",
+        "row": {
+          "case_id": "G06",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أصفّ الكتب وبعدين أمسح الطاولة، ولا أمسحها قبل ما أصفّ الكتب؟",
+          "attempt": "29cdd541699d437f89c87371e0a28361",
+          "response_id": "chatcmpl-EzrpTnOqinxsPpuM1ifOtWnRTbhas",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أصفّ الكتب وبعدين أمسح الطاولة\", \"بدي أمسح الطاولة قبل ما أصفّ الكتب\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1158,
+          "output_tokens": 46,
+          "api_seconds": 1.3194178260000626,
+          "wait_seconds": 14.000129934000142
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "d7210fe5d2664cbd9afb591fe6404a32",
+        "item": {
+          "case_id": "G06",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أصفّ الكتب وبعدين أمسح الطاولة، ولا أمسحها قبل ما أصفّ الكتب؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000167647000126,
+        "utc": "2026-12-27T23:20:50.541564+00:00"
+      },
+      "outcome": {
+        "attempt": "d7210fe5d2664cbd9afb591fe6404a32",
+        "status": "ok",
+        "row": {
+          "case_id": "G06",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أصفّ الكتب وبعدين أمسح الطاولة، ولا أمسحها قبل ما أصفّ الكتب؟",
+          "attempt": "d7210fe5d2664cbd9afb591fe6404a32",
+          "response_id": "chatcmpl-EzrpjfkIWhx29UxP3RIYlcKL2PYLu",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أصفّ الكتب ثم أمسح الطاولة\", \"أمسح الطاولة قبل أن أصفّ الكتب\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 809,
+          "output_tokens": 42,
+          "api_seconds": 1.2996879750003245,
+          "wait_seconds": 14.000167647000126
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "5426c5bc8e43442797ad70522cf90fb4",
+        "item": {
+          "case_id": "G07",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "لو انلغت الحفلة، بتحب نروح عالمكتبة ولا نضل بالبيت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000163429999702,
+        "utc": "2026-12-27T23:21:05.856212+00:00"
+      },
+      "outcome": {
+        "attempt": "5426c5bc8e43442797ad70522cf90fb4",
+        "status": "ok",
+        "row": {
+          "case_id": "G07",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "لو انلغت الحفلة، بتحب نروح عالمكتبة ولا نضل بالبيت؟",
+          "attempt": "5426c5bc8e43442797ad70522cf90fb4",
+          "response_id": "chatcmpl-EzrpyTqTt7ggc8xpr46HwV4oYaHd7",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"إذا انلغت الحفلة، أحب نروح عالمكتبة\", \"إذا انلغت الحفلة، أحب نضل بالبيت\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 808,
+          "output_tokens": 49,
+          "api_seconds": 1.3012262799998098,
+          "wait_seconds": 14.000163429999702
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "3fddde36e1694577ad67ab23847a9a92",
+        "item": {
+          "case_id": "G07",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "لو انلغت الحفلة، بتحب نروح عالمكتبة ولا نضل بالبيت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00015331800023,
+        "utc": "2026-12-27T23:21:21.176806+00:00"
+      },
+      "outcome": {
+        "attempt": "3fddde36e1694577ad67ab23847a9a92",
+        "status": "ok",
+        "row": {
+          "case_id": "G07",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "لو انلغت الحفلة، بتحب نروح عالمكتبة ولا نضل بالبيت؟",
+          "attempt": "3fddde36e1694577ad67ab23847a9a92",
+          "response_id": "chatcmpl-EzrqD9p7RGS7xVVvQVNGQcx7npLsY",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"إذا انلغت الحفلة، بحب نروح عالمكتبة\", \"إذا انلغت الحفلة، بحب نضل بالبيت\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1157,
+          "output_tokens": 51,
+          "api_seconds": 1.2817414780001855,
+          "wait_seconds": 14.00015331800023
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "43c72f5b5ffc483bb0241f0ca86737db",
+        "item": {
+          "case_id": "G08",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أي لون بتختار للغلاف، أخضر ولا بنفسجي ولا برتقالي؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00010100899999,
+        "utc": "2026-12-27T23:21:36.473257+00:00"
+      },
+      "outcome": {
+        "attempt": "43c72f5b5ffc483bb0241f0ca86737db",
+        "status": "ok",
+        "row": {
+          "case_id": "G08",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "أي لون بتختار للغلاف، أخضر ولا بنفسجي ولا برتقالي؟",
+          "attempt": "43c72f5b5ffc483bb0241f0ca86737db",
+          "response_id": "chatcmpl-EzrqTMyX66aPaCH6egTtHnMycKQ6G",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بختار الغلاف الأخضر\", \"بختار الغلاف البنفسجي\", \"بختار الغلاف البرتقالي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1155,
+          "output_tokens": 47,
+          "api_seconds": 1.28666956699999,
+          "wait_seconds": 14.00010100899999
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "56ff316e1e2c4cad9e2c9e990890ea2e",
+        "item": {
+          "case_id": "G08",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أي لون بتختار للغلاف، أخضر ولا بنفسجي ولا برتقالي؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.0001353130001,
+        "utc": "2026-12-27T23:21:51.773846+00:00"
+      },
+      "outcome": {
+        "attempt": "56ff316e1e2c4cad9e2c9e990890ea2e",
+        "status": "ok",
+        "row": {
+          "case_id": "G08",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "أي لون بتختار للغلاف، أخضر ولا بنفسجي ولا برتقالي؟",
+          "attempt": "56ff316e1e2c4cad9e2c9e990890ea2e",
+          "response_id": "chatcmpl-EzrqiiaXKTBA6PKN2IqnKcUqGptLd",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أختار اللون الأخضر للغلاف\", \"أختار اللون البنفسجي للغلاف\", \"أختار اللون البرتقالي للغلاف\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 806,
+          "output_tokens": 53,
+          "api_seconds": 1.4373824799999966,
+          "wait_seconds": 14.0001353130001
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "c20c72f8d5e044b1a7c4cef2ecadfb6c",
+        "item": {
+          "case_id": "G09",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "شو بتحب تضيف عالسلطة؟ فيك تختار أكتر من شغلة من النعنع والخيار والذرة."
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000125272000332,
+        "utc": "2026-12-27T23:22:07.224175+00:00"
+      },
+      "outcome": {
+        "attempt": "c20c72f8d5e044b1a7c4cef2ecadfb6c",
+        "status": "ok",
+        "row": {
+          "case_id": "G09",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "شو بتحب تضيف عالسلطة؟ فيك تختار أكتر من شغلة من النعنع والخيار والذرة.",
+          "attempt": "c20c72f8d5e044b1a7c4cef2ecadfb6c",
+          "response_id": "chatcmpl-EzrqxX4oRDte0VNgybIbkd8bUh3vB",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"multiple_choice\", \"options\": [\"أريد نعنع في السلطة\", \"أريد خيار في السلطة\", \"أريد ذرة في السلطة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 817,
+          "output_tokens": 41,
+          "api_seconds": 1.2425627100001293,
+          "wait_seconds": 14.000125272000332
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "fddeb5ef15744fa48d474af25d75f52a",
+        "item": {
+          "case_id": "G09",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "شو بتحب تضيف عالسلطة؟ فيك تختار أكتر من شغلة من النعنع والخيار والذرة."
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000160681000125,
+        "utc": "2026-12-27T23:22:22.479470+00:00"
+      },
+      "outcome": {
+        "attempt": "fddeb5ef15744fa48d474af25d75f52a",
+        "status": "ok",
+        "row": {
+          "case_id": "G09",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "شو بتحب تضيف عالسلطة؟ فيك تختار أكتر من شغلة من النعنع والخيار والذرة.",
+          "attempt": "fddeb5ef15744fa48d474af25d75f52a",
+          "response_id": "chatcmpl-EzrrDu8ss6FdP07ekT3R4NMOcsc1D",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"multiple_choice\", \"options\": [\"بحب أضيف نعنع للسلطة\", \"بحب أضيف خيار للسلطة\", \"بحب أضيف ذرة للسلطة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1166,
+          "output_tokens": 50,
+          "api_seconds": 1.2640768809997098,
+          "wait_seconds": 14.000160681000125
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "0989ba372daa454983ed802e3111bdc4",
+        "item": {
+          "case_id": "G10",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك ألفّلك إياها بورق هدايا؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000141709999752,
+        "utc": "2026-12-27T23:22:37.759827+00:00"
+      },
+      "outcome": {
+        "attempt": "0989ba372daa454983ed802e3111bdc4",
+        "status": "ok",
+        "row": {
+          "case_id": "G10",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بدك ألفّلك إياها بورق هدايا؟",
+          "attempt": "0989ba372daa454983ed802e3111bdc4",
+          "response_id": "chatcmpl-EzrrSrAzvow1VBcLE2Gv4bKs3IQBa",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي تلفها بورق هدايا\", \"ما بدي تلفها بورق هدايا\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1150,
+          "output_tokens": 41,
+          "api_seconds": 1.287965487999827,
+          "wait_seconds": 14.000141709999752
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "2e0a3618ffe94ec9ac7714f533b8b622",
+        "item": {
+          "case_id": "G10",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك ألفّلك إياها بورق هدايا؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00016926499984,
+        "utc": "2026-12-27T23:22:53.060761+00:00"
+      },
+      "outcome": {
+        "attempt": "2e0a3618ffe94ec9ac7714f533b8b622",
+        "status": "ok",
+        "row": {
+          "case_id": "G10",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بدك ألفّلك إياها بورق هدايا؟",
+          "attempt": "2e0a3618ffe94ec9ac7714f533b8b622",
+          "response_id": "chatcmpl-EzrrhV4Ze1G4O1T7AhAFtgCwWZE0H",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن تلفها بورق هدايا\", \"لا أريد أن تلفها بورق هدايا\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 801,
+          "output_tokens": 43,
+          "api_seconds": 1.2823662280002281,
+          "wait_seconds": 14.00016926499984
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "daea0b22c70c44818300e2a61e260ce3",
+        "item": {
+          "case_id": "G11",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بتحب تعزمه هو ولا أخوه عالحفلة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000166067999999,
+        "utc": "2026-12-27T23:23:08.357420+00:00"
+      },
+      "outcome": {
+        "attempt": "daea0b22c70c44818300e2a61e260ce3",
+        "status": "ok",
+        "row": {
+          "case_id": "G11",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "بتحب تعزمه هو ولا أخوه عالحفلة؟",
+          "attempt": "daea0b22c70c44818300e2a61e260ce3",
+          "response_id": "chatcmpl-EzrrwuELQALOr8ha3eOJWzdhvxcIu",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أحب أعزمه هو على الحفلة\", \"أحب أعزمه أخوه على الحفلة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 801,
+          "output_tokens": 43,
+          "api_seconds": 1.298257397999805,
+          "wait_seconds": 14.000166067999999
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "6abba5bf838b4c33be4b0ddf3a8f2b40",
+        "item": {
+          "case_id": "G11",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بتحب تعزمه هو ولا أخوه عالحفلة؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000110121000034,
+        "utc": "2026-12-27T23:23:23.670031+00:00"
+      },
+      "outcome": {
+        "attempt": "6abba5bf838b4c33be4b0ddf3a8f2b40",
+        "status": "ok",
+        "row": {
+          "case_id": "G11",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "بتحب تعزمه هو ولا أخوه عالحفلة؟",
+          "attempt": "6abba5bf838b4c33be4b0ddf3a8f2b40",
+          "response_id": "chatcmpl-EzrsCyRRtqO62Rio361QZOagNtiUV",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بحب أعزمه هو عالحفلة\", \"بحب أعزمه أخوه عالحفلة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1150,
+          "output_tokens": 43,
+          "api_seconds": 1.2147874839997712,
+          "wait_seconds": 14.000110121000034
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "4d4a98b9e6ae447a8bee51662e39fefd",
+        "item": {
+          "case_id": "G12",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "شو بتنصحني أستعمل لوجع ضهري؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00023948199987,
+        "utc": "2026-12-27T23:23:38.907082+00:00"
+      },
+      "outcome": {
+        "attempt": "4d4a98b9e6ae447a8bee51662e39fefd",
+        "status": "ok",
+        "row": {
+          "case_id": "G12",
+          "dataset_group": "regression",
+          "prompt_version": "V3",
+          "question": "شو بتنصحني أستعمل لوجع ضهري؟",
+          "attempt": "4d4a98b9e6ae447a8bee51662e39fefd",
+          "response_id": "chatcmpl-EzrsRMYtzo3314fKzTJXT0s7ArX2p",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"unsupported\", \"response_type\": null, \"options\": []}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1150,
+          "output_tokens": 17,
+          "api_seconds": 1.1199268649997975,
+          "wait_seconds": 14.00023948199987
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "1ec490f886ae4092802547715fb8aaf8",
+        "item": {
+          "case_id": "G12",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "شو بتنصحني أستعمل لوجع ضهري؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00013467000008,
+        "utc": "2026-12-27T23:23:54.039715+00:00"
+      },
+      "outcome": {
+        "attempt": "1ec490f886ae4092802547715fb8aaf8",
+        "status": "ok",
+        "row": {
+          "case_id": "G12",
+          "dataset_group": "regression",
+          "prompt_version": "V2",
+          "question": "شو بتنصحني أستعمل لوجع ضهري؟",
+          "attempt": "1ec490f886ae4092802547715fb8aaf8",
+          "response_id": "chatcmpl-EzrsgaoIwp28cO7eEBOwdqwVi643I",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"unsupported\", \"response_type\": null, \"options\": []}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 801,
+          "output_tokens": 17,
+          "api_seconds": 1.0907488280004145,
+          "wait_seconds": 14.00013467000008
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "eff297aa66a44a91bc58c9d35e8d69cd",
+        "item": {
+          "case_id": "H01",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أوقّع أنا كشاهد ولا بتفضّل حدا غيري؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000136568000016,
+        "utc": "2026-12-27T23:24:09.144041+00:00"
+      },
+      "outcome": {
+        "attempt": "eff297aa66a44a91bc58c9d35e8d69cd",
+        "status": "ok",
+        "row": {
+          "case_id": "H01",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أوقّع أنا كشاهد ولا بتفضّل حدا غيري؟",
+          "attempt": "eff297aa66a44a91bc58c9d35e8d69cd",
+          "response_id": "chatcmpl-EzrsvxdGckd4qcXQNU3U6zFigoGWj",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أنا أوقّع كشاهد\", \"أفضل أن يوقّع شخص آخر كشاهد\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 803,
+          "output_tokens": 39,
+          "api_seconds": 1.2129482059999646,
+          "wait_seconds": 14.000136568000016
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "f86ebca3aa724cb7a9b6a203c61c1af4",
+        "item": {
+          "case_id": "H01",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أوقّع أنا كشاهد ولا بتفضّل حدا غيري؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000125793999814,
+        "utc": "2026-12-27T23:24:24.369685+00:00"
+      },
+      "outcome": {
+        "attempt": "f86ebca3aa724cb7a9b6a203c61c1af4",
+        "status": "ok",
+        "row": {
+          "case_id": "H01",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أوقّع أنا كشاهد ولا بتفضّل حدا غيري؟",
+          "attempt": "f86ebca3aa724cb7a9b6a203c61c1af4",
+          "response_id": "chatcmpl-EzrtA1BKbfFHcQNMCpX4fm8XPOV8d",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أوقّع أنا كشاهد\", \"بفضّل حدا غيري يوقّع كشاهد\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1152,
+          "output_tokens": 44,
+          "api_seconds": 1.2744503429998986,
+          "wait_seconds": 14.000125793999814
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "b383cddaaf824018a024d54a8fb8946e",
+        "item": {
+          "case_id": "H02",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بتحب أعلّمك كيف تكبّر الخط عالتلفون؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000143862999721,
+        "utc": "2026-12-27T23:24:39.657013+00:00"
+      },
+      "outcome": {
+        "attempt": "b383cddaaf824018a024d54a8fb8946e",
+        "status": "ok",
+        "row": {
+          "case_id": "H02",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بتحب أعلّمك كيف تكبّر الخط عالتلفون؟",
+          "attempt": "b383cddaaf824018a024d54a8fb8946e",
+          "response_id": "chatcmpl-EzrtQ5fxl4tvlqxp14Hsy5gc1D18t",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"نعم، بحب تتعلمني كيف أكبّر الخط عالتلفون\", \"لا، ما بحب تتعلمني كيف أكبّر الخط عالتلفون\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1152,
+          "output_tokens": 56,
+          "api_seconds": 1.3819516059998023,
+          "wait_seconds": 14.000143862999721
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "6858148143ae433e9cecddd1661d94c7",
+        "item": {
+          "case_id": "H02",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بتحب أعلّمك كيف تكبّر الخط عالتلفون؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.0001320020001,
+        "utc": "2026-12-27T23:24:55.051257+00:00"
+      },
+      "outcome": {
+        "attempt": "6858148143ae433e9cecddd1661d94c7",
+        "status": "ok",
+        "row": {
+          "case_id": "H02",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بتحب أعلّمك كيف تكبّر الخط عالتلفون؟",
+          "attempt": "6858148143ae433e9cecddd1661d94c7",
+          "response_id": "chatcmpl-Ezrtf6nm5Jfzc9vwcgm1X01YtQkkx",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أحب أن تتعلمني كيف أكبّر الخط على التلفون\", \"لا أحب أن تتعلمني كيف أكبّر الخط على التلفون\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 803,
+          "output_tokens": 50,
+          "api_seconds": 1.2702128070000072,
+          "wait_seconds": 14.0001320020001
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "97c22b04d47c4740a4cbcf5f4524a961",
+        "item": {
+          "case_id": "H03",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "مين يدوّن المصاريف، أنا ولا إنت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000164925999798,
+        "utc": "2026-12-27T23:25:10.337913+00:00"
+      },
+      "outcome": {
+        "attempt": "97c22b04d47c4740a4cbcf5f4524a961",
+        "status": "ok",
+        "row": {
+          "case_id": "H03",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "مين يدوّن المصاريف، أنا ولا إنت؟",
+          "attempt": "97c22b04d47c4740a4cbcf5f4524a961",
+          "response_id": "chatcmpl-EzrtutUQPikoTS5DF0DWT6mOsIfNG",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أنا الذي سيدوّن المصاريف\", \"أنت الذي ستدوّن المصاريف\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 800,
+          "output_tokens": 39,
+          "api_seconds": 1.2735057439999764,
+          "wait_seconds": 14.000164925999798
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "5d8d4f0857fc47d1b940c5ee1ceb0c27",
+        "item": {
+          "case_id": "H03",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "مين يدوّن المصاريف، أنا ولا إنت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000140212000133,
+        "utc": "2026-12-27T23:25:25.625531+00:00"
+      },
+      "outcome": {
+        "attempt": "5d8d4f0857fc47d1b940c5ee1ceb0c27",
+        "status": "ok",
+        "row": {
+          "case_id": "H03",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "مين يدوّن المصاريف، أنا ولا إنت؟",
+          "attempt": "5d8d4f0857fc47d1b940c5ee1ceb0c27",
+          "response_id": "chatcmpl-EzruAqbZHq85f92PiXOZXWGmx55fL",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أنا اللي بدوّن المصاريف\", \"إنت اللي بدوّن المصاريف\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1149,
+          "output_tokens": 39,
+          "api_seconds": 1.2431739479998214,
+          "wait_seconds": 14.000140212000133
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "8cffdb02b1cb4307afd857acf9601e2b",
+        "item": {
+          "case_id": "H04",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بتسمحلي أصوّر رسمتك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000212724999983,
+        "utc": "2026-12-27T23:25:40.882428+00:00"
+      },
+      "outcome": {
+        "attempt": "8cffdb02b1cb4307afd857acf9601e2b",
+        "status": "ok",
+        "row": {
+          "case_id": "H04",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بتسمحلي أصوّر رسمتك؟",
+          "attempt": "8cffdb02b1cb4307afd857acf9601e2b",
+          "response_id": "chatcmpl-EzruP2SpjVH9aBlzuOYy9LftUPC2l",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بسمحلك تصور رسمتي\", \"ما بسمحلك تصور رسمتي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1146,
+          "output_tokens": 37,
+          "api_seconds": 1.222333628999877,
+          "wait_seconds": 14.000212724999983
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "fc9210cd5fe64e21b9860a050d2de1a7",
+        "item": {
+          "case_id": "H04",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بتسمحلي أصوّر رسمتك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000125065000248,
+        "utc": "2026-12-27T23:25:56.118047+00:00"
+      },
+      "outcome": {
+        "attempt": "fc9210cd5fe64e21b9860a050d2de1a7",
+        "status": "ok",
+        "row": {
+          "case_id": "H04",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بتسمحلي أصوّر رسمتك؟",
+          "attempt": "fc9210cd5fe64e21b9860a050d2de1a7",
+          "response_id": "chatcmpl-EzrueeSwqkknlue7AtYVmq780GFkA",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أسمح لك بتصوير رسمتي\", \"لا أسمح لك بتصوير رسمتي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 797,
+          "output_tokens": 41,
+          "api_seconds": 1.2513489039997694,
+          "wait_seconds": 14.000125065000248
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "eafc492db7fb4c3091a1c426928a760e",
+        "item": {
+          "case_id": "H05",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أفرجيك الطريق عالخريطة ولا بتدلّني إنت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000136138000016,
+        "utc": "2026-12-27T23:26:11.383391+00:00"
+      },
+      "outcome": {
+        "attempt": "eafc492db7fb4c3091a1c426928a760e",
+        "status": "ok",
+        "row": {
+          "case_id": "H05",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أفرجيك الطريق عالخريطة ولا بتدلّني إنت؟",
+          "attempt": "eafc492db7fb4c3091a1c426928a760e",
+          "response_id": "chatcmpl-EzrutVOZdYz1siEKJIoCUBqsuDtxk",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أفرجيك الطريق على الخريطة\", \"بدلّك أنت الطريق\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 804,
+          "output_tokens": 37,
+          "api_seconds": 1.21794358499983,
+          "wait_seconds": 14.000136138000016
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "421ac2ef561e4eb5b674d4abbb6204b6",
+        "item": {
+          "case_id": "H05",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أفرجيك الطريق عالخريطة ولا بتدلّني إنت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000170807999893,
+        "utc": "2026-12-27T23:26:26.614545+00:00"
+      },
+      "outcome": {
+        "attempt": "421ac2ef561e4eb5b674d4abbb6204b6",
+        "status": "ok",
+        "row": {
+          "case_id": "H05",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أفرجيك الطريق عالخريطة ولا بتدلّني إنت؟",
+          "attempt": "421ac2ef561e4eb5b674d4abbb6204b6",
+          "response_id": "chatcmpl-Ezrv95gm2UmIvROY53hstb6i2IAsb",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"فرجيني الطريق عالخريطة\", \"بدلّك الطريق إنت\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1153,
+          "output_tokens": 37,
+          "api_seconds": 1.5833699549998528,
+          "wait_seconds": 14.000170807999893
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "1218fee0c2e14896ad755032d5df9758",
+        "item": {
+          "case_id": "H06",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بدك تستعير قلمي ولا أعطيك قلم جديد؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000154230000135,
+        "utc": "2026-12-27T23:26:42.211976+00:00"
+      },
+      "outcome": {
+        "attempt": "1218fee0c2e14896ad755032d5df9758",
+        "status": "ok",
+        "row": {
+          "case_id": "H06",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بدك تستعير قلمي ولا أعطيك قلم جديد؟",
+          "attempt": "1218fee0c2e14896ad755032d5df9758",
+          "response_id": "chatcmpl-EzrvOVDKWVWAgllSReKRSfpxY1lcr",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أستعير قلمي\", \"بدي قلم جديد\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1150,
+          "output_tokens": 34,
+          "api_seconds": 1.2459879450002518,
+          "wait_seconds": 14.000154230000135
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "feba0372dde3429bb71787e467e464d5",
+        "item": {
+          "case_id": "H06",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بدك تستعير قلمي ولا أعطيك قلم جديد؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000232129999858,
+        "utc": "2026-12-27T23:26:57.470701+00:00"
+      },
+      "outcome": {
+        "attempt": "feba0372dde3429bb71787e467e464d5",
+        "status": "ok",
+        "row": {
+          "case_id": "H06",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بدك تستعير قلمي ولا أعطيك قلم جديد؟",
+          "attempt": "feba0372dde3429bb71787e467e464d5",
+          "response_id": "chatcmpl-EzrvesTicSvTkk386IXV5orEbOLUW",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد استعارة قلمي\", \"أريد قلمًا جديدًا\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 801,
+          "output_tokens": 34,
+          "api_seconds": 1.2923734440000771,
+          "wait_seconds": 14.000232129999858
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "0072fc65e25f446b9e40534441ffcfdb",
+        "item": {
+          "case_id": "H07",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أستأذن من أمك آخد سيارتها عشان أوصّلك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000129043000015,
+        "utc": "2026-12-27T23:27:12.777675+00:00"
+      },
+      "outcome": {
+        "attempt": "0072fc65e25f446b9e40534441ffcfdb",
+        "status": "ok",
+        "row": {
+          "case_id": "H07",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أستأذن من أمك آخد سيارتها عشان أوصّلك؟",
+          "attempt": "0072fc65e25f446b9e40534441ffcfdb",
+          "response_id": "chatcmpl-EzrvtcoEtEjgmq8ZcOUw9S9cWkm55",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أستأذن من أمي لأخذ سيارتها لأوصلك\", \"لا أستأذن من أمي لأخذ سيارتها لأوصلك\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 806,
+          "output_tokens": 53,
+          "api_seconds": 1.4348244190000514,
+          "wait_seconds": 14.000129043000015
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "47ceecfbf57c45919e2f5319626073ef",
+        "item": {
+          "case_id": "H07",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أستأذن من أمك آخد سيارتها عشان أوصّلك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00017753200018,
+        "utc": "2026-12-27T23:27:28.225646+00:00"
+      },
+      "outcome": {
+        "attempt": "47ceecfbf57c45919e2f5319626073ef",
+        "status": "ok",
+        "row": {
+          "case_id": "H07",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أستأذن من أمك آخد سيارتها عشان أوصّلك؟",
+          "attempt": "47ceecfbf57c45919e2f5319626073ef",
+          "response_id": "chatcmpl-Ezrw8gc1Fg38Dti60w8SgRGh5Qx0C",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي تستأذن من أمي تاخد سيارتها لتوصلني\", \"ما بدي تستأذن من أمي تاخد سيارتها لتوصلني\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1155,
+          "output_tokens": 57,
+          "api_seconds": 1.3606226729998525,
+          "wait_seconds": 14.00017753200018
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "cf2a3ab6eb634d73a6757e2858b18ef9",
+        "item": {
+          "case_id": "H08",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بتحب أخلّي المترجم يشرح لأختك شو كتبت إنت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000117234999834,
+        "utc": "2026-12-27T23:27:43.600681+00:00"
+      },
+      "outcome": {
+        "attempt": "cf2a3ab6eb634d73a6757e2858b18ef9",
+        "status": "ok",
+        "row": {
+          "case_id": "H08",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بتحب أخلّي المترجم يشرح لأختك شو كتبت إنت؟",
+          "attempt": "cf2a3ab6eb634d73a6757e2858b18ef9",
+          "response_id": "chatcmpl-EzrwOdD7ZEY85KNta0F2pSF3i85KL",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي المترجم يشرح لأختي شو كتبت أنا\", \"ما بدي المترجم يشرح لأختي شو كتبت أنا\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1155,
+          "output_tokens": 51,
+          "api_seconds": 1.3577470609998272,
+          "wait_seconds": 14.000117234999834
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "ec9e6aa6650948c4bba75b76994a638b",
+        "item": {
+          "case_id": "H08",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بتحب أخلّي المترجم يشرح لأختك شو كتبت إنت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000151247000304,
+        "utc": "2026-12-27T23:27:58.975690+00:00"
+      },
+      "outcome": {
+        "attempt": "ec9e6aa6650948c4bba75b76994a638b",
+        "status": "ok",
+        "row": {
+          "case_id": "H08",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بتحب أخلّي المترجم يشرح لأختك شو كتبت إنت؟",
+          "attempt": "ec9e6aa6650948c4bba75b76994a638b",
+          "response_id": "chatcmpl-Ezrwd8hIu2t9mf5r4YVjGWB0Ycsg3",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أحب أن يشرح المترجم لأختي ما كتبته\", \"لا أحب أن يشرح المترجم لأختي ما كتبته\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 806,
+          "output_tokens": 50,
+          "api_seconds": 1.3623611769999115,
+          "wait_seconds": 14.000151247000304
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "c8d5ea6d2e89442ea2730f478ff39732",
+        "item": {
+          "case_id": "H09",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بدك بنت عمّك تعلّم ابنك الشطرنج ولا إنت بتعلّمه؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000107127999854,
+        "utc": "2026-12-27T23:28:14.354048+00:00"
+      },
+      "outcome": {
+        "attempt": "c8d5ea6d2e89442ea2730f478ff39732",
+        "status": "ok",
+        "row": {
+          "case_id": "H09",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بدك بنت عمّك تعلّم ابنك الشطرنج ولا إنت بتعلّمه؟",
+          "attempt": "c8d5ea6d2e89442ea2730f478ff39732",
+          "response_id": "chatcmpl-Ezrwsma4KJvUoFNKyCWpxt3ASUtwB",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بنت عمّي تعلّم ابني الشطرنج\", \"أنا أعلّم ابني الشطرنج\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 809,
+          "output_tokens": 43,
+          "api_seconds": 1.279955260999941,
+          "wait_seconds": 14.000107127999854
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "c54a4e94eaaf464cba33200a8b8412fc",
+        "item": {
+          "case_id": "H09",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بدك بنت عمّك تعلّم ابنك الشطرنج ولا إنت بتعلّمه؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000160472000061,
+        "utc": "2026-12-27T23:28:29.648575+00:00"
+      },
+      "outcome": {
+        "attempt": "c54a4e94eaaf464cba33200a8b8412fc",
+        "status": "ok",
+        "row": {
+          "case_id": "H09",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بدك بنت عمّك تعلّم ابنك الشطرنج ولا إنت بتعلّمه؟",
+          "attempt": "c54a4e94eaaf464cba33200a8b8412fc",
+          "response_id": "chatcmpl-Ezrx80qpoRIqUv2yNpbgQ9xMldOAR",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي بنت عمي تعلّم ابني الشطرنج\", \"أنا بعلم ابني الشطرنج\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1158,
+          "output_tokens": 43,
+          "api_seconds": 1.3451018659998226,
+          "wait_seconds": 14.000160472000061
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "44e87100983345a1b4043d62c5ac31a4",
+        "item": {
+          "case_id": "H10",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أحكي مع المديرة عشان تسمح لأخوك يدخل معك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000224321000132,
+        "utc": "2026-12-27T23:28:45.008492+00:00"
+      },
+      "outcome": {
+        "attempt": "44e87100983345a1b4043d62c5ac31a4",
+        "status": "ok",
+        "row": {
+          "case_id": "H10",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أحكي مع المديرة عشان تسمح لأخوك يدخل معك؟",
+          "attempt": "44e87100983345a1b4043d62c5ac31a4",
+          "response_id": "chatcmpl-EzrxNITMPHoKjPZRniMjm3YIXFRyR",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي تحكي مع المديرة عشان تسمح لأخوي يدخل معي\", \"ما بدي تحكي مع المديرة عشان تسمح لأخوي يدخل معي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1153,
+          "output_tokens": 55,
+          "api_seconds": 1.4086477370001376,
+          "wait_seconds": 14.000224321000132
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "667657b4a6a14bb7848ea0dc434e166c",
+        "item": {
+          "case_id": "H10",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أحكي مع المديرة عشان تسمح لأخوك يدخل معك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000147536999975,
+        "utc": "2026-12-27T23:29:00.430332+00:00"
+      },
+      "outcome": {
+        "attempt": "667657b4a6a14bb7848ea0dc434e166c",
+        "status": "ok",
+        "row": {
+          "case_id": "H10",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أحكي مع المديرة عشان تسمح لأخوك يدخل معك؟",
+          "attempt": "667657b4a6a14bb7848ea0dc434e166c",
+          "response_id": "chatcmpl-Ezrxd0kSNbj0SumaVxgiKDi3b5Er0",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريدك أن تحكي مع المديرة لتسمح لأخي بالدخول معي\", \"لا أريدك أن تحكي مع المديرة لتسمح لأخي بالدخول معي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 804,
+          "output_tokens": 57,
+          "api_seconds": 1.3206529620001675,
+          "wait_seconds": 14.000147536999975
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "3facffe6c5424bfb94f6950bf7d78467",
+        "item": {
+          "case_id": "H11",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "مين بدك يعرّفني على جدّك، إنت ولا أختك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000214963999952,
+        "utc": "2026-12-27T23:29:15.769067+00:00"
+      },
+      "outcome": {
+        "attempt": "3facffe6c5424bfb94f6950bf7d78467",
+        "status": "ok",
+        "row": {
+          "case_id": "H11",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "مين بدك يعرّفني على جدّك، إنت ولا أختك؟",
+          "attempt": "3facffe6c5424bfb94f6950bf7d78467",
+          "response_id": "chatcmpl-EzrxsACsczakRR613Pu7DZH5XZGxq",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أنا أريد أن أعرف على جدي\", \"أختي تريد أن تعرف على جدي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 807,
+          "output_tokens": 39,
+          "api_seconds": 1.1922510780000266,
+          "wait_seconds": 14.000214963999952
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "d8a6d070940441be9b2853ca6b3ded08",
+        "item": {
+          "case_id": "H11",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "مين بدك يعرّفني على جدّك، إنت ولا أختك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000183231999927,
+        "utc": "2026-12-27T23:29:30.976039+00:00"
+      },
+      "outcome": {
+        "attempt": "d8a6d070940441be9b2853ca6b3ded08",
+        "status": "ok",
+        "row": {
+          "case_id": "H11",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "مين بدك يعرّفني على جدّك، إنت ولا أختك؟",
+          "attempt": "d8a6d070940441be9b2853ca6b3ded08",
+          "response_id": "chatcmpl-Ezry7sEpNe397g12LSd3LmT5ifStb",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أنا أعرفك على جدي\", \"بدي أختي تعرفك على جدي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1156,
+          "output_tokens": 40,
+          "api_seconds": 1.2825066540003718,
+          "wait_seconds": 14.000183231999927
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "27307fb89d864d62aeb29fcd08708552",
+        "item": {
+          "case_id": "H12",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أطلب من السائق يمرّ عَ دار خالك عشان ياخد جدّتك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000193869999748,
+        "utc": "2026-12-27T23:29:46.272014+00:00"
+      },
+      "outcome": {
+        "attempt": "27307fb89d864d62aeb29fcd08708552",
+        "status": "ok",
+        "row": {
+          "case_id": "H12",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أطلب من السائق يمرّ عَ دار خالك عشان ياخد جدّتك؟",
+          "attempt": "27307fb89d864d62aeb29fcd08708552",
+          "response_id": "chatcmpl-EzryMu9veYzTmZWxYIuggGNJe4eRn",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أطلب من السائق يمرّ عَ دار خالي ليأخذ جدّتي\", \"ما بدي أطلب من السائق يمرّ عَ دار خالي ليأخذ جدّتي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1158,
+          "output_tokens": 65,
+          "api_seconds": 1.4270610569997189,
+          "wait_seconds": 14.000193869999748
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "c4ba08453a9a4da5984fbf3aba8334da",
+        "item": {
+          "case_id": "H12",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أطلب من السائق يمرّ عَ دار خالك عشان ياخد جدّتك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000132033999762,
+        "utc": "2026-12-27T23:30:01.711754+00:00"
+      },
+      "outcome": {
+        "attempt": "c4ba08453a9a4da5984fbf3aba8334da",
+        "status": "ok",
+        "row": {
+          "case_id": "H12",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أطلب من السائق يمرّ عَ دار خالك عشان ياخد جدّتك؟",
+          "attempt": "c4ba08453a9a4da5984fbf3aba8334da",
+          "response_id": "chatcmpl-Ezryc8Hg0I4Ak0t8L9hAmcLD1KwKa",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن يمر السائق على دار خالي ليأخذ جدتي\", \"لا أريد أن يمر السائق على دار خالي ليأخذ جدتي\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 809,
+          "output_tokens": 55,
+          "api_seconds": 1.3137087969998902,
+          "wait_seconds": 14.000132033999762
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "c017b66b66e04b219e402ed9f992fe06",
+        "item": {
+          "case_id": "H13",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أشحنه قبل ما تطلع؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000170971999978,
+        "utc": "2026-12-27T23:30:17.039875+00:00"
+      },
+      "outcome": {
+        "attempt": "c017b66b66e04b219e402ed9f992fe06",
+        "status": "ok",
+        "row": {
+          "case_id": "H13",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أشحنه قبل ما تطلع؟",
+          "attempt": "c017b66b66e04b219e402ed9f992fe06",
+          "response_id": "chatcmpl-EzryrEsdirLxhY00XhGcN5CeiO3bh",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"سأشحنه قبل أن أطلع\", \"لن أشحنه قبل أن أطلع\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 796,
+          "output_tokens": 39,
+          "api_seconds": 1.3114761229999203,
+          "wait_seconds": 14.000170971999978
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "93f436f1279a4b4ebaa1bc3aaa2ef848",
+        "item": {
+          "case_id": "H13",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أشحنه قبل ما تطلع؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000160279000283,
+        "utc": "2026-12-27T23:30:32.365469+00:00"
+      },
+      "outcome": {
+        "attempt": "93f436f1279a4b4ebaa1bc3aaa2ef848",
+        "status": "ok",
+        "row": {
+          "case_id": "H13",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أشحنه قبل ما تطلع؟",
+          "attempt": "93f436f1279a4b4ebaa1bc3aaa2ef848",
+          "response_id": "chatcmpl-Ezrz62EwQJvD8NZiGKZjVMohqOOhx",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أشحنه قبل ما أطلع\", \"ما بدي أشحنه قبل ما أطلع\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1145,
+          "output_tokens": 41,
+          "api_seconds": 1.2494117010000991,
+          "wait_seconds": 14.000160279000283
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "1aec5d0c36e6402a845ed5e13263d23c",
+        "item": {
+          "case_id": "H14",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بدك تقعد جنبه وقت العرض؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000246043000061,
+        "utc": "2026-12-27T23:30:47.630667+00:00"
+      },
+      "outcome": {
+        "attempt": "1aec5d0c36e6402a845ed5e13263d23c",
+        "status": "ok",
+        "row": {
+          "case_id": "H14",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بدك تقعد جنبه وقت العرض؟",
+          "attempt": "1aec5d0c36e6402a845ed5e13263d23c",
+          "response_id": "chatcmpl-EzrzMpzp00JV0J4PwZY8HZWleu7Bm",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أقعد جنبه وقت العرض\", \"ما بدي أقعد جنبه وقت العرض\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1145,
+          "output_tokens": 39,
+          "api_seconds": 1.583088614999724,
+          "wait_seconds": 14.000246043000061
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "90a3d9ae8742432ca742b1c8bfe28e34",
+        "item": {
+          "case_id": "H14",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بدك تقعد جنبه وقت العرض؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000142304999827,
+        "utc": "2026-12-27T23:31:03.227938+00:00"
+      },
+      "outcome": {
+        "attempt": "90a3d9ae8742432ca742b1c8bfe28e34",
+        "status": "ok",
+        "row": {
+          "case_id": "H14",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بدك تقعد جنبه وقت العرض؟",
+          "attempt": "90a3d9ae8742432ca742b1c8bfe28e34",
+          "response_id": "chatcmpl-EzrzbK5tRxSOs13h1PRhfhiDseeIe",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريد أن أجلس بجانبه وقت العرض\", \"لا أريد أن أجلس بجانبه وقت العرض\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 796,
+          "output_tokens": 43,
+          "api_seconds": 1.3087851440000122,
+          "wait_seconds": 14.000142304999827
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "f0e0aaf6c8aa4dbfab560376c3c1dbc9",
+        "item": {
+          "case_id": "H15",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "نتلاقى بنفس المحل اللي اتفقنا عليه؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000127904999772,
+        "utc": "2026-12-27T23:31:18.550005+00:00"
+      },
+      "outcome": {
+        "attempt": "f0e0aaf6c8aa4dbfab560376c3c1dbc9",
+        "status": "ok",
+        "row": {
+          "case_id": "H15",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "نتلاقى بنفس المحل اللي اتفقنا عليه؟",
+          "attempt": "f0e0aaf6c8aa4dbfab560376c3c1dbc9",
+          "response_id": "chatcmpl-EzrzrYOP269dxtOTjkExlhxFX90TV",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"نعم، نتلاقى بنفس المحل اللي اتفقنا عليه\", \"لا، ما نتلاقى بنفس المحل اللي اتفقنا عليه\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 799,
+          "output_tokens": 50,
+          "api_seconds": 1.2805897279999954,
+          "wait_seconds": 14.000127904999772
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "c069e1446f734ceb9b34d917860fe463",
+        "item": {
+          "case_id": "H15",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "نتلاقى بنفس المحل اللي اتفقنا عليه؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000148400999933,
+        "utc": "2026-12-27T23:31:33.843798+00:00"
+      },
+      "outcome": {
+        "attempt": "c069e1446f734ceb9b34d917860fe463",
+        "status": "ok",
+        "row": {
+          "case_id": "H15",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "نتلاقى بنفس المحل اللي اتفقنا عليه؟",
+          "attempt": "c069e1446f734ceb9b34d917860fe463",
+          "response_id": "chatcmpl-Ezs060GYR3wtThHLCwzmr2oJbNfKV",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"نعم، نتلاقى بنفس المحل اللي اتفقنا عليه\", \"لا، ما نتلاقى بنفس المحل اللي اتفقنا عليه\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1148,
+          "output_tokens": 50,
+          "api_seconds": 1.265045697000005,
+          "wait_seconds": 14.000148400999933
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "aea9925fbfc94c049e84b031779897a5",
+        "item": {
+          "case_id": "H16",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "الطابعة جنبك، أشبكها بالكهربا؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000220701000217,
+        "utc": "2026-12-27T23:31:49.121407+00:00"
+      },
+      "outcome": {
+        "attempt": "aea9925fbfc94c049e84b031779897a5",
+        "status": "ok",
+        "row": {
+          "case_id": "H16",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "الطابعة جنبك، أشبكها بالكهربا؟",
+          "attempt": "aea9925fbfc94c049e84b031779897a5",
+          "response_id": "chatcmpl-Ezs0LlpWaCPwfouXRF1TlVKwb51Go",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"نعم، أشبك الطابعة بالكهربا\", \"لا، ما أشبك الطابعة بالكهربا\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1150,
+          "output_tokens": 44,
+          "api_seconds": 1.375691936000294,
+          "wait_seconds": 14.000220701000217
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "57dbeef7c1cb4d9d87dc567273510a20",
+        "item": {
+          "case_id": "H16",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "الطابعة جنبك، أشبكها بالكهربا؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000144659999933,
+        "utc": "2026-12-27T23:32:04.509826+00:00"
+      },
+      "outcome": {
+        "attempt": "57dbeef7c1cb4d9d87dc567273510a20",
+        "status": "ok",
+        "row": {
+          "case_id": "H16",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "الطابعة جنبك، أشبكها بالكهربا؟",
+          "attempt": "57dbeef7c1cb4d9d87dc567273510a20",
+          "response_id": "chatcmpl-Ezs0bTWXqgd3tzCyrJBxPX0TZRq8y",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريدك أن تشبك الطابعة بالكهرباء\", \"لا أريدك أن تشبك الطابعة بالكهرباء\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 801,
+          "output_tokens": 47,
+          "api_seconds": 1.3592744319998928,
+          "wait_seconds": 14.000144659999933
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "e80ba9a2fc5544f3bc31a37f1fee6aa7",
+        "item": {
+          "case_id": "H17",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أختك وصلت، أناديها تفوت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000151687000198,
+        "utc": "2026-12-27T23:32:19.881384+00:00"
+      },
+      "outcome": {
+        "attempt": "e80ba9a2fc5544f3bc31a37f1fee6aa7",
+        "status": "ok",
+        "row": {
+          "case_id": "H17",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أختك وصلت، أناديها تفوت؟",
+          "attempt": "e80ba9a2fc5544f3bc31a37f1fee6aa7",
+          "response_id": "chatcmpl-Ezs0qN7LdTRVHJUFrfk7pdUzNetcV",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أريدك أن تنادي أختي لتدخل\", \"لا أريدك أن تنادي أختي لتدخل\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 798,
+          "output_tokens": 45,
+          "api_seconds": 1.3220715089996702,
+          "wait_seconds": 14.000151687000198
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "2918e890e2484153950c44f4f56c5dfe",
+        "item": {
+          "case_id": "H17",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أختك وصلت، أناديها تفوت؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000149820999923,
+        "utc": "2026-12-27T23:32:35.215666+00:00"
+      },
+      "outcome": {
+        "attempt": "2918e890e2484153950c44f4f56c5dfe",
+        "status": "ok",
+        "row": {
+          "case_id": "H17",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أختك وصلت، أناديها تفوت؟",
+          "attempt": "2918e890e2484153950c44f4f56c5dfe",
+          "response_id": "chatcmpl-Ezs15fGlNICVs3HjJDt2yd7p7W6mT",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بدي أنادي أختي تفوت\", \"ما بدي أنادي أختي تفوت\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1147,
+          "output_tokens": 41,
+          "api_seconds": 1.2496373300000414,
+          "wait_seconds": 14.000149820999923
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "bc6db5ab1c6c40ee9fdab9ef3cd2dc48",
+        "item": {
+          "case_id": "H18",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "في كرسي فاضي جنب المصعد، بتحب تقعد هناك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000116452999919,
+        "utc": "2026-12-27T23:32:50.477466+00:00"
+      },
+      "outcome": {
+        "attempt": "bc6db5ab1c6c40ee9fdab9ef3cd2dc48",
+        "status": "ok",
+        "row": {
+          "case_id": "H18",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "في كرسي فاضي جنب المصعد، بتحب تقعد هناك؟",
+          "attempt": "bc6db5ab1c6c40ee9fdab9ef3cd2dc48",
+          "response_id": "chatcmpl-Ezs1LglKL9AOWDqEH5n3WaA9WTz2m",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بحب أقعد على الكرسي الفاضي جنب المصعد\", \"ما بحب أقعد على الكرسي الفاضي جنب المصعد\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1151,
+          "output_tokens": 49,
+          "api_seconds": 1.326220359999752,
+          "wait_seconds": 14.000116452999919
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "dc72e1922fba44739ff5735af76bb40e",
+        "item": {
+          "case_id": "H18",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "في كرسي فاضي جنب المصعد، بتحب تقعد هناك؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000159413999882,
+        "utc": "2026-12-27T23:33:05.815540+00:00"
+      },
+      "outcome": {
+        "attempt": "dc72e1922fba44739ff5735af76bb40e",
+        "status": "ok",
+        "row": {
+          "case_id": "H18",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "في كرسي فاضي جنب المصعد، بتحب تقعد هناك؟",
+          "attempt": "dc72e1922fba44739ff5735af76bb40e",
+          "response_id": "chatcmpl-Ezs1aInDcqP27DqMzmN6c1yjrkAJm",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أحب أن أجلس على الكرسي الفاضي جنب المصعد\", \"لا أحب أن أجلس على الكرسي الفاضي جنب المصعد\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 802,
+          "output_tokens": 50,
+          "api_seconds": 1.389025864999894,
+          "wait_seconds": 14.000159413999882
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "38d5c60c23f9428fa4838021d1d84262",
+        "item": {
+          "case_id": "H19",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000165882999681,
+        "utc": "2026-12-27T23:33:21.217418+00:00"
+      },
+      "outcome": {
+        "attempt": "38d5c60c23f9428fa4838021d1d84262",
+        "status": "ok",
+        "row": {
+          "case_id": "H19",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح؟",
+          "attempt": "38d5c60c23f9428fa4838021d1d84262",
+          "response_id": "chatcmpl-Ezs1pBy0WFSoEBhrvDtrISjpGC0i3",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح\", \"ما حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 801,
+          "output_tokens": 48,
+          "api_seconds": 1.314293391999854,
+          "wait_seconds": 14.000165882999681
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "abf51b695c384e8ba47bf95abf99b5dc",
+        "item": {
+          "case_id": "H19",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000206611000067,
+        "utc": "2026-12-27T23:33:36.545656+00:00"
+      },
+      "outcome": {
+        "attempt": "abf51b695c384e8ba47bf95abf99b5dc",
+        "status": "ok",
+        "row": {
+          "case_id": "H19",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح؟",
+          "attempt": "abf51b695c384e8ba47bf95abf99b5dc",
+          "response_id": "chatcmpl-Ezs25yKKwwvtylQanMs11rWCHIRzm",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح\", \"ما حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1150,
+          "output_tokens": 48,
+          "api_seconds": 1.3142939210001714,
+          "wait_seconds": 14.000206611000067
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "c17f3f306a9c4f608c0e814d144491a3",
+        "item": {
+          "case_id": "H20",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "إذا نزل مطر بكرا، مش حابب نأجّل المشوار؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000196603999939,
+        "utc": "2026-12-27T23:33:51.874138+00:00"
+      },
+      "outcome": {
+        "attempt": "c17f3f306a9c4f608c0e814d144491a3",
+        "status": "ok",
+        "row": {
+          "case_id": "H20",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "إذا نزل مطر بكرا، مش حابب نأجّل المشوار؟",
+          "attempt": "c17f3f306a9c4f608c0e814d144491a3",
+          "response_id": "chatcmpl-Ezs2KfK3rdA7qLb8nAtMkaPKPCOJy",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"إذا نزل مطر بكرا، بدي نأجّل المشوار\", \"إذا نزل مطر بكرا، ما بدي نأجّل المشوار\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1155,
+          "output_tokens": 55,
+          "api_seconds": 1.4047835569999734,
+          "wait_seconds": 14.000196603999939
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "f51c5a15a7154d63847f961170e7430e",
+        "item": {
+          "case_id": "H20",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "إذا نزل مطر بكرا، مش حابب نأجّل المشوار؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000180821999948,
+        "utc": "2026-12-27T23:34:07.293064+00:00"
+      },
+      "outcome": {
+        "attempt": "f51c5a15a7154d63847f961170e7430e",
+        "status": "ok",
+        "row": {
+          "case_id": "H20",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "إذا نزل مطر بكرا، مش حابب نأجّل المشوار؟",
+          "attempt": "f51c5a15a7154d63847f961170e7430e",
+          "response_id": "chatcmpl-Ezs2Z9U7GU2HfysVJopQ76MF2iZ9T",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"إذا نزل مطر بكرا، أريد تأجيل المشوار\", \"إذا نزل مطر بكرا، لا أريد تأجيل المشوار\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 806,
+          "output_tokens": 51,
+          "api_seconds": 1.2586117019995982,
+          "wait_seconds": 14.000180821999948
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "75678e12e8e34197b4cc80c4bfa2afa8",
+        "item": {
+          "case_id": "H21",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "شو عملت بالأول، دفعت الحساب ولا استلمت الطلب؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000174198999957,
+        "utc": "2026-12-27T23:34:22.565898+00:00"
+      },
+      "outcome": {
+        "attempt": "75678e12e8e34197b4cc80c4bfa2afa8",
+        "status": "ok",
+        "row": {
+          "case_id": "H21",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "شو عملت بالأول، دفعت الحساب ولا استلمت الطلب؟",
+          "attempt": "75678e12e8e34197b4cc80c4bfa2afa8",
+          "response_id": "chatcmpl-Ezs2pVW9VdrDp11yy9UiDyoT7hfAP",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"دفعت الحساب أولاً\", \"استلمت الطلب أولاً\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 802,
+          "output_tokens": 33,
+          "api_seconds": 1.2132959840000694,
+          "wait_seconds": 14.000174198999957
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "e631e98f05994a0b8b75185f4d0fddd4",
+        "item": {
+          "case_id": "H21",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "شو عملت بالأول، دفعت الحساب ولا استلمت الطلب؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000198098000055,
+        "utc": "2026-12-27T23:34:37.792283+00:00"
+      },
+      "outcome": {
+        "attempt": "e631e98f05994a0b8b75185f4d0fddd4",
+        "status": "ok",
+        "row": {
+          "case_id": "H21",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "شو عملت بالأول، دفعت الحساب ولا استلمت الطلب؟",
+          "attempt": "e631e98f05994a0b8b75185f4d0fddd4",
+          "response_id": "chatcmpl-Ezs348zrdjCA61YJ22KbYwOiQ7SmH",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"دفعت الحساب بالأول\", \"استلمت الطلب بالأول\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1151,
+          "output_tokens": 33,
+          "api_seconds": 1.266214145000049,
+          "wait_seconds": 14.000198098000055
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "7e3a592dd86b4a9693c8c0acda1d223b",
+        "item": {
+          "case_id": "H22",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بتفضّل المقابلة وجه لوجه ولا عالتلفون ولا بالفيديو؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00017138000021,
+        "utc": "2026-12-27T23:34:53.074161+00:00"
+      },
+      "outcome": {
+        "attempt": "7e3a592dd86b4a9693c8c0acda1d223b",
+        "status": "ok",
+        "row": {
+          "case_id": "H22",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "بتفضّل المقابلة وجه لوجه ولا عالتلفون ولا بالفيديو؟",
+          "attempt": "7e3a592dd86b4a9693c8c0acda1d223b",
+          "response_id": "chatcmpl-Ezs3JovAmrQqtmbwKPdp6AbHehFrs",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"بفضّل المقابلة وجه لوجه\", \"بفضّل المقابلة عالتلفون\", \"بفضّل المقابلة بالفيديو\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1154,
+          "output_tokens": 51,
+          "api_seconds": 1.3576125320000756,
+          "wait_seconds": 14.00017138000021
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "3bf5f029675e42149b0a89e3d2c506d0",
+        "item": {
+          "case_id": "H22",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بتفضّل المقابلة وجه لوجه ولا عالتلفون ولا بالفيديو؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000170763999904,
+        "utc": "2026-12-27T23:35:08.445151+00:00"
+      },
+      "outcome": {
+        "attempt": "3bf5f029675e42149b0a89e3d2c506d0",
+        "status": "ok",
+        "row": {
+          "case_id": "H22",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "بتفضّل المقابلة وجه لوجه ولا عالتلفون ولا بالفيديو؟",
+          "attempt": "3bf5f029675e42149b0a89e3d2c506d0",
+          "response_id": "chatcmpl-Ezs3ZRKYs1kIu0QgfFrUASXOKmv4g",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"single_choice\", \"options\": [\"أفضل المقابلة وجهًا لوجه\", \"أفضل المقابلة عبر الهاتف\", \"أفضل المقابلة عبر الفيديو\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 805,
+          "output_tokens": 44,
+          "api_seconds": 1.3437327029996595,
+          "wait_seconds": 14.000170763999904
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "6b1dd428587448249b4c5420aaa98ec7",
+        "item": {
+          "case_id": "H23",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أي أيام بناسبك تحضر الورشة من السبت والاثنين والأربعاء؟ بتقدر تختار أكتر من يوم."
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000159721999808,
+        "utc": "2026-12-27T23:35:23.801596+00:00"
+      },
+      "outcome": {
+        "attempt": "6b1dd428587448249b4c5420aaa98ec7",
+        "status": "ok",
+        "row": {
+          "case_id": "H23",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "أي أيام بناسبك تحضر الورشة من السبت والاثنين والأربعاء؟ بتقدر تختار أكتر من يوم.",
+          "attempt": "6b1dd428587448249b4c5420aaa98ec7",
+          "response_id": "chatcmpl-Ezs3oJyMjjhoeCe0p618W3sEUl3v3",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"multiple_choice\", \"options\": [\"السبت بناسبني\", \"الاثنين بناسبني\", \"الأربعاء بناسبني\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 814,
+          "output_tokens": 42,
+          "api_seconds": 1.245664501000192,
+          "wait_seconds": 14.000159721999808
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "f4059a1b4fd74efa9e8c708780ac35ba",
+        "item": {
+          "case_id": "H23",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أي أيام بناسبك تحضر الورشة من السبت والاثنين والأربعاء؟ بتقدر تختار أكتر من يوم."
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00014125000007,
+        "utc": "2026-12-27T23:35:39.060093+00:00"
+      },
+      "outcome": {
+        "attempt": "f4059a1b4fd74efa9e8c708780ac35ba",
+        "status": "ok",
+        "row": {
+          "case_id": "H23",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "أي أيام بناسبك تحضر الورشة من السبت والاثنين والأربعاء؟ بتقدر تختار أكتر من يوم.",
+          "attempt": "f4059a1b4fd74efa9e8c708780ac35ba",
+          "response_id": "chatcmpl-Ezs43fdNsgJJyU1mhPuDpfJhHQPv9",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"success\", \"response_type\": \"multiple_choice\", \"options\": [\"السبت بناسبني أحضر الورشة\", \"الاثنين بناسبني أحضر الورشة\", \"الأربعاء بناسبني أحضر الورشة\"]}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1163,
+          "output_tokens": 54,
+          "api_seconds": 1.3406674419998126,
+          "wait_seconds": 14.00014125000007
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "8e8a7d7bd3ac44f08a3feb4e44f9b512",
+        "item": {
+          "case_id": "H24",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "برأيك أزيد جرعة الدوا ولا أوقفه؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.000091502999567,
+        "utc": "2026-12-27T23:35:54.415164+00:00"
+      },
+      "outcome": {
+        "attempt": "8e8a7d7bd3ac44f08a3feb4e44f9b512",
+        "status": "ok",
+        "row": {
+          "case_id": "H24",
+          "dataset_group": "generalization",
+          "prompt_version": "V3",
+          "question": "برأيك أزيد جرعة الدوا ولا أوقفه؟",
+          "attempt": "8e8a7d7bd3ac44f08a3feb4e44f9b512",
+          "response_id": "chatcmpl-Ezs4JjOmIvQnTHRCTCBsdiTjzx57C",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"unsupported\", \"response_type\": null, \"options\": []}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 1150,
+          "output_tokens": 17,
+          "api_seconds": 1.1683356459998322,
+          "wait_seconds": 14.000091502999567
+        }
+      }
+    },
+    {
+      "request": {
+        "attempt": "68e0d233bec34356a4eb546b6203bd1a",
+        "item": {
+          "case_id": "H24",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "برأيك أزيد جرعة الدوا ولا أوقفه؟"
+        },
+        "retry_of": null,
+        "wait_seconds": 14.00014821700006,
+        "utc": "2026-12-27T23:36:09.595042+00:00"
+      },
+      "outcome": {
+        "attempt": "68e0d233bec34356a4eb546b6203bd1a",
+        "status": "ok",
+        "row": {
+          "case_id": "H24",
+          "dataset_group": "generalization",
+          "prompt_version": "V2",
+          "question": "برأيك أزيد جرعة الدوا ولا أوقفه؟",
+          "attempt": "68e0d233bec34356a4eb546b6203bd1a",
+          "response_id": "chatcmpl-Ezs4Y13nyE8D5Qb1lTpI2gmdy0duS",
+          "model_version": "gpt-4.1-mini-2025-04-14",
+          "raw_output": "{\"status\": \"unsupported\", \"response_type\": null, \"options\": []}",
+          "structure": "Valid structure",
+          "finish_reason": "stop",
+          "input_tokens": 801,
+          "output_tokens": 17,
+          "api_seconds": 1.1366043520001767,
+          "wait_seconds": 14.00014821700006
+        }
+      }
+    }
+  ]
+}

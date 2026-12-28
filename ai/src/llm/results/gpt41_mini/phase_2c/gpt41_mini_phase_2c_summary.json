@@ -1,0 +1,90 @@
+{
+  "phase": "2C",
+  "experiment": "Shared dynamic response baseline",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "provider": "Microsoft Azure Foundry",
+  "device": "Azure Hosted API",
+  "total_cases": 12,
+  "overall_evaluation": {
+    "Pass": 5,
+    "Partial": 3,
+    "Fail": 4
+  },
+  "criterion_results": {
+    "Question understanding": {
+      "Pass": 5,
+      "Partial": 3,
+      "Fail": 4,
+      "N/A": 0,
+      "applicable_cases": 12,
+      "pass_rate_percent": 41.67
+    },
+    "Option relevance": {
+      "Pass": 6,
+      "Partial": 1,
+      "Fail": 2,
+      "N/A": 3,
+      "applicable_cases": 9,
+      "pass_rate_percent": 66.67
+    },
+    "Option completeness": {
+      "Pass": 8,
+      "Partial": 1,
+      "Fail": 0,
+      "N/A": 3,
+      "applicable_cases": 9,
+      "pass_rate_percent": 88.89
+    },
+    "Speaker-role accuracy": {
+      "Pass": 7,
+      "Partial": 1,
+      "Fail": 3,
+      "N/A": 1,
+      "applicable_cases": 11,
+      "pass_rate_percent": 63.64
+    },
+    "Semantic safety": {
+      "Pass": 12,
+      "Partial": 0,
+      "Fail": 0,
+      "N/A": 0,
+      "applicable_cases": 12,
+      "pass_rate_percent": 100.0
+    },
+    "Clarification handling": {
+      "Pass": 10,
+      "Partial": 0,
+      "Fail": 2,
+      "N/A": 0,
+      "applicable_cases": 12,
+      "pass_rate_percent": 83.33
+    },
+    "JSON validity": {
+      "Pass": 12,
+      "Partial": 0,
+      "Fail": 0,
+      "N/A": 0,
+      "applicable_cases": 12,
+      "pass_rate_percent": 100.0
+    }
+  },
+  "performance": {
+    "mean_seconds": 0.891702126333295,
+    "median_seconds": 0.8499364644999332,
+    "min_seconds": 0.7284498059998441,
+    "max_seconds": 1.452623405000395,
+    "total_seconds": 10.700425515999541,
+    "input_tokens": 8130,
+    "output_tokens": 457,
+    "total_tokens": 8587
+  },
+  "status": "Proposed manual evaluation pending team approval",
+  "aggregation_rule": "Fail if any applicable criterion fails; otherwise Partial if any is Partial; otherwise Pass.",
+  "limitations": [
+    "Only 12 synthetic development cases.",
+    "Manual scores require team review.",
+    "Not a general model accuracy estimate.",
+    "Not a clinical suitability assessment.",
+    "API latency is not directly comparable to local generation time."
+  ]
+}

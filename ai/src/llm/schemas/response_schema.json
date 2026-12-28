@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fahmak experimental patient choices",
+  "type": "object",
+  "required": [
+    "status",
+    "response_type",
+    "options"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "success",
+        "clarification_required",
+        "unsupported"
+      ]
+    },
+    "response_type": {
+      "enum": [
+        "single_choice",
+        "multiple_choice",
+        null
+      ]
+    },
+    "options": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "[ء-غف-يٱ-ۓ]",
+        "description": "Short Arabic label from the patient's perspective."
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "success"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "response_type": {
+        "type": "string"
+      },
+      "options": {
+        "minItems": 2
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "response_type": {
+        "type": "null"
+      },
+      "options": {
+        "maxItems": 0
+      }
+    }
+  }
+}

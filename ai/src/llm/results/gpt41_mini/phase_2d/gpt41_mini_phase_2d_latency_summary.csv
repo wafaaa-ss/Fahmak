@@ -1,0 +1,5 @@
+﻿dataset_group,prompt_version,completed,paced_requests,mean_recorded_seconds,mean_estimated_api_seconds
+generalization,V1,12,12,11.263778513166661,1.2637785131666608
+generalization,V2,12,12,11.302043455166617,1.302043455166616
+regression,V1,12,7,6.940892200333337,1.107558867000004
+regression,V2,12,7,6.960165584833248,1.1268322514999152
