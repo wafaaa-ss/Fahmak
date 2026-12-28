@@ -21,7 +21,7 @@ from ai.src.preprocessing.text_normalizer import normalize_arabic
 from ai.src.speech.semantic_validation import confirm_question
 from ai.src.speech.speech_service import SpeechService, DEFAULT_ADAPTER
 from .policy import Question, Reply, respond, technical
-from . import reviews, runtime
+from . import policy, reviews, runtime
 from ai.src.llm.service import VERSION
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -104,7 +104,9 @@ def health():
                 azure_connectivity="unverified",
                 review_configured=reviews.configured,
                 review_available=capacity,
-                dynamic_generation="conditional_per_question" if REVIEW and capacity else "disabled",
+                azure_requests_remaining=policy.remaining,
+                dynamic_generation=("disabled" if not REVIEW or not capacity else
+                                    "conditional_per_question" if policy.remaining else "budget_exhausted"),
                 prompt=os.getenv("FAHMAK_PROMPT","V2") if os.getenv("FAHMAK_PROMPT","V2") in ("V2","V3") else "invalid",
                 model_version=VERSION, llm_review_enabled=REVIEW and reviews.available(),
                 generated_display_policy="human_approval_only")

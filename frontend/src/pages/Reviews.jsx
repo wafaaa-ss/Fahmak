@@ -71,7 +71,7 @@ export function Reviews() {
   }
 
   return <main className="review-workspace" id="main-content" tabIndex={-1}>
-    <PageHeading title="مراجعة خيارات فاهمك" sub="للمراجع المخوّل فقط • استخدم جلسة منفصلة عن المريض." />
+    <PageHeading title="مراجعة خيارات فاهمك" sub="للمراجع المخوّل فقط • إذا فتحت الرابط من جلسة المريض، انسخ عنوان الصفحة إلى نافذة خاصة منفصلة قبل إدخال الرمز." />
     {message && <p role="status">{message}</p>}
     {items === null ? <Panel>
       <form autoComplete="off" onSubmit={event => {

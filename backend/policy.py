@@ -1,6 +1,8 @@
 """Narrow synthetic demonstration policy. Nothing here grants LLM display permission."""
 import json
 import re
+import os
+from threading import Lock
 from typing import Literal
 
 from jsonschema import Draft202012Validator
@@ -35,12 +37,35 @@ class Reply(BaseModel):
     failure_stage: Literal["routing", "eligibility", "azure", "validation", "configuration"] | None = None
 
 
-# Exact text + matching intent only. Never use fuzzy matching for display.
+# Canonical response sets. Only full questions can select one.
 LIBRARY = {
     "بدك تشرب مي؟": ("WATER_REQUEST", "single_choice", ("بدي أشرب مي", "ما بدي أشرب مي")),
     "وين بتحس بوجع؟": ("PAIN_LOCATION", "multiple_choice",
                        ("براسي", "ببطني", "بظهري", "بمكان تاني")),
 }
+# Closed polar forms only. Use existing taxonomy labels, never insert user text.
+POLAR = ("نعم", "لا", "لا أعرف", "لا أستطيع الإجابة", "إجابة أخرى")
+WANT = r"(?:بدك|بتحب|بتحبي|حابب|حابة)"
+FORMS = (
+    (rf"{WANT} (?:تشرب(?:ي)? )?(?:مي|مية|ماء)", LIBRARY["بدك تشرب مي؟"]),
+    (r"وين (?:بتحس(?:ي)? ب(?:ال)?(?:وجع|ألم)|بوجعك|مكان (?:الوجع|الألم))",
+     LIBRARY["وين بتحس بوجع؟"]),
+    (r"(?:(?:في )?عندك (?:وجع|ألم)|بتتوجع(?:ي)?|حاسس(?:ة)? ب(?:وجع|ألم))",
+     ("PAIN_PRESENCE", "single_choice", POLAR)),
+    (rf"{WANT} تنام(?:ي)?", ("SLEEP_REQUEST", "single_choice",
+                             POLAR[:2] + ("لاحقًا",) + POLAR[2:])),
+    (r"(?:بردان(?:ة)?|حران(?:ة)?|حاسس(?:ة)? ب(?:ال)?(?:برد|حر))",
+     ("TEMPERATURE_FEELING", "single_choice",
+      ("برد", "حر", "مناسب") + POLAR[2:])),
+)
+
+
+def library_entry(q):
+    for pattern, entry in FORMS:
+        if re.fullmatch(r"(?:هل )?" + pattern + r" ?[؟?.]?", q):
+            return entry
+
+
 # Closed grammar for a single water preference. No arbitrary slot text.
 WATER_CHOICE = re.compile(
     r"(?:بدك|بتحب|بتفضل) (مي|مية|ماء) (باردة|عادية|فاترة) "
@@ -48,12 +73,51 @@ WATER_CHOICE = re.compile(
 )
 
 
-def verified_intent(q):
-    if q in LIBRARY:
-        return LIBRARY[q][0]
+# A single communicative act, with no free-form suffix or user-provided intent.
+# All forms here have mutually exclusive answers. The reviewer checks meaning,
+# speaker perspective and alternatives, not just the schema.
+DYNAMIC_FORMS = (
+    ("GENERAL_NEEDS", rf"(?:{WANT}|محتاج(?:ة)?) (?:مساعدة|حدا يساعدك)|{WANT} أساعدك"),
+    ("COMFORT_CHECK", r"(?:مرتاح(?:ة)?|حاسس(?:ة)? بالراحة)(?: بهالوضعية| بالسرير)?"),
+    ("SLEEP_REQUEST", rf"{WANT} (?:تغفى|تاخد غفوة|تكمل(?:ي)? نوم)"),
+    ("FOOD_REQUEST", rf"{WANT} (?:تاكل(?:ي)?|تتعشى|تفطر(?:ي)?|تتغدى)"),
+    ("TOILET_REQUEST", rf"{WANT} (?:تروح(?:ي)? (?:عالحمام|على الحمام)|الحمام)"),
+    ("POSITION_CHANGE", rf"{WANT} (?:نغير وضعيتك|أرفع راس السرير|تغير(?:ي)? وضعيتك)"),
+    ("CONTACT_FAMILY", rf"{WANT} (?:أحكي مع |أتصل ب|نحكي مع )(?:أهلك|أخوك|أختك|أمك|أبوك)"),
+    ("PAIN_INTENSITY", r"قديش (?:(?:قوة|شدة) (?:الوجع|الألم)|(?:الوجع|الألم) قوي)"),
+    ("DIZZINESS_PRESENCE", r"(?:عندك |حاسس(?:ة)? ب)دوخة"),
+    ("NAUSEA_PRESENCE", r"(?:عندك |حاسس(?:ة)? ب)غثيان"),
+)
+
+
+def dynamic_intent(q):
     match = WATER_CHOICE.fullmatch(q)
     if match and match[2] != match[3]:
         return "WATER_REQUEST"
+    for intent, pattern in DYNAMIC_FORMS:
+        if re.fullmatch(r"(?:هل )?(?:" + pattern + r")(?: هسا| هلأ)? ?[؟?.]?", q):
+            return intent
+
+
+def verified_intent(q):
+    if entry := library_entry(q):
+        return entry[0]
+    return dynamic_intent(q)
+
+
+# Single-process demo. Reserve before transport, including timeouts and failures.
+_budget = os.getenv("FAHMAK_AZURE_REQUEST_LIMIT", "0")
+remaining = int(_budget) if re.fullmatch("[0-9]{1,6}", _budget) else 0
+_budget_lock = Lock()
+
+
+def reserve_request():
+    global remaining
+    with _budget_lock:
+        if remaining <= 0:
+            return False
+        remaining -= 1
+        return True
 
 
 class ScopeVerifier:
@@ -61,7 +125,16 @@ class ScopeVerifier:
 
     def verify_independent(self, question: str) -> Verdict:
         expected = verified_intent(normalize_arabic(question))
-        return Verdict("single", expected) if expected else Verdict("ambiguous")
+        if expected:
+            return Verdict("single", expected)
+        # Clear topics with no safe equivalent in the supported answer sets.
+        if re.fullmatch(
+            rf"(?:تعبان(?:ة)?|عطشان(?:ة)?|حاسس(?:ة)? ب(?:ال)?(?:تعب|عطش)|"
+            rf"{WANT} ترتاح(?:ي)?|شو (?:الدوا|الدواء) المناسب) ?[؟?.]?",
+            normalize_arabic(question),
+        ):
+            return Verdict("unsupported")
+        return Verdict("ambiguous")
 
 
 def scripted_candidate(question):
@@ -103,14 +176,18 @@ def respond(data, *, fixtures, review_enabled, submit_review=None, reviewed_text
         reason = decision["reason"]
         stage = "eligibility" if reason == "verifier_ambiguous" else "routing"
         return Reply(status="clarification_required", reason=reason, failure_stage=stage)
-    if q in LIBRARY:
-        _, kind, labels = LIBRARY[q]
+    if entry := library_entry(q):
+        _, kind, labels = entry
         payload = dict(status="success", response_type=kind, options=list(labels))
         if not SCHEMA.is_valid(payload):
             return technical("library_invalid")
         return Reply(**payload, allow_response_options=True, reason="demo_library")
+    if dynamic_intent(q) != expected_intent:
+        return Reply(status="unsupported", reason="outside_scope", failure_stage="eligibility")
     if fixtures or not review_enabled or submit_review is None:
         return Reply(status="review_required", reason="generation_disabled", failure_stage="eligibility")
+    if not reserve_request():
+        return Reply(status="review_required", reason="budget_exhausted", failure_stage="eligibility")
     # Only the exclusive choice type is known. No trusted literal answer labels.
     expected = TrustedExpectations(data.question, "single_choice")
     try:

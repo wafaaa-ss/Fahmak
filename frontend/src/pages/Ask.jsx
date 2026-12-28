@@ -20,9 +20,37 @@ function pause(signal) {
     const timer = setTimeout(() => {
       signal.removeEventListener("abort", abort);
       resolve();
-    }, 4000);
+    }, 1000);
     signal.addEventListener("abort", abort, { once: true });
   });
+}
+
+function RequestBudget({ phase }) {
+  const [remaining, setRemaining] = React.useState(null);
+  React.useEffect(() => {
+    const controller = new AbortController();
+    const refresh = async () => {
+      try {
+        const response = await fetch("http://127.0.0.1:8001/health", {
+          cache: "no-store", redirect: "error", signal: controller.signal,
+        });
+        const count = response.ok ? (await response.json()).azure_requests_remaining : null;
+        if (!controller.signal.aborted) setRemaining(Number.isInteger(count) ? count : null);
+      } catch {
+        if (!controller.signal.aborted) setRemaining(null);
+      }
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      controller.abort();
+      window.removeEventListener("focus", refresh);
+    };
+  }, [phase]);
+  return <p className="sub" role="status">
+    طلبات GPT المتبقية على الخادم: <strong>{remaining ?? "غير متاح"}</strong>
+    {" · "}الردود الجاهزة لا تستهلك طلبات.
+  </p>;
 }
 
 export function Ask() {
@@ -39,6 +67,7 @@ export function Ask() {
   const [phase, setPhase] = React.useState("compose");
   const [error, setError] = React.useState("");
   const [showRecorder, setShowRecorder] = React.useState(false);
+  const [reason, setReason] = React.useState("");
   const [pending, setPending] = React.useState(null);
   const request = React.useRef(null);
   const upload = React.useRef(null);
@@ -68,6 +97,11 @@ export function Ask() {
     } catch (e) {
       if (!controller.signal.aborted) {
         if (e.status === 404 || e.status === 409) setPending(null);
+        if (e.status === 404) {
+          setError("انتهت المراجعة أو لم تعد متاحة. ابدأ سؤالًا جديدًا.");
+          setPhase("error");
+          return;
+        }
         setError(e.message);
         setPhase("error");
       }
@@ -138,6 +172,7 @@ export function Ask() {
         }
         setPending(null);
       }
+      setReason(result.reason);
       if (result.status === "clarification_required") {
         setOriginal(first => first || result.original_question || text);
         setRevision(text);
@@ -165,13 +200,23 @@ export function Ask() {
   const busy = {
     reviewing: "جارٍ تسجيل قرارك بشأن النص…",
     transcribing: "جارٍ تحويل الصوت إلى نص. قد يستغرق تحميل النموذج على الجهاز عدة دقائق.",
-    processing: "جارٍ تجهيز خيارات الإجابة…",
+    processing: "جارٍ فهم السؤال وتجهيز الإجابات أو توليدها باستخدام GPT…",
     waiting: "بانتظار مراجعة بشرية. ستظهر الخيارات هنا بعد الموافقة فقط.",
   };
   const messages = {
-    clarify: "لم يتّضح السؤال أو لم تُعتمد خياراته. أعد صياغته بشكل أبسط.",
-    unsupported: "هذا السؤال خارج نطاق فاهمك. تواصل مع الطاقم مباشرة.",
-    review_required: "التوليد أو المراجعة غير متاحين لهذا السؤال حاليًا.",
+    clarify: ({
+      verifier_disagreement: "اختلف تحديد معنى السؤال. وضّح المقصود بكلمات أخرى.",
+      verifier_ambiguous: "لم نتمكّن من التحقق من هذه الصياغة. وضّح المقصود بسؤال واحد.",
+      multiple_questions: "اسأل سؤالًا واحدًا في كل مرة.",
+      multiple_topic_cues: "افصل المواضيع واسأل عن كل موضوع لوحده.",
+      review_rejected: "رفض المراجع الخيارات. عدّل السؤال قبل إرساله.",
+    })[reason] || "السؤال غير واضح. حدّد المقصود وأعد المحاولة.",
+    unsupported: "لا تتوفر خيارات معتمدة لهذا النوع من الأسئلة. استخدم شاشة احتياجاتي أو تواصل مع الطاقم.",
+    review_required: reason === "budget_exhausted"
+      ? "لم يتبقّ طلب توليد مصرح به. لم يُرسَل السؤال إلى الخدمة."
+      : reason === "generation_disabled"
+      ? "توليد الخيارات غير مفعّل حاليًا. لم يُرسل السؤال للمراجعة."
+      : "المراجعة غير متاحة حاليًا.",
     error,
   };
   const needsEdit = (revision !== null && question.trim() === revision.trim()) ||
@@ -181,6 +226,13 @@ export function Ask() {
   return <>
     <PageHeading title="وَجِّه سُؤالًا لِلْمَرِيض"
       sub="للطاقم أو المرافق • راجع السؤال أولًا، والمريض يختار إجابته بنفسه." back="/patient/home" />
+    <RequestBudget phase={phase} />
+    {(phase === "compose" || phase === "waiting") && <div className="row wrap">
+      <a className="btn secondary" href="#/staff/reviews" target="_blank" rel="noopener noreferrer">
+        فتح شاشة المراجع المخوّل
+      </a>
+      <span className="sub small">للمراجعة، افتح الرابط في نافذة خاصة منفصلة عن جلسة المريض.</span>
+    </div>}
     {phase === "compose" ? <>
       <GuidanceBubble mood="listen" text={draft ? "هيك كان سؤالك؟" : guidance.ask.text}
         sub={draft ? "اقرأ النص. إذا كان صحيحًا أكّده كما هو، أو صحّحه أولًا." : guidance.ask.sub} />

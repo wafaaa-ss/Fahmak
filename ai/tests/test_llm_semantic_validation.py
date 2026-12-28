@@ -57,6 +57,7 @@ def offline(monkeypatch):
     monkeypatch.setenv("FAHMAK_PROMPT", "V2")
     monkeypatch.setattr(main, "FIXTURES", False)
     monkeypatch.setattr(main, "REVIEW", True)
+    monkeypatch.setattr(policy, "remaining", 10)
     monkeypatch.setattr(reviews, "configured", True)
     monkeypatch.setattr(reviews, "queue", {})
     token = secrets.token_hex(32)
@@ -167,3 +168,33 @@ def test_review_boundary(offline, action):
             if action == "reject":
                 assert final["status"] == "clarification_required"
         assert staff.post(url, headers=auth, json={"decision": "reject"}).status_code == 409
+
+
+
+@pytest.mark.parametrize("q,intent", [
+    ("محتاجة مساعدة هسا؟", "GENERAL_NEEDS"),
+    ("بدك أساعدك؟", "GENERAL_NEEDS"),
+    ("مرتاح بالسرير؟", "COMFORT_CHECK"),
+    ("بتحب تفطر؟", "FOOD_REQUEST"),
+    ("بدك نغير وضعيتك؟", "POSITION_CHANGE"),
+    ("حابة تروحي عالحمام؟", "TOILET_REQUEST"),
+    ("عندك دوخة؟", "DIZZINESS_PRESENCE"),
+])
+def test_scoped_generation_budget(offline, monkeypatch, q, intent):
+    _, prediction, payload, calls, _, _ = offline
+    monkeypatch.setattr(policy, "remaining", 1)
+    payload.update(success("نعم", "لا"))
+    url = "/api/v1/responses/generate"
+    with TestClient(main.app) as client:
+        def ask(text):
+            return client.post(url, json=dict(question=text, confirmed=True)).json()
+
+        assert ask(q)["reason"] == "verifier_disagreement"
+        prediction.update(intent=intent)
+        for unsafe in ("مش " + q, q + " بدك تنام؟", "شو الدوا المناسب؟", "بدك إياها؟"):
+            assert not ask(unsafe)["allow_response_options"]
+        assert not calls and policy.remaining == 1
+        draft = ask(q)
+        assert draft["reason"] == "pending_human_review" and not draft["options"]
+        assert ask(q)["reason"] == "budget_exhausted"
+        assert calls == [{"role": "user", "content": q}]

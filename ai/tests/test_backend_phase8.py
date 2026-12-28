@@ -23,6 +23,7 @@ def api(monkeypatch):
     monkeypatch.setattr(intent_router, "classify_question", classify)
     monkeypatch.setattr(main, "FIXTURES", False)
     monkeypatch.setattr(main, "REVIEW", True)
+    monkeypatch.setattr(policy, "remaining", 10)
     factory = MagicMock()
     monkeypatch.setattr(policy, "Generator", factory)
     monkeypatch.setattr(main, "pending", {})
@@ -107,7 +108,7 @@ def send(client, ident, text, confirmed=True):
 
 def test_reconfirm_bound_revision(api):
     client, classify, factory = api
-    raw = "بدك مي"
+    raw = "بدك إياها"
     ident = issue(client, raw)
     first = review(client, ident, raw)["draft_id"]
     result = send(client, first, raw).json()
@@ -280,4 +281,33 @@ def test_audio_endpoint_to_reviewed_text(api, monkeypatch):
     result = send(client, reviewed["draft_id"], reviewed["reviewed_text"]).json()
     assert result["status"] == "success" and result["allow_response_options"]
     classify.assert_called_once_with(WATER)
+    factory.assert_not_called()
+
+
+
+@pytest.mark.parametrize("text,intent", [
+    ("بدك مي", "WATER_REQUEST"), ("حابة تشربي مية؟", "WATER_REQUEST"),
+    ("وين بتحسي بالألم؟", "PAIN_LOCATION"), ("وين بوجعك؟", "PAIN_LOCATION"),
+    ("بتتوجع؟", "PAIN_PRESENCE"), ("حاسسة بالبرد؟", "TEMPERATURE_FEELING"),
+    ("بتحب تنام؟", "SLEEP_REQUEST"),
+])
+def test_local_forms_require_agreement(api, text, intent):
+    client, classify, factory = api
+    body = dict(question=text, confirmed=True)
+    classify.return_value.update(intent=intent)
+    result = client.post(URL, json=body).json()
+    assert result["allow_response_options"] and result["reason"] == "demo_library"
+    assert result["options"] == list(policy.library_entry(text)[2])
+    classify.return_value.update(intent="FOOD_REQUEST")
+    blocked = client.post(URL, json=body).json()
+    assert blocked["reason"] == "verifier_disagreement" and not blocked["options"]
+    factory.assert_not_called()
+
+
+@pytest.mark.parametrize("text", ["مش بردان؟", "ما بدك مي؟", "بدك مي ولا تنام؟",
+                                  "عطشان؟", "تعبان؟", "بدك ترتاح؟"])
+def test_no_unsafe_polar_match(api, text):
+    client, _, factory = api
+    result = client.post(URL, json=dict(question=text, confirmed=True)).json()
+    assert not result["allow_response_options"] and not result["options"]
     factory.assert_not_called()

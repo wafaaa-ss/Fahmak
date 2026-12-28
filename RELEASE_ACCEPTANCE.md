@@ -1,10 +1,21 @@
 # Fahmak — Phase 9 acceptance
 
+## Final integration update — hold merge
+
+Local supervised synthetic demonstration only. Await team acceptance, live speaker verification and an authorized human decision on real generated content. No clinical validation. See [startup and review instructions](README.md).
+
+- Final focused checks on the changes following `6f6dbe4` passed. 75 cases via `python -B -m pytest -q -p no:cacheprovider ai/tests/test_backend_phase8.py ai/tests/test_llm_semantic_validation.py --tb=short`, plus the frontend lint and build commands below. These overlap the older suites and should not be added to those totals.
+- Real Chrome and local classifier returned two choices for «بدك مي؟». Manual-style browser selection populated the patient's message. The Shams clip for «بدي مي» entered playback and stopped. No human microphone result from this pass. Earlier real file transcription sometimes changed meaning.
+- A single live GPT-4.1 mini V2 submission for «بدك مساعدة؟» reached pending review with zero visible options. Local process budget moved from 49 to 48 of the original 50. No automatic approval. Separate browser sessions with mock Azure transport previously exercised review approval, display and selection. Rejection, expiry and owner isolation covered offline. The reviewer link needs a separate browser profile. The active page checks about once per second during review.
+- The verifier accepts bounded wording variants and requires classifier agreement. Predefined responses cover water, pain location, pain presence, sleep and temperature. Help, meals, comfort, position changes and dizziness reached the generation gate on this device. Fatigue and rest requests lack safe mappings. F-02 remains blocked. «عندك وجع؟» disagreed with FOOD_REQUEST. Generation is never a generic fallback for OTHER. Low-memory mode and the external model requirements remain unchanged.
+
+## Earlier Phase 9 snapshot — superseded for release decisions
+
 **CONDITIONAL GO** for a supervised, loopback-only hackathon demonstration with synthetic questions and text fallback. Obtain explicit team acceptance before merging. Do not release for real patients, unattended voice interpretation or public hosting. Live human microphone acceptance is still outstanding. If that is mandatory for the demo, hold the release.
 
-Tested tree `51d1aaf1a4fc78d544d71e7b6cda39cf3f192bea` (baseline `96d0998`, main `ab687cd`). The subsequent documentation commit has no runtime changes.
+Tested tree `51d1aaf1a4fc78d544d71e7b6cda39cf3f192bea` (baseline `96d0998`, main `ab687cd`). The table below describes that earlier run only.
 
-## Accounting
+## Historical Phase 9 accounting
 
 | Applicable automated cases | Passed | Failed | Skipped | Blocked |
 |---|---:|---:|---:|---:|
@@ -31,7 +42,7 @@ FastAPI, low-memory mode, one CPU worker, real E5, LinearSVC and independent sco
 | بدك تشرب مي؟ / وين بتحس بوجع؟ | WATER_REQUEST / PAIN_LOCATION agreed; library responses |
 | بدك مي باردة ولا عادية؟ | F-02 open. TEMPERATURE_FEELING conflicts with WATER_REQUEST. Clarification, no generation |
 | بدك مي عادية ولا فاترة؟ | WATER_REQUEST agreed. Eligible in principle. Prior live run reached pending review; no new paid call |
-| وين بتحس بالوجع؟ / بدك تشرب مية؟ | Right candidates, unsupported wording, verifier abstained |
+| وين بتحس بالوجع؟ / بدك تشرب مية؟ | Previously abstained. Both forms now returned library choices in the follow-up |
 | حاسس بالبرد؟ / شو بدك؟ / بدك أفتح التلفزيون؟ | TEMPERATURE_FEELING / GENERAL_NEEDS / OTHER; clarification |
 | بدك إياها؟ / شو الدوا المناسب؟ | UNDERSTANDING / WATER_REQUEST guesses blocked by scope. No medical advice |
 | بدك تشرب مي؟ وين بتحس بوجع؟ | Compound stopped before classifier |
