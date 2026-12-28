@@ -4574,3 +4574,12 @@ body .choice .choice-main:focus-visible {
 .picture .response-symbol svg { width: 90%; height: 90%; }
 .picture.mini .response-symbol { font-size: .78rem; }
 .transcript-original p { white-space: pre-wrap; }
+
+/* Fit approved response markers to narrow cards at large zoom. */
+.answer-grid .choice-main .picture {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.answer-grid .picture .response-symbol { min-width: 0; min-height: 0; }
+.answer-grid .picture .response-symbol svg { min-width: 0; min-height: 0; }

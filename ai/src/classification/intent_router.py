@@ -1,5 +1,6 @@
 """Safety gate for advisory Phase 16 predictions. No response generation."""
 import re
+from inspect import getattr_static
 from dataclasses import dataclass
 from typing import Callable, Literal, Protocol, runtime_checkable
 
@@ -96,7 +97,9 @@ def route_question(question: object, *, source: Literal["text", "asr"] = "text",
         return finish("clarification", prediction["reason"])
 
     try:
-        if isinstance(verifier, IndependentVerifier):
+        # Python 3.11 runtime protocols can trigger dynamic __getattr__.
+        # Require a declared method before dispatching a deferred candidate.
+        if getattr_static(verifier, "verify_independent", None) is not None:
             verdict = verifier.verify_independent(question)
         elif other:
             return finish("unsupported", "other_candidate", "unverified")
