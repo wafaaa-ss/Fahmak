@@ -1,7 +1,7 @@
 """Safety gate for advisory Phase 16 predictions. No response generation."""
 import re
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Callable, Literal, Protocol, runtime_checkable
 
 from ..preprocessing.text_normalizer import normalize_arabic
 from .classifier import classify_question
@@ -16,6 +16,13 @@ class Verdict:
 class SemanticVerifier(Protocol):
     def verify(self, question: str, candidate_intent: str) -> Verdict:
         """Assess the entire original question, including negation."""
+        ...
+
+
+@runtime_checkable
+class IndependentVerifier(Protocol):
+    def verify_independent(self, question: str) -> Verdict:
+        """Assess the entire original question without seeing the prediction."""
         ...
 
 
@@ -53,7 +60,8 @@ def _text_guard(text):
 
 def route_question(question: object, *, source: Literal["text", "asr"] = "text",
                    asr_certain: bool | None = None,
-                   verifier: SemanticVerifier | None = None) -> dict:
+                   verifier: SemanticVerifier | IndependentVerifier | None = None,
+                   classifier: Callable[[str], dict] | None = None) -> dict:
     """Only explicit semantic agreement can confirm a single intent.
 
     ASR callers must identify the source and supply a separate quality signal.
@@ -77,23 +85,34 @@ def route_question(question: object, *, source: Literal["text", "asr"] = "text",
     if guard:
         return finish(*guard)
 
-    prediction = classify_question(question)
+    prediction = (classify_question if classifier is None else classifier)(question)
     candidate = prediction["intent"]
     result.update(candidate_intent=candidate, margin=prediction["margin"])
-    if candidate == "OTHER":
-        return finish("unsupported", "other_candidate", "unverified")
-    if prediction["route"] != "classifier_candidate" or not candidate:
+    other = candidate == "OTHER"
+    deferred = prediction["route"] == "clarification_or_llm" and (
+        prediction["reason"] == ("other_intent" if other else "low_margin")
+    )
+    if not candidate or (not deferred and prediction["route"] != "classifier_candidate"):
         return finish("clarification", prediction["reason"])
-    if verifier is None:
-        return finish("human_confirmation", "verifier_unavailable", "unavailable")
 
     try:
-        verdict = verifier.verify(question, candidate)
+        if isinstance(verifier, IndependentVerifier):
+            verdict = verifier.verify_independent(question)
+        elif other:
+            return finish("unsupported", "other_candidate", "unverified")
+        elif deferred:
+            return finish("clarification", prediction["reason"])
+        elif verifier is None:
+            return finish("human_confirmation", "verifier_unavailable", "unavailable")
+        else:
+            verdict = verifier.verify(question, candidate)
     except Exception:
         return finish("clarification", "verifier_failed", "failed")
     if type(verdict) is Verdict and type(verdict.kind) is str:
         if verdict.kind == "single" and type(verdict.intent) is str and verdict.intent.strip():
             if verdict.intent == candidate:
+                if other:
+                    return finish("unsupported", "semantic_agreement", "deferred")
                 return finish("confirmed_single", "semantic_agreement", "verified")
             return finish("clarification", "verifier_disagreement", "disagreed")
         if verdict.intent is None and verdict.kind in ("compound", "ambiguous", "unsupported"):
