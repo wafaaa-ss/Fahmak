@@ -1,3 +1,4 @@
+import { apiBase } from "./apiConfig.js";
 import { nowIso } from "../data/communication.js";
 
 // Confirmed communication stays in memory for this tab's session.
@@ -16,19 +17,14 @@ export const localHistory = {
   },
 };
 
-const base = (import.meta.env?.VITE_API_BASE_URL?.trim() ||
-  "http://127.0.0.1:8001/api/v1").replace(/\/$/, "");
-
 export async function requestJson(path, options = {}, timeout = 90000) {
-  if (base !== "http://127.0.0.1:8001/api/v1")
-    throw new Error("عنوان خادم فاهمك غير معتمد في هذا العرض المحلي.");
   const controller = new AbortController();
   const abort = () => controller.abort();
   options.signal?.throwIfAborted();
   options.signal?.addEventListener("abort", abort, { once: true });
   const timer = setTimeout(abort, timeout);
   try {
-    const response = await fetch(base + path, {
+    const response = await fetch(apiBase + path, {
       ...options, signal: controller.signal, credentials: "include",
       cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
     });

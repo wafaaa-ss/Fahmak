@@ -3,7 +3,7 @@ import { clips, speechOverrides, welcome } from "../data/shamsAudio.json";
 
 const idle = { text: "", state: "idle" };
 const loopbackHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
-const localTts = import.meta.env.VITE_TTS_BASE_URL?.trim();
+const localTts = import.meta.env.DEV ? import.meta.env.VITE_TTS_BASE_URL?.trim() : undefined;
 
 function ttsEndpoint(operation) {
   const base = new URL(localTts);

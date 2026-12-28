@@ -51,8 +51,26 @@ $env:HF_HUB_OFFLINE = "1"
 ```
 
 ```powershell
-Set-Location "$env:LOCALAPPDATA\Fahmak\phase8-frontend\frontend"
-$env:VITE_API_BASE_URL = "http://127.0.0.1:8001/api/v1"
+Set-Location "$env:LOCALAPPDATA\Fahmak\final-mvp\frontend"
+
 Remove-Item Env:VITE_TTS_BASE_URL -ErrorAction SilentlyContinue
 npm.cmd run dev
 ```
+
+## Vercel demo
+
+Use the frontend directory as the Vite project root with npm ci, npm run build
+and dist. Deploy deploy/vercel-demo. Production and preview builds always use
+/api/v1 and /health on the page origin. VITE_API_BASE_URL can be unset.
+Only npm run dev uses 127.0.0.1:8001 and supports optional loopback TTS.
+Use 127.0.0.1:5173 for local cookie compatibility. Vite preview alone does
+not implement the Vercel rewrites.
+
+Keep one backend worker and the tunnel running. When the tunnel changes,
+replace both destination hosts in vercel.json and deploy the new commit.
+Verify /health and a synthetic question on the preview before promotion.
+The external proxy times out after 120 seconds. Never retry paid requests
+automatically. Use synthetic data and keep paid generation disabled.
+The Quick Tunnel is public even if the preview is protected. For private
+access, replace it with an authenticated origin and a server-side proxy
+that supplies origin credentials only after user authentication.

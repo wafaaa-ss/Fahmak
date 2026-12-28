@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://calculate-permitted-gibraltar-merge.trycloudflare.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://calculate-permitted-gibraltar-merge.trycloudflare.com/health"
+    }
+  ]
+}

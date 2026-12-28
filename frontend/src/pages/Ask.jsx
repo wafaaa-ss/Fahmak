@@ -1,3 +1,4 @@
+import { healthUrl } from "../services/apiConfig.js";
 import * as React from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useCommunication } from "../context/useCommunication.js";
@@ -31,7 +32,7 @@ function RequestBudget({ phase }) {
     const controller = new AbortController();
     const refresh = async () => {
       try {
-        const response = await fetch("http://127.0.0.1:8001/health", {
+        const response = await fetch(healthUrl, {
           cache: "no-store", redirect: "error", signal: controller.signal,
         });
         const count = response.ok ? (await response.json()).azure_requests_remaining : null;
