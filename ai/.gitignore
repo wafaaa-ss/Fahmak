@@ -29,6 +29,7 @@ models/**
 !models/**/
 !models/**/.gitkeep
 !models/**/README.md
+/models/fahmak_v1/adapter/
 *.safetensors
 *.pt
 *.pth

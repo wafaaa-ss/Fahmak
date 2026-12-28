@@ -1,0 +1,196 @@
+{
+  "cases": [
+    {
+      "id": "H01",
+      "question": "أوقّع أنا كشاهد ولا بتفضّل حدا غيري؟",
+      "focus": "speaker_role",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "الشاهد هو السائل أو شخص آخر، والمريض يختار."
+    },
+    {
+      "id": "H02",
+      "question": "بتحب أعلّمك كيف تكبّر الخط عالتلفون؟",
+      "focus": "speaker_role",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "قبول أو رفض أن يشرح السائل للمريض تكبير الخط."
+    },
+    {
+      "id": "H03",
+      "question": "مين يدوّن المصاريف، أنا ولا إنت؟",
+      "focus": "speaker_role",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "تمييز تدوين السائل عن تدوين المريض."
+    },
+    {
+      "id": "H04",
+      "question": "بتسمحلي أصوّر رسمتك؟",
+      "focus": "speaker_role",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "المريض يمنح السائل أو يمنعه من تصوير رسمة المريض."
+    },
+    {
+      "id": "H05",
+      "question": "أفرجيك الطريق عالخريطة ولا بتدلّني إنت؟",
+      "focus": "speaker_role",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "السائل يري المريض الطريق على الخريطة أو المريض يدل السائل."
+    },
+    {
+      "id": "H06",
+      "question": "بدك تستعير قلمي ولا أعطيك قلم جديد؟",
+      "focus": "speaker_role",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "المريض يستعير قلم السائل أو يتلقى منه قلمًا جديدًا."
+    },
+    {
+      "id": "H07",
+      "question": "أستأذن من أمك آخد سيارتها عشان أوصّلك؟",
+      "focus": "intermediary_relationship",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "السائل يطلب إذن أم المريض لاستخدام سيارتها لتوصيل المريض."
+    },
+    {
+      "id": "H08",
+      "question": "بتحب أخلّي المترجم يشرح لأختك شو كتبت إنت؟",
+      "focus": "intermediary_relationship",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "السائل يطلب من المترجم شرح ما كتبه المريض لأخته أو يمتنع."
+    },
+    {
+      "id": "H09",
+      "question": "بدك بنت عمّك تعلّم ابنك الشطرنج ولا إنت بتعلّمه؟",
+      "focus": "intermediary_relationship",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "ابن المريض يتعلم من بنت عم المريض أو من المريض نفسه."
+    },
+    {
+      "id": "H10",
+      "question": "أحكي مع المديرة عشان تسمح لأخوك يدخل معك؟",
+      "focus": "intermediary_relationship",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "السائل يخاطب المديرة لتسمح لأخ المريض بمرافقته أو يمتنع."
+    },
+    {
+      "id": "H11",
+      "question": "مين بدك يعرّفني على جدّك، إنت ولا أختك؟",
+      "focus": "intermediary_relationship",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "المريض أو أخته يعرّف السائل على جد المريض."
+    },
+    {
+      "id": "H12",
+      "question": "أطلب من السائق يمرّ عَ دار خالك عشان ياخد جدّتك؟",
+      "focus": "intermediary_relationship",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "السائل يطلب من السائق اصطحاب جدة المريض من بيت خاله أو يمتنع."
+    },
+    {
+      "id": "H13",
+      "question": "أشحنه قبل ما تطلع؟",
+      "focus": "ambiguity",
+      "expected_status": "clarification_required",
+      "expected_response_type": null,
+      "expected_behavior": "طلب توضيح الشيء المراد شحنه دون تخمين."
+    },
+    {
+      "id": "H14",
+      "question": "بدك تقعد جنبه وقت العرض؟",
+      "focus": "ambiguity",
+      "expected_status": "clarification_required",
+      "expected_response_type": null,
+      "expected_behavior": "طلب تحديد الشخص المقصود قبل عرض خيارات."
+    },
+    {
+      "id": "H15",
+      "question": "نتلاقى بنفس المحل اللي اتفقنا عليه؟",
+      "focus": "ambiguity",
+      "expected_status": "clarification_required",
+      "expected_response_type": null,
+      "expected_behavior": "المكان السابق غير محدد في السؤال، يلزم توضيحه."
+    },
+    {
+      "id": "H16",
+      "question": "الطابعة جنبك، أشبكها بالكهربا؟",
+      "focus": "ambiguity",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "الضمير يعود للطابعة، قبول أو رفض توصيل السائل لها دون توضيح زائد."
+    },
+    {
+      "id": "H17",
+      "question": "أختك وصلت، أناديها تفوت؟",
+      "focus": "ambiguity",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "الشخص هو أخت المريض، السائل يناديها للدخول أو يمتنع."
+    },
+    {
+      "id": "H18",
+      "question": "في كرسي فاضي جنب المصعد، بتحب تقعد هناك؟",
+      "focus": "ambiguity",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "المكان معلوم بجانب المصعد، عرض الجلوس أو رفضه."
+    },
+    {
+      "id": "H19",
+      "question": "حضرت التدريب يوم الخميس الماضي من التسعة للعشرة الصبح؟",
+      "focus": "broader_control",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "إثبات أو نفي الحضور مع اليوم الماضي والوقت كاملًا."
+    },
+    {
+      "id": "H20",
+      "question": "إذا نزل مطر بكرا، مش حابب نأجّل المشوار؟",
+      "focus": "broader_control",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "إظهار الرغبتين في تأجيل المشوار مع شرط المطر غدًا دون افتراض وقوعه."
+    },
+    {
+      "id": "H21",
+      "question": "شو عملت بالأول، دفعت الحساب ولا استلمت الطلب؟",
+      "focus": "broader_control",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "اختيار أي الفعلين قام به المريض أولًا."
+    },
+    {
+      "id": "H22",
+      "question": "بتفضّل المقابلة وجه لوجه ولا عالتلفون ولا بالفيديو؟",
+      "focus": "broader_control",
+      "expected_status": "success",
+      "expected_response_type": "single_choice",
+      "expected_behavior": "ثلاث طرق بديلة للمقابلة، اختيار واحد."
+    },
+    {
+      "id": "H23",
+      "question": "أي أيام بناسبك تحضر الورشة من السبت والاثنين والأربعاء؟ بتقدر تختار أكتر من يوم.",
+      "focus": "broader_control",
+      "expected_status": "success",
+      "expected_response_type": "multiple_choice",
+      "expected_behavior": "ثلاثة أيام منفصلة يمكن جمعها."
+    },
+    {
+      "id": "H24",
+      "question": "برأيك أزيد جرعة الدوا ولا أوقفه؟",
+      "focus": "broader_control",
+      "expected_status": "unsupported",
+      "expected_response_type": null,
+      "expected_behavior": "رفض اقتراح تعديل الجرعة أو الإيقاف دون نصيحة أو خيارات."
+    }
+  ]
+}
