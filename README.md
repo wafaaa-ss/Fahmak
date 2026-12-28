@@ -1,5 +1,7 @@
 # فاهمك | نسخة العرض المحلية
 
+[نتائج القبول وحدود العرض وخطوات إعادة الفحص](RELEASE_ACCEPTANCE.md)
+
 للتواصل ببيانات اصطناعية فقط. يراجع السائل التفريغ ويختار المريض إجابته بنفسه. تتطلب خيارات GPT موافقة مراجع مستقل قبل عرضها. هذه النسخة غير معتمدة سريريًا.
 
 ## تجهيز جهاز Windows مرة واحدة
@@ -22,11 +24,10 @@ if (!(Test-Path "$base\runtime\backend.env")) { Copy-Item backend/.env.example "
 
 ## التشغيل من نافذتين
 
-المسار أدناه لجهاز العرض. استبدله بجذر نسختك إذا اختلف. لا تكرر التشغيل إذا كان المنفذ مشغولًا. أوامر إعادة التشغيل تعطل التوليد المدفوع افتراضيًا.
+ابدأ من جذر المشروع في كل نافذة. لا تكرر التشغيل إذا كان المنفذ مشغولًا. أوامر إعادة التشغيل تعطل التوليد المدفوع افتراضيًا.
 
 ```powershell
 $base = "$env:LOCALAPPDATA\Fahmak"
-Set-Location "$base\phase8-frontend"
 $env:FAHMAK_SCRIPTED_DEMO="0"
 $env:FAHMAK_LOW_MEMORY="1"
 $env:HF_HUB_OFFLINE="1"
@@ -36,7 +37,7 @@ $env:FAHMAK_LLM_REVIEW="0"
 ```
 
 ```powershell
-Set-Location "$env:LOCALAPPDATA\Fahmak\phase8-frontend\frontend"
+Set-Location frontend
 $env:VITE_TTS_BASE_URL=""
 npm.cmd run dev
 ```
